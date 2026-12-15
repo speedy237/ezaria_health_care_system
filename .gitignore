@@ -20,6 +20,9 @@ data/fixtures/**/*.dcm
 # --- Artefacts generes (audits, modeles, index, rapports bruts) ---
 artifacts/
 models/
+!services/api/models/
+services/api/models/*
+!services/api/models/models.lock.json
 *.safetensors
 *.pt
 *.pth

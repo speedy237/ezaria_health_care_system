@@ -1,13 +1,15 @@
 [project]
 name = "ezaria-api"
-version = "0.2.0"
-description = "EZARIA - API FastAPI (lot 02 : sante et inventaire). Pilote de recherche."
+version = "0.3.0"
+description = "EZARIA - API FastAPI (lot 03 : sante, inventaire, RAG). Pilote de recherche."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "psycopg[binary]>=3.2",
     "httpx>=0.28",
+    "fastembed>=0.10,<0.11",
+    "huggingface-hub>=0.24",
 ]
 
 [dependency-groups]
@@ -26,6 +28,7 @@ packages = ["src/ezaria_api"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["live: requetes reelles contre la stack compose (EZARIA_API_URL)"]
 
 [tool.ruff]
 line-length = 100

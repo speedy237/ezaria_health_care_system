@@ -1,0 +1,4298 @@
+{
+  "eval_set": "queries_v1 (annotation IA non experte, known-item)",
+  "n_queries": 46,
+  "models": {
+    "embedding": "Qdrant/Qwen3-Embedding-0.6B-onnx@af95f2c416ff",
+    "reranker": "onnx-community/bge-reranker-v2-m3-ONNX@6f5ff6529851"
+  },
+  "params": {
+    "candidates": 50,
+    "rrf_k": 60,
+    "rerank_pool": 30
+  },
+  "summary": {
+    "lexical": {
+      "en": {
+        "recall@1": 0.55,
+        "recall@5": 0.8,
+        "recall@10": 0.8,
+        "mrr@10": 0.639,
+        "n": 20
+      },
+      "fr": {
+        "recall@1": 0.2,
+        "recall@5": 0.35,
+        "recall@10": 0.4,
+        "mrr@10": 0.265,
+        "n": 20
+      },
+      "all": {
+        "recall@1": 0.375,
+        "recall@5": 0.575,
+        "recall@10": 0.6,
+        "mrr@10": 0.452,
+        "n": 40
+      },
+      "latency_ms_p50": 85,
+      "latency_ms_max": 463
+    },
+    "dense": {
+      "en": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "n": 20
+      },
+      "fr": {
+        "recall@1": 0.95,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.975,
+        "n": 20
+      },
+      "all": {
+        "recall@1": 0.975,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 0.988,
+        "n": 40
+      },
+      "latency_ms_p50": 476,
+      "latency_ms_max": 15265
+    },
+    "hybrid": {
+      "en": {
+        "recall@1": 0.8,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr@10": 0.846,
+        "n": 20
+      },
+      "fr": {
+        "recall@1": 0.55,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr@10": 0.689,
+        "n": 20
+      },
+      "all": {
+        "recall@1": 0.675,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr@10": 0.768,
+        "n": 40
+      },
+      "latency_ms_p50": 546,
+      "latency_ms_max": 893
+    },
+    "hybrid+rerank": {
+      "en": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "n": 20
+      },
+      "fr": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "n": 20
+      },
+      "all": {
+        "recall@1": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "n": 40
+      },
+      "latency_ms_p50": 8251,
+      "latency_ms_max": 15745,
+      "abstention": {
+        "threshold": 0.3,
+        "out_of_corpus_abstained": "6/6",
+        "known_item_answered": "39/40",
+        "known_item_answered_and_target_top5": "39/40"
+      }
+    }
+  },
+  "citations": {
+    "checked": 230,
+    "verified": 230
+  },
+  "per_query": [
+    {
+      "qid": "q01-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q01-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "trial",
+          "NCT05274451"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q02-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:43140498"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q02-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "trial",
+          "NCT06222957"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q03-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "first_rank": 4
+    },
+    {
+      "qid": "q03-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q04-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q04-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q05-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q05-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:42700637"
+        ],
+        [
+          "document",
+          "pmid:43033788"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:42710337"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q07-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "doi:10.64898/2026.09.10.26362738"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q07-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "trial",
+          "NCT05274451"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q08-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q08-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "trial",
+          "NCT05274451"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "first_rank": 8
+    },
+    {
+      "qid": "q10-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q10-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q11-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "doi:10.64898/2026.09.10.26362738"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q11-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "trial",
+          "NCT02872064"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q12-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q12-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "trial",
+          "NCT05274451"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q14-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q14-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q15-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "trial",
+          "NCT03535012"
+        ],
+        [
+          "document",
+          "pmid:43131959"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q15-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ],
+        [
+          "document",
+          "pmid:43116346"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q16-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43134819"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "first_rank": 5
+    },
+    {
+      "qid": "q16-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "doi:10.64898/2026.09.10.26362738"
+        ],
+        [
+          "document",
+          "pmid:42766935"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q17-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q17-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q18-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "q18-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:42833363"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "q19-en",
+      "config": "lexical",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43019920"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q19-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ],
+        [
+          "trial",
+          "NCT03030677"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "q20-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "q20-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@10": 0.0,
+      "first_rank": null
+    },
+    {
+      "qid": "n01-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "trial",
+          "NCT03052634"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ]
+    },
+    {
+      "qid": "n02-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:42833363"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ]
+      ]
+    },
+    {
+      "qid": "n03-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:42766935"
+        ],
+        [
+          "document",
+          "pmid:42950385"
+        ]
+      ]
+    },
+    {
+      "qid": "n04-fr",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43158938"
+        ]
+      ]
+    },
+    {
+      "qid": "n05-fr",
+      "config": "lexical",
+      "top": []
+    },
+    {
+      "qid": "n06-en",
+      "config": "lexical",
+      "top": [
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ]
+    },
+    {
+      "qid": "q01-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q01-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmcid:PMC13859073"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q02-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "trial",
+          "NCT01254136"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q02-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "trial",
+          "NCT01254136"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q03-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "trial",
+          "NCT02652975"
+        ],
+        [
+          "document",
+          "pmid:42763996"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q03-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "trial",
+          "NCT02652975"
+        ],
+        [
+          "document",
+          "pmid:43163172"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q04-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ],
+        [
+          "document",
+          "pmid:43158927"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q04-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "trial",
+          "NCT05433077"
+        ],
+        [
+          "trial",
+          "NCT06735131"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q05-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q05-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "trial",
+          "NCT00167414"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "trial",
+          "NCT00167414"
+        ],
+        [
+          "trial",
+          "NCT06735131"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q07-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43173226"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q07-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43173226"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:42300122"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q08-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q08-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmid:43077419"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "trial",
+          "NCT01320111"
+        ],
+        [
+          "trial",
+          "NCT06735131"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q10-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmcid:PMC13859073"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q10-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmcid:PMC13859073"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q11-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43054545"
+        ],
+        [
+          "trial",
+          "NCT00110695"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q11-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43054545"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q12-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q12-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:43038758"
+        ],
+        [
+          "document",
+          "pmid:43039500"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:43174546"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "trial",
+          "NCT02316795"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q14-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q14-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "trial",
+          "NCT06735131"
+        ],
+        [
+          "trial",
+          "NCT01320111"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q15-en",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "trial",
+          "NCT03535012"
+        ],
+        [
+          "trial",
+          "NCT05433077"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q15-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "document",
+          "pmid:43158927"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q16-en",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q16-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q17-en",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT06735131"
+        ],
+        [
+          "document",
+          "pmid:42951047"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q17-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT06735131"
+        ],
+        [
+          "trial",
+          "NCT01320111"
+        ],
+        [
+          "trial",
+          "NCT00167414"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q18-en",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q18-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q19-en",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT07439432"
+        ],
+        [
+          "trial",
+          "NCT03535012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q19-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT07439432"
+        ],
+        [
+          "trial",
+          "NCT03845907"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q20-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q20-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "n01-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ]
+    },
+    {
+      "qid": "n02-fr",
+      "config": "dense",
+      "top": [
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "trial",
+          "NCT03845907"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ]
+      ]
+    },
+    {
+      "qid": "n03-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ],
+        [
+          "trial",
+          "NCT02872064"
+        ]
+      ]
+    },
+    {
+      "qid": "n04-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:42691711"
+        ]
+      ]
+    },
+    {
+      "qid": "n05-fr",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43110578"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ]
+    },
+    {
+      "qid": "n06-en",
+      "config": "dense",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ]
+      ]
+    },
+    {
+      "qid": "q01-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q01-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT06222957"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:42613756"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "q02-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q02-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q03-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "trial",
+          "NCT02652975"
+        ],
+        [
+          "document",
+          "pmid:42951047"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q03-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "document",
+          "pmid:42810458"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q04-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q04-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q05-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q05-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q06-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:42710337"
+        ],
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "trial",
+          "NCT00167414"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q07-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43158927"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.125,
+      "first_rank": 8
+    },
+    {
+      "qid": "q07-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "first_rank": 5
+    },
+    {
+      "qid": "q08-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:43163784"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q08-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ],
+        [
+          "document",
+          "pmid:42810458"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q09-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "trial",
+          "NCT06222957"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q10-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q10-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "q11-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43054545"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q11-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q12-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q12-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43174932"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q13-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q14-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q14-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "trial",
+          "NCT01320111"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q15-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT03535012"
+        ],
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.5,
+      "first_rank": 2
+    },
+    {
+      "qid": "q15-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.25,
+      "first_rank": 4
+    },
+    {
+      "qid": "q16-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43134819"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q16-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "first_rank": 6
+    },
+    {
+      "qid": "q17-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.1,
+      "first_rank": 10
+    },
+    {
+      "qid": "q17-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43156549"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:43135612"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.16666666666666666,
+      "first_rank": 6
+    },
+    {
+      "qid": "q18-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q18-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q19-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "document",
+          "pmid:42967472"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q19-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT06370234"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "qid": "q20-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.2,
+      "first_rank": 5
+    },
+    {
+      "qid": "q20-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ],
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ]
+      ],
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 0.3333333333333333,
+      "first_rank": 3
+    },
+    {
+      "qid": "n01-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ],
+        [
+          "trial",
+          "NCT03052634"
+        ]
+      ]
+    },
+    {
+      "qid": "n02-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:42833363"
+        ],
+        [
+          "trial",
+          "NCT07220967"
+        ]
+      ]
+    },
+    {
+      "qid": "n03-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:42766935"
+        ]
+      ]
+    },
+    {
+      "qid": "n04-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ]
+      ]
+    },
+    {
+      "qid": "n05-fr",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43110578"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ]
+    },
+    {
+      "qid": "n06-en",
+      "config": "hybrid",
+      "top": [
+        [
+          "document",
+          "pmid:43106594"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ]
+    },
+    {
+      "qid": "q01-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9991,
+      "abstained": false
+    },
+    {
+      "qid": "q01-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42613756"
+        ],
+        [
+          "trial",
+          "NCT06222957"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.823,
+      "abstained": false
+    },
+    {
+      "qid": "q02-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:42613756"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.99,
+      "abstained": false
+    },
+    {
+      "qid": "q02-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42710145"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "trial",
+          "NCT03052634"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9171,
+      "abstained": false
+    },
+    {
+      "qid": "q03-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "document",
+          "pmid:42833367"
+        ],
+        [
+          "document",
+          "pmid:43156192"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.8681,
+      "abstained": false
+    },
+    {
+      "qid": "q03-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:42858905"
+        ],
+        [
+          "trial",
+          "NCT03052634"
+        ],
+        [
+          "document",
+          "pmid:42810458"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.6655,
+      "abstained": false
+    },
+    {
+      "qid": "q04-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.997,
+      "abstained": false
+    },
+    {
+      "qid": "q04-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43116346"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9812,
+      "abstained": false
+    },
+    {
+      "qid": "q05-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.8628,
+      "abstained": false
+    },
+    {
+      "qid": "q05-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43134819"
+        ],
+        [
+          "document",
+          "pmid:43178680"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.2914,
+      "abstained": true
+    },
+    {
+      "qid": "q06-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmid:43156549"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9877,
+      "abstained": false
+    },
+    {
+      "qid": "q06-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmid:42710337"
+        ],
+        [
+          "document",
+          "pmid:43141522"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.5089,
+      "abstained": false
+    },
+    {
+      "qid": "q07-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173226"
+        ],
+        [
+          "document",
+          "pmid:42777411"
+        ],
+        [
+          "document",
+          "pmcid:PMC13863136"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9977,
+      "abstained": false
+    },
+    {
+      "qid": "q07-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173226"
+        ],
+        [
+          "document",
+          "pmid:42300122"
+        ],
+        [
+          "document",
+          "pmid:42777411"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9708,
+      "abstained": false
+    },
+    {
+      "qid": "q08-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43163784"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9729,
+      "abstained": false
+    },
+    {
+      "qid": "q08-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43163784"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856581"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9374,
+      "abstained": false
+    },
+    {
+      "qid": "q09-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ],
+        [
+          "document",
+          "pmid:43077419"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9535,
+      "abstained": false
+    },
+    {
+      "qid": "q09-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865536"
+        ],
+        [
+          "trial",
+          "NCT02872064"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.8262,
+      "abstained": false
+    },
+    {
+      "qid": "q10-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmid:43140356"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9939,
+      "abstained": false
+    },
+    {
+      "qid": "q10-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43091662"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ],
+        [
+          "document",
+          "pmid:42950385"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9798,
+      "abstained": false
+    },
+    {
+      "qid": "q11-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9951,
+      "abstained": false
+    },
+    {
+      "qid": "q11-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43156192"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43140356"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.8766,
+      "abstained": false
+    },
+    {
+      "qid": "q12-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43173971"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9944,
+      "abstained": false
+    },
+    {
+      "qid": "q12-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43033788"
+        ],
+        [
+          "document",
+          "pmid:42906870"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.5963,
+      "abstained": false
+    },
+    {
+      "qid": "q13-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmcid:PMC13824012"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9869,
+      "abstained": false
+    },
+    {
+      "qid": "q13-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43158938"
+        ],
+        [
+          "document",
+          "pmid:43131959"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.8816,
+      "abstained": false
+    },
+    {
+      "qid": "q14-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9947,
+      "abstained": false
+    },
+    {
+      "qid": "q14-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43140498"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.966,
+      "abstained": false
+    },
+    {
+      "qid": "q15-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "document",
+          "pmid:43131959"
+        ],
+        [
+          "trial",
+          "NCT02872064"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9998,
+      "abstained": false
+    },
+    {
+      "qid": "q15-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9951,
+      "abstained": false
+    },
+    {
+      "qid": "q16-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9343,
+      "abstained": false
+    },
+    {
+      "qid": "q16-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT03144037"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.6233,
+      "abstained": false
+    },
+    {
+      "qid": "q17-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT06735131"
+        ],
+        [
+          "document",
+          "pmid:42710337"
+        ],
+        [
+          "document",
+          "pmcid:PMC13865811"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9965,
+      "abstained": false
+    },
+    {
+      "qid": "q17-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT06735131"
+        ],
+        [
+          "document",
+          "pmid:43135612"
+        ],
+        [
+          "document",
+          "pmid:42951047"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9891,
+      "abstained": false
+    },
+    {
+      "qid": "q18-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:42817725"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9889,
+      "abstained": false
+    },
+    {
+      "qid": "q18-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "trial",
+          "NCT07604571"
+        ],
+        [
+          "document",
+          "pmid:43131959"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9765,
+      "abstained": false
+    },
+    {
+      "qid": "q19-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT07220967"
+        ],
+        [
+          "trial",
+          "NCT02872064"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9544,
+      "abstained": false
+    },
+    {
+      "qid": "q19-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT03030677"
+        ],
+        [
+          "trial",
+          "NCT06370234"
+        ],
+        [
+          "document",
+          "pmid:43173696"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9665,
+      "abstained": false
+    },
+    {
+      "qid": "q20-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173226"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.9396,
+      "abstained": false
+    },
+    {
+      "qid": "q20-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmcid:PMC13823571"
+        ],
+        [
+          "document",
+          "pmid:43141104"
+        ],
+        [
+          "document",
+          "pmid:43173226"
+        ]
+      ],
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@10": 1.0,
+      "first_rank": 1,
+      "top_rerank": 0.7808,
+      "abstained": false
+    },
+    {
+      "qid": "n01-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "document",
+          "pmid:43043948"
+        ],
+        [
+          "document",
+          "pmid:43116346"
+        ]
+      ],
+      "top_rerank": 0.0056,
+      "abstained": true
+    },
+    {
+      "qid": "n02-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "document",
+          "pmid:42833367"
+        ],
+        [
+          "trial",
+          "NCT03845907"
+        ]
+      ],
+      "top_rerank": 0.0019,
+      "abstained": true
+    },
+    {
+      "qid": "n03-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173696"
+        ],
+        [
+          "trial",
+          "NCT05536128"
+        ],
+        [
+          "document",
+          "pmid:42766935"
+        ]
+      ],
+      "top_rerank": 0.02,
+      "abstained": true
+    },
+    {
+      "qid": "n04-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "trial",
+          "NCT03845907"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "trial",
+          "NCT05433077"
+        ]
+      ],
+      "top_rerank": 0.0085,
+      "abstained": true
+    },
+    {
+      "qid": "n05-fr",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmid:43110578"
+        ],
+        [
+          "trial",
+          "NCT03845907"
+        ]
+      ],
+      "top_rerank": 0.0232,
+      "abstained": true
+    },
+    {
+      "qid": "n06-en",
+      "config": "hybrid+rerank",
+      "top": [
+        [
+          "document",
+          "pmid:43173971"
+        ],
+        [
+          "document",
+          "pmcid:PMC13856770"
+        ],
+        [
+          "document",
+          "pmid:43106594"
+        ]
+      ],
+      "top_rerank": 0.1282,
+      "abstained": true
+    }
+  ]
+}

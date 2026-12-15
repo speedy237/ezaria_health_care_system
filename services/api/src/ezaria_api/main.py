@@ -9,14 +9,16 @@ from __future__ import annotations
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 import psycopg
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, HTTPException, Response
 from psycopg.rows import dict_row
+from pydantic import BaseModel, Field
 
 from . import __version__
+from .rag.retrieval import Filters
 
 PILOT_STATUS = os.environ.get("EZARIA_PILOT_STATUS", "research-pilot-not-a-medical-device")
 
@@ -74,6 +76,34 @@ def ready(response: Response) -> dict[str, Any]:
     return {"status": "ready" if ok else "not_ready", "checks": checks}
 
 
+def rag_capabilities() -> dict[str, str]:
+    """Etat reel : modeles presents sur disque, collection Qdrant peuplee, LLM configure."""
+    from .rag import models as rag_models
+    from .rag.qdrant import Qdrant, QdrantError
+    from .rag.settings import settings as rag_settings
+
+    cfg = rag_settings()
+    emb = rag_models.check_files("embedding")["available"]
+    rr = rag_models.check_files("reranker")["available"]
+    try:
+        info = Qdrant(timeout=3).collection_info(cfg.collection)
+        points = (info or {}).get("points_count") or 0
+    except (QdrantError, httpx.HTTPError):
+        points = 0
+    dense_ok = emb and points > 0
+    return {
+        "rag_lexical_search": "operational-research",
+        "rag_dense_search": "operational-research" if dense_ok else
+        "unavailable (modele d'embedding ou index Qdrant absent)",
+        "rag_reranking": "operational-research" if rr else "unavailable (reranker absent)",
+        "rag_citations": "operational-research (identifiant + offsets verifies)",
+        "rag_abstention": "experimental (seuil reranker non valide cliniquement)"
+        if rr else "unavailable (reranker absent)",
+        "rag_generation": "unavailable (decision B1 : LLM non choisi)"
+        if cfg.llm_provider == "disabled" else f"experimental ({cfg.llm_provider})",
+    }
+
+
 @app.get("/api/v1/status")
 def status() -> dict[str, Any]:
     """Statut reel des capacites. Rien n'est annonce operationnel sans implementation."""
@@ -83,12 +113,69 @@ def status() -> dict[str, Any]:
         "capabilities": {
             "data_inventory": "operational-research",
             "lexical_index": "operational-research",
-            "rag_assistant": "unavailable (lot 03)",
+            **rag_capabilities(),
             "fhir_records": "unavailable (lot 04)",
             "imaging": "unavailable (lot 05)",
             "authentication": "unavailable (lot 04) - API liee a 127.0.0.1 uniquement",
         },
     }
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=1000)
+    mode: Literal["lexical", "dense", "hybrid"] = "hybrid"
+    rerank: bool = True
+    k: int = Field(default=10, ge=1, le=50)
+    filters: Filters = Filters()
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=1000)
+    k: int = Field(default=5, ge=1, le=20)
+    filters: Filters = Filters()
+
+
+def _rag_error(exc: Exception) -> HTTPException:
+    return HTTPException(status_code=503, detail={"status": "unavailable", "reason": str(exc)})
+
+
+@app.post("/api/v1/search")
+def rag_search(req: SearchRequest) -> dict[str, Any]:
+    from .rag.citations import build
+    from .rag.models import ModelUnavailable
+    from .rag.qdrant import QdrantError
+    from .rag.retrieval import search
+    from .rag.store import chunks_by_id, parent_meta
+
+    try:
+        with db() as conn:
+            hits = search(conn, req.query, req.mode, req.filters, req.k, req.rerank)
+            chunks = chunks_by_id(conn, [h.chunk_id for h in hits])
+            meta = parent_meta(conn, {(h.parent_type, h.parent_id) for h in hits})
+            results = [{"rank": i, "score": round(h.score, 6),
+                        "rerank_score": None if h.rerank is None else round(h.rerank, 4),
+                        "ranks": h.ranks,
+                        "citation": build(conn, chunks[h.chunk_id],
+                                          meta[(h.parent_type, h.parent_id)])}
+                       for i, h in enumerate(hits, 1)]
+    except (ModelUnavailable, QdrantError, httpx.HTTPError) as exc:
+        raise _rag_error(exc) from exc
+    return {"query": req.query, "mode": req.mode, "rerank": req.rerank,
+            "pilot_status": PILOT_STATUS, "results": results}
+
+
+@app.post("/api/v1/ask")
+def rag_ask(req: AskRequest) -> dict[str, Any]:
+    from .rag.answer import ask
+    from .rag.llm import LLMUnavailable
+    from .rag.models import ModelUnavailable
+    from .rag.qdrant import QdrantError
+
+    try:
+        with db() as conn:
+            return {"pilot_status": PILOT_STATUS, **ask(conn, req.question, req.filters, req.k)}
+    except (ModelUnavailable, QdrantError, httpx.HTTPError, LLMUnavailable) as exc:
+        raise _rag_error(exc) from exc
 
 
 @app.get("/api/v1/inventory")

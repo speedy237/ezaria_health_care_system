@@ -1,0 +1,41 @@
+{
+  "schema": "ezaria.model-lock/v1",
+  "notice": "Modeles locaux, inference CPU (onnxruntime). Revisions et sha256 verifies au telechargement. Usage recherche uniquement.",
+  "models": [
+    {
+      "role": "embedding",
+      "name": "Qwen/Qwen3-Embedding-0.6B (ONNX int8, export Qdrant)",
+      "fastembed_id": "Qwen/Qwen3-Embedding-0.6B-Q",
+      "hf_repo": "Qdrant/Qwen3-Embedding-0.6B-onnx",
+      "revision": "af95f2c416ffe9379369ad64f9113e865db6112c",
+      "license": "apache-2.0",
+      "license_source": "carte du depot HF (apache-2.0) ; modele amont Qwen/Qwen3-Embedding-0.6B apache-2.0",
+      "commercial_use": true,
+      "dim": 1024,
+      "languages": "multilingue (FR et EN inclus)",
+      "query_prefix": "Instruct: Given a medical question, retrieve relevant passages from scientific literature and clinical trials that answer it\nQuery:",
+      "files": {
+        "onnx/model_quantized.onnx": "b39d0623bfc7d2dfc2dcc0d32152c5c5b8d61e9e74679e8222dcce5cf32486b9",
+        "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+        "config.json": null, "tokenizer_config.json": null, "special_tokens_map.json": null,
+        "vocab.json": null, "merges.txt": null
+      }
+    },
+    {
+      "role": "reranker",
+      "name": "BAAI/bge-reranker-v2-m3 (ONNX int8, export onnx-community)",
+      "fastembed_id": "BAAI/bge-reranker-v2-m3-int8",
+      "hf_repo": "onnx-community/bge-reranker-v2-m3-ONNX",
+      "revision": "6f5ff65298512715a1e669753bc754d2bc8f367b",
+      "license": "apache-2.0",
+      "license_source": "modele amont BAAI/bge-reranker-v2-m3 apache-2.0 ; le depot d'export ne declare pas de licence (fastembed : apache-2.0)",
+      "commercial_use": true,
+      "languages": "multilingue (FR et EN inclus)",
+      "files": {
+        "onnx/model_int8.onnx": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+        "tokenizer.json": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+        "config.json": null, "tokenizer_config.json": null, "special_tokens_map.json": null
+      }
+    }
+  ]
+}

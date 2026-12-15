@@ -1,0 +1,46 @@
+{"qid": "q01-en", "lang": "en", "query": "Does hormonal therapy benefit early breast tumors with low estrogen receptor expression?", "relevant": [["document", "pmid:42613756"]], "kind": "known_item"}
+{"qid": "q01-fr", "lang": "fr", "query": "Bénéfice de l'hormonothérapie dans les cancers du sein précoces faiblement positifs aux récepteurs aux œstrogènes", "relevant": [["document", "pmid:42613756"]], "kind": "known_item"}
+{"qid": "q02-en", "lang": "en", "query": "predicting response to trastuzumab deruxtecan in HER2-low disease", "relevant": [["document", "pmid:42710145"]], "kind": "known_item"}
+{"qid": "q02-fr", "lang": "fr", "query": "prédire la réponse au trastuzumab déruxtécan dans les cancers HER2-faible", "relevant": [["document", "pmid:42710145"]], "kind": "known_item"}
+{"qid": "q03-en", "lang": "en", "query": "autoantibodies against troponin and heart damage from anthracycline chemotherapy", "relevant": [["document", "pmid:42858905"]], "kind": "known_item"}
+{"qid": "q03-fr", "lang": "fr", "query": "auto-anticorps anti-troponine et cardiotoxicité des anthracyclines", "relevant": [["document", "pmid:42858905"]], "kind": "known_item"}
+{"qid": "q04-en", "lang": "en", "query": "COVID-19 infection causing delays in early breast cancer treatment and survival", "relevant": [["document", "pmid:43116346"]], "kind": "known_item"}
+{"qid": "q04-fr", "lang": "fr", "query": "infection COVID-19, interruptions de traitement et survie dans le cancer du sein précoce", "relevant": [["document", "pmid:43116346"]], "kind": "known_item"}
+{"qid": "q05-en", "lang": "en", "query": "why women do not attend mammogram screening", "relevant": [["document", "pmid:43134819"]], "kind": "known_item"}
+{"qid": "q05-fr", "lang": "fr", "query": "freins au dépistage par mammographie", "relevant": [["document", "pmid:43134819"]], "kind": "known_item"}
+{"qid": "q06-en", "lang": "en", "query": "angiosarcoma of the breast after radiotherapy outcomes", "relevant": [["document", "pmid:43140356"]], "kind": "known_item"}
+{"qid": "q06-fr", "lang": "fr", "query": "angiosarcome du sein radio-induit", "relevant": [["document", "pmid:43140356"]], "kind": "known_item"}
+{"qid": "q07-en", "lang": "en", "query": "genomic features of pregnancy-associated breast cancer", "relevant": [["document", "pmid:43173226"]], "kind": "known_item"}
+{"qid": "q07-fr", "lang": "fr", "query": "caractéristiques génomiques du cancer du sein pendant la grossesse", "relevant": [["document", "pmid:43173226"]], "kind": "known_item"}
+{"qid": "q08-en", "lang": "en", "query": "vitamin D supplementation dosing and VDR polymorphisms in breast cancer", "relevant": [["document", "pmid:43173696"], ["document", "pmcid:PMC13856581"]], "kind": "known_item"}
+{"qid": "q08-fr", "lang": "fr", "query": "vitamine D, polymorphismes du récepteur VDR et posologie dans le cancer du sein", "relevant": [["document", "pmid:43173696"], ["document", "pmcid:PMC13856581"]], "kind": "known_item"}
+{"qid": "q09-en", "lang": "en", "query": "immune checkpoint PD-L1 in breast cancer review", "relevant": [["document", "pmid:43135612"]], "kind": "known_item"}
+{"qid": "q09-fr", "lang": "fr", "query": "axe PD-1/PD-L1 dans le cancer du sein", "relevant": [["document", "pmid:43135612"]], "kind": "known_item"}
+{"qid": "q10-en", "lang": "en", "query": "competing risks of death in adenoid cystic carcinoma of the breast", "relevant": [["document", "pmid:43091662"]], "kind": "known_item"}
+{"qid": "q10-fr", "lang": "fr", "query": "carcinome adénoïde kystique du sein et mortalité compétitive", "relevant": [["document", "pmid:43091662"]], "kind": "known_item"}
+{"qid": "q11-en", "lang": "en", "query": "suicide risk in breast cancer patients related to chemotherapy and skin side effects", "relevant": [["document", "pmid:43156192"]], "kind": "known_item"}
+{"qid": "q11-fr", "lang": "fr", "query": "risque suicidaire chez les patientes atteintes de cancer du sein", "relevant": [["document", "pmid:43156192"]], "kind": "known_item"}
+{"qid": "q12-en", "lang": "en", "query": "AI mammography models performance across different vendors", "relevant": [["document", "pmid:43033788"]], "kind": "known_item"}
+{"qid": "q12-fr", "lang": "fr", "query": "performance des modèles d'IA en mammographie selon le constructeur de l'appareil", "relevant": [["document", "pmid:43033788"]], "kind": "known_item"}
+{"qid": "q13-en", "lang": "en", "query": "inflammatory lobular carcinoma metastatic burden", "relevant": [["document", "pmid:43158938"]], "kind": "known_item"}
+{"qid": "q13-fr", "lang": "fr", "query": "cancer du sein lobulaire inflammatoire", "relevant": [["document", "pmid:43158938"]], "kind": "known_item"}
+{"qid": "q14-en", "lang": "en", "query": "pathologic response after neoadjuvant chemotherapy in ER-low versus ER-negative HER2-negative tumors", "relevant": [["document", "pmid:43140498"]], "kind": "known_item"}
+{"qid": "q14-fr", "lang": "fr", "query": "réponse à la chimiothérapie néoadjuvante des tumeurs RE-faible versus RE-0", "relevant": [["document", "pmid:43140498"]], "kind": "known_item"}
+{"qid": "q15-en", "lang": "en", "query": "trial of antibiotics to prevent infection after tissue expander breast reconstruction", "relevant": [["trial", "NCT07220967"]], "kind": "known_item"}
+{"qid": "q15-fr", "lang": "fr", "query": "essai antibiotique pour prévenir l'infection après pose d'expandeur mammaire", "relevant": [["trial", "NCT07220967"]], "kind": "known_item"}
+{"qid": "q16-en", "lang": "en", "query": "adherence to adjuvant aromatase inhibitors in Latina women", "relevant": [["trial", "NCT03144037"]], "kind": "known_item"}
+{"qid": "q16-fr", "lang": "fr", "query": "observance des inhibiteurs de l'aromatase chez les femmes hispaniques", "relevant": [["trial", "NCT03144037"]], "kind": "known_item"}
+{"qid": "q17-en", "lang": "en", "query": "radiotherapy combined with immunotherapy for advanced triple-negative breast cancer trial", "relevant": [["trial", "NCT06735131"]], "kind": "known_item"}
+{"qid": "q17-fr", "lang": "fr", "query": "essai radiothérapie plus immunothérapie dans le cancer du sein triple négatif avancé", "relevant": [["trial", "NCT06735131"]], "kind": "known_item"}
+{"qid": "q18-en", "lang": "en", "query": "fulvestrant plus DNA repair inhibitor after progression on CDK4/6 inhibitor", "relevant": [["trial", "NCT05536128"]], "kind": "known_item"}
+{"qid": "q18-fr", "lang": "fr", "query": "fulvestrant associé à un inhibiteur de réparation de l'ADN après échec des inhibiteurs CDK4/6", "relevant": [["trial", "NCT05536128"]], "kind": "known_item"}
+{"qid": "q19-en", "lang": "en", "query": "PECS II block catheter placement technique", "relevant": [["trial", "NCT03030677"]], "kind": "known_item"}
+{"qid": "q19-fr", "lang": "fr", "query": "technique d'insertion d'un cathéter pour bloc PECS2", "relevant": [["trial", "NCT03030677"]], "kind": "known_item"}
+{"qid": "q20-en", "lang": "en", "query": "multiple primary cancers in a young woman with a TP53 germline variant", "relevant": [["document", "pmcid:PMC13823571"]], "kind": "known_item"}
+{"qid": "q20-fr", "lang": "fr", "query": "tumeurs primitives multiples chez une jeune femme porteuse d'une variante TP53", "relevant": [["document", "pmcid:PMC13823571"]], "kind": "known_item"}
+{"qid": "n01-en", "lang": "en", "query": "treatment of canine parvovirus infection", "relevant": [], "kind": "out_of_corpus"}
+{"qid": "n02-fr", "lang": "fr", "query": "posologie de l'amoxicilline dans l'otite de l'enfant", "relevant": [], "kind": "out_of_corpus"}
+{"qid": "n03-en", "lang": "en", "query": "dosage of insulin glargine in type 1 diabetes", "relevant": [], "kind": "out_of_corpus"}
+{"qid": "n04-fr", "lang": "fr", "query": "symptômes de la maladie de Lyme", "relevant": [], "kind": "out_of_corpus"}
+{"qid": "n05-fr", "lang": "fr", "query": "efficacité du vaccin contre la grippe chez les personnes âgées", "relevant": [], "kind": "out_of_corpus"}
+{"qid": "n06-en", "lang": "en", "query": "risk factors for kidney stones in adults", "relevant": [], "kind": "out_of_corpus"}

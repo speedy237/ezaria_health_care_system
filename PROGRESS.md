@@ -186,3 +186,61 @@ docker compose --profile core down ; docker compose --profile core up -d   # per
 
 ### Prochaines tâches (lot 03, non démarré)
 Embeddings et collections Qdrant, recherche hybride lexicale + vectorielle, RAG avec citations ; dépend de la décision B1.
+
+## Lot 03 — RAG clinique (retrieval)
+
+- **Date** : 2026-12-15
+- **Statut** : PASS pour la porte « l'API répond à des requêtes réelles sur corpus autorisé ; rapport retrieval et citations ». **Génération désactivée : décision B1 en attente** (pas de mock).
+- **Commit** : commit de clôture du lot 03 (voir `git log`)
+- **Push distant** : aucun (non autorisé)
+
+### Tâches accomplies
+- Modèles locaux verrouillés : Qwen3-Embedding-0.6B int8 (embedding) et bge-reranker-v2-m3 int8 (reranking), Apache-2.0, révisions et sha256 dans `services/api/models/models.lock.json`.
+- `ezaria_api.rag` : index Qdrant incrémental, recherche lexicale, dense, hybride (RRF) et reranking, filtres (type, catégorie, année, rétractation), citations vérifiées, abstention, garde-fous anti-injection, adaptateur LLM local uniquement (désactivé).
+- API : `POST /api/v1/search`, `POST /api/v1/ask`, `/api/v1/status` calculé à partir de l'état réel (modèles, collection, LLM).
+- Jeu d'évaluation `services/api/eval/queries_v1.jsonl` (46 requêtes FR/EN), rapport `docs/evaluation/RAG_EVAL_lot03.md` et JSON brut.
+- ADR 0007.
+
+### Commandes exécutées (depuis la racine)
+```
+cd services/api ; uv run python scripts/fetch_models.py --dest ../../artifacts/models ; cd ../..
+docker compose --profile core build api
+docker compose --profile core up -d api
+docker compose --profile core run --rm -T api python -m ezaria_api.rag.index
+docker compose --profile core run --rm -T api python -m ezaria_api.rag.evaluate --queries eval/queries_v1.jsonl > docs/evaluation/rag_eval_lot03.json
+cd services/api ; uv run python scripts/render_eval.py ../../docs/evaluation/rag_eval_lot03.json ../../docs/evaluation/RAG_EVAL_lot03.md
+$env:EZARIA_API_URL="http://127.0.0.1:8000" ; uv run --group dev pytest -q -m live
+```
+
+### Preuves et résultats
+- Téléchargement : 1,7 Go depuis Hugging Face (dépôts publics, sans jeton), 4 sha256 vérifiés.
+- Indexation : 822/822 chunks en 672 s ; seconde exécution 0,1 s (7 métadonnées mises à jour, aucun recalcul).
+- Évaluation (annotation IA non experte, known-item) : MRR@10 lexical 0,452 (EN 0,639, FR 0,265), dense 0,988, hybride 0,768, hybride+rerank 1,0 ; Recall@5 hybride+rerank 40/40.
+- Abstention : 6/6 requêtes hors corpus ; 1 fausse abstention sur 40 (q05-fr, score 0,291 pour un seuil de 0,30).
+- Citations : 230/230 vérifiées (identifiant présent, offsets identiques au texte source).
+- Tests API : 24 unitaires passés, 10 tests sur la stack réelle passés (recherche 3 modes, FR vers sources EN, filtres essais, rétractation exclue, abstention, `evidence_only` sans LLM, injection). Tests racine : 39 passés. Ruff : aucun défaut.
+
+### Coût / stockage réels
+- 0 €. Modèles 1,7 Go (`artifacts/models`, hors Git). Image api 366 Mo. Qdrant 9 Mo disque.
+- RAM au repos après requêtes : api 2,27 Go (limite 3 Go), qdrant 102 Mo, postgres 44 Mo.
+
+### Défauts rencontrés et corrigés
+- Une revue systématique recevait aussi la catégorie « review » : catégorie la plus précise retenue, métadonnées Qdrant mises à jour sans recalcul.
+
+### Limites
+- Génération de réponse indisponible tant que B1 n'est pas tranché ; détection de conflits entre sources indisponible sans génération.
+- Reranking lent sur CPU (p50 8,3 s) ; dense p50 476 ms.
+- Jeu d'évaluation petit et facile, rédigé par une IA : ne prouve pas l'exactitude clinique. Revue médicale requise (B8).
+- Seuil d'abstention non calibré sur un jeu séparé.
+- Post-filtrage de la voie lexicale (suffisant à l'échelle du pilote).
+- Pas d'authentification avant le lot 04 (API sur 127.0.0.1).
+
+### Blocages
+- **B1 — LLM de génération : toujours en attente, bloque la génération et la mesure de fidélité.**
+- B5 (GPU en conteneur) devient utile pour accélérer le reranking.
+- B6 (mémoire) : l'api utilise désormais ~2,3 Go.
+- B2, B3, B4, B7, B8, B9 inchangés.
+
+### Prochaines tâches
+- Lot 03 bis, après décision B1 : brancher le LLM choisi et mesurer la fidélité des réponses.
+- Lot 04 : dossier clinique FHIR synthétique et authentification.
