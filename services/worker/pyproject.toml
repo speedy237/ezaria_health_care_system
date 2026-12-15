@@ -1,0 +1,33 @@
+[project]
+name = "ezaria-worker"
+version = "0.2.0"
+description = "EZARIA - data platform : bronze -> silver -> gold (lot 02). Pilote de recherche."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "psycopg[binary]>=3.2",
+]
+
+[project.scripts]
+ezaria-worker = "ezaria_worker.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ezaria_worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["db: tests d'integration necessitant PostgreSQL (EZARIA_TEST_DATABASE_URL)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

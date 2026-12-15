@@ -132,3 +132,57 @@ uv run ruff check src tests
 
 ### Prochaines tâches (lot 02, non démarré)
 Compose `core` (postgres, qdrant, api, worker) ; silver/gold avec déduplication DOI/PMID/NCT, quarantaine, validation de schéma ; mesures RAM réelles.
+
+## Lot 02 — Plateforme de données
+
+- **Date** : 2026-12-15
+- **Statut** : PASS (porte de validation atteinte), limites listées ci-dessous
+- **Commit** : commit de clôture du lot 02 (voir `git log`)
+- **Push distant** : aucun (non autorisé)
+
+### Tâches accomplies
+- `compose.yaml` racine, profil `core` : postgres 16.15, qdrant 1.20.4, api FastAPI, worker. Images épinglées par digest, ports sur 127.0.0.1, conteneurs applicatifs non-root, secrets via `.env` ignoré par Git (`scripts/init-env.ps1` les génère sans les afficher).
+- `services/worker` (`ezaria-worker`) : migrations SQL, indexation bronze, silver normalisé et dédoublonné (DOI/PMID/PMCID, fusion inter-sources), quarantaine, reprise par fichier, gold (chunks à offsets exacts + index lexical tsvector/GIN), inventaire.
+- `services/api` : `/health/live`, `/health/ready` (vérifie réellement Postgres et Qdrant, 503 sinon), `/api/v1/status` (capacités non livrées annoncées « unavailable »), `/api/v1/inventory`.
+- ADR 0006 (plateforme silver/gold) ; ADR 0004 complété avec la RAM mesurée.
+
+### Commandes exécutées (depuis la racine)
+```
+powershell -File scripts/init-env.ps1
+docker compose --profile core config --quiet
+docker compose --profile core build
+docker compose --profile core up -d postgres qdrant api
+docker compose --profile core run --rm worker run-all     # 2 fois : idempotence
+docker compose --profile core down ; docker compose --profile core up -d   # persistance (sans -v)
+```
+
+### Preuves et résultats
+- Ingestion réelle du bronze du lot 01 : 110 documents (10 en texte intégral PMC OA, fusionnés avec leurs notices Europe PMC), 120 liens document-source, 25 essais, 11 patients synthétiques, 0 quarantaine, 0 observation non-UCUM.
+- Gold : 822 chunks (721 documents, 101 essais), 822/822 offsets exacts vérifiés en SQL ; requête lexicale « HER2 trastuzumab » renvoie des résultats classés.
+- Second `run-all` : 0 fichier retraité, 0 chunk recalculé, totaux identiques (idempotence PASS).
+- Après `down`/`up` : `/health/ready` = ready (schéma 0001, Qdrant HTTP 200), totaux identiques (persistance PASS).
+- Tests worker : 25 passés (18 unitaires + 7 d'intégration sur une base PostgreSQL dédiée `ezaria_test` : migrations idempotentes, double ingestion, fusion par enregistrement pont, interruption `--max-files` puis reprise, quarantaine checksum/titre/licence avec retentative, source non approuvée non ingérée, gold incrémental).
+- Tests API : 4 passés (services absents rapportés en 503, aucune capacité non livrée annoncée, requête d'inventaire identique au worker).
+- Tests racine : 39 passés. Ruff : aucun défaut (worker, api).
+- Recherche de secrets : aucune valeur de `.env` présente dans les fichiers suivis ou à suivre.
+
+### Coût / stockage réels
+- 0 €. RAM au repos : postgres 20–44 Mo, qdrant 88 Mo, api 44 Mo. Base 13 Mo. Images worker 133 Mo, api 150 Mo ; postgres déjà présent, qdrant 204 Mo téléchargés.
+
+### Défauts rencontrés et corrigés
+- Worker en conteneur : `IndexError` sur la résolution de la racine du dépôt ; chemins pris des variables d'environnement.
+- Parseur JATS : expression de résumé mal formée, test `or` sur des éléments ElementTree remplacé par `is None`.
+
+### Limites
+- Pas d'authentification avant le lot 04 : l'API n'est publiée que sur 127.0.0.1 et n'expose que des agrégats.
+- Qdrant sans collection ni embeddings (lot 03).
+- Backend S3/MinIO non implémenté (erreur explicite).
+- Requête d'inventaire dupliquée entre worker et API (égalité testée).
+- Les tests d'intégration exigent `EZARIA_TEST_DATABASE_URL` (sinon ignorés, signalé par pytest).
+- Avertissement de dépréciation Starlette sur `httpx` dans le TestClient, sans effet sur les tests.
+
+### Blocages
+- B1 à B9 inchangés. **B1 (LLM de génération) doit être tranché avant le lot 03.**
+
+### Prochaines tâches (lot 03, non démarré)
+Embeddings et collections Qdrant, recherche hybride lexicale + vectorielle, RAG avec citations ; dépend de la décision B1.

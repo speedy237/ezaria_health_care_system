@@ -19,6 +19,8 @@ Plafond WSL : 8 Go RAM / 4 CPU, partagé avec d'autres stacks. GPU 6 Go. 90 Go d
 
 \* **Estimations d'ordre de grandeur, non mesurées.** Les limites `mem_limit` seront fixées après mesure `docker stats` au lot 02.
 
+**Mesure lot 02 (2026-12-15)**, profil `core` partiel (postgres, qdrant, api ; web, keycloak et hapi-fhir pas encore livrés) : postgres 20–44 Mo, qdrant 88 Mo sans collection, api 44 Mo, soit ~180 Mo au repos. `mem_limit` fixés à 512 / 768 / 384 Mo, worker 512 Mo (voir ADR 0006). L'estimation de 4,5–5,5 Go reste à confirmer quand Keycloak, HAPI FHIR et les embeddings seront présents.
+
 Règle d'exploitation : `core` seul par défaut ; un profil lourd à la fois en plus de `core`.
 
 ## Budget financier

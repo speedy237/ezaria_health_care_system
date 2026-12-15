@@ -1,0 +1,89 @@
+# EZARIA Healthcare System - Docker Compose (lot 02 : profil core).
+# Pilote de recherche, pas un dispositif medical. Ports publies uniquement sur 127.0.0.1.
+# Secrets : .env local (hors Git), cree par scripts/init-env.ps1.
+name: ezaria
+
+x-pg-env: &pg-env
+  POSTGRES_DB: ${POSTGRES_DB:-ezaria}
+  POSTGRES_USER: ${POSTGRES_USER:-ezaria}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant (lancer scripts/init-env.ps1)}
+
+services:
+  postgres:
+    profiles: ["core"]
+    # postgres 16.15-alpine, epingle par digest
+    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    environment: *pg-env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${EZARIA_PG_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+    restart: unless-stopped
+    networks: [internal]
+
+  qdrant:
+    profiles: ["core"]
+    # qdrant v1.20.4, variante non-root, epinglee par digest
+    image: qdrant/qdrant:v1.20.4-unprivileged@sha256:da8c67842e3d12bf4c553f43187e5777a23eaa73a40ed9014a14f6d7198a048c
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?QDRANT_API_KEY manquant (lancer scripts/init-env.ps1)}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrantdata:/qdrant/storage
+    ports:
+      - "127.0.0.1:${EZARIA_QDRANT_PORT:-6333}:6333"
+    mem_limit: 768m
+    restart: unless-stopped
+    networks: [internal]
+
+  api:
+    profiles: ["core"]
+    build: ./services/api
+    image: ezaria-api:0.2.0
+    environment:
+      <<: *pg-env
+      POSTGRES_HOST: postgres
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      EZARIA_PILOT_STATUS: ${EZARIA_PILOT_STATUS:-research-pilot-not-a-medical-device}
+    ports:
+      - "127.0.0.1:${EZARIA_API_PORT:-8000}:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    mem_limit: 384m
+    restart: unless-stopped
+    networks: [internal]
+
+  # Job a la demande : docker compose --profile core run --rm worker run-all
+  worker:
+    profiles: ["core"]
+    build: ./services/worker
+    image: ezaria-worker:0.2.0
+    environment:
+      <<: *pg-env
+      POSTGRES_HOST: postgres
+      EZARIA_REGISTRY: /registry/sources.json
+      EZARIA_BRONZE_URI: /data/bronze
+    volumes:
+      - ./data/bronze:/data/bronze:ro
+      - ./pipelines/acquisition/registry:/registry:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 512m
+    restart: "no"
+    networks: [internal]
+
+volumes:
+  pgdata:
+  qdrantdata:
+
+networks:
+  internal:
+    name: ezaria_internal
