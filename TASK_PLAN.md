@@ -1,0 +1,2 @@
+# Plan
+00 audit → 01 acquisition → 02 data platform → 03 RAG → 04 clinique/FHIR → 05 vision/fusion → 06 extensions → 07 UX → 08 validation → 09 Windows → 10 cloud. P0 d'abord, P1 seulement après tranche verticale. Les lots 04 et 05 peuvent avancer en parallèle après contrats stables. Aucun délai garanti. Chaque lot: tâches, dépendances, tests, preuves, coût/stockage réel, décisions ADR, commit local et mise à jour PROGRESS.md.
