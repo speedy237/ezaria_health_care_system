@@ -22,7 +22,7 @@ def build_phantom(out: Path, seed: str = "ezaria-phantom-001", size: int = 128) 
     img[(xx - c * 0.7) ** 2 + (yy - c) ** 2 <= (0.08 * size) ** 2] = 300
     img[(xx - c * 1.3) ** 2 + (yy - c) ** 2 <= (0.08 * size) ** 2] = -100
 
-    uid = lambda tag: generate_uid(entropy_srcs=[seed, tag])  # noqa: E731 - UID deterministes
+    uid = lambda tag: generate_uid(entropy_srcs=[seed, tag])
 
     meta = FileMetaDataset()
     meta.MediaStorageSOPClassUID = CTImageStorage

@@ -111,5 +111,7 @@ class PubMedConnector(Connector):
             missing = [p for p in batch if p not in got]
             if missing:
                 ctx.stats.notes.append(f"{len(missing)} PMID non renvoyes par efetch : {missing[:5]}")
-        ctx.stats.stopped_reason = ctx.budget.stopped_reason or (
-            "liste esearch epuisee" if not pending else None)
+        if ctx.budget.done():
+            ctx.stats.stopped_reason = ctx.budget.stopped_reason
+        elif not pending:
+            ctx.stats.stopped_reason = "liste esearch epuisee"

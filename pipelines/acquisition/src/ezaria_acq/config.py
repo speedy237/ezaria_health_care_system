@@ -25,9 +25,11 @@ QUOTAS: dict[str, dict[str, int]] = {
 # Plafond d'octets par defaut d'une execution (protection disque) ; surchargeable par --max-bytes.
 DEFAULT_MAX_BYTES = 200 * 1024 * 1024
 
-# Taille moyenne estimee par enregistrement (octets), pour le plan. Estimations, pas des mesures.
+# Taille moyenne par enregistrement (octets), pour le plan. Valeurs mesurees au smoke du
+# 2026-12-15 (arrondies au-dessus) : pubmed ~10,6 Ko, europepmc ~7,1 Ko, pmc_oa ~138 Ko,
+# ctgov ~12 Ko, synthea ~5,4 Mo par patient.
 EST_BYTES_PER_RECORD = {
-    "pubmed": 6_000, "europepmc": 8_000, "pmc_oa": 120_000, "ctgov": 40_000, "synthea": 1_500_000,
+    "pubmed": 11_000, "europepmc": 8_000, "pmc_oa": 140_000, "ctgov": 13_000, "synthea": 5_500_000,
 }
 
 # Premier scenario : oncologie (PRODUCT_SPEC.md). Requetes explicites et versionnees.

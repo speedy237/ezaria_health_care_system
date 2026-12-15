@@ -66,3 +66,69 @@ ADR 0001-0003 acceptées ; ADR 0004 proposée.
 
 ### Prochaines tâches (lot 01, non démarré)
 CLI d'acquisition Python (`catalog/plan/fetch/verify`), connecteurs PubMed/Europe PMC/PMC OA/ClinicalTrials.gov v2, Synthea seed, registre licences machine-readable, quotas smoke.
+
+---
+
+## Lot 01 — Acquisition des données
+
+- **Date** : 2026-12-15 (interrompu le matin par une perte de connexion du poste, repris l'après-midi)
+- **Statut** : PASS (porte de validation atteinte), limites listées ci-dessous
+- **Commits** : `53dcd0e` (code avant tests) puis commit de clôture du lot 01 (voir `git log`)
+- **Push distant** : aucun (non autorisé)
+
+### Tâches accomplies
+- Vérification réelle des API (sondes du 2026-12-15) : PubMed E-utilities, Europe PMC REST (réponses vides intermittentes constatées → retry), ClinicalTrials.gov API 2.0.5, PMC OA. **L'OA Web Service PMC (`oa.fcgi`) renvoie 404** ; bascule sur le bucket public AWS `pmc-oa-opendata` (HTTPS anonyme, sans compte ni coût), qui fournit `license_code` et md5 par article.
+- Registre machine-readable `pipelines/acquisition/registry/sources.json` : 18 sources ; 5 APPROVED (pubmed, europepmc, pmc_oa, ctgov, synthea) avec preuves de licence ; 10 REVIEW ; 3 BLOCKED (MIMIC-IV, MIMIC-CXR, ADNI).
+- Paquet `pipelines/acquisition` (Python 3.12, `uv.lock`) : CLI `ezaria-acq catalog | plan | fetch | verify | import-manual | synth-dicom`, options `--dry-run`, `--limit`, `--max-bytes`, `--query`, `--ids`, `--install-tool`.
+- Connecteurs PubMed, Europe PMC, PMC OA (porte de licence CC0 / CC BY), ClinicalTrials.gov v2, Synthea v4.0.0 (jar sha256 vérifié), import manuel HAS/INCa (revue des droits `pending`), fixture DICOM synthétique.
+- ADR 0005 ; état réel des données : `docs/data/DATA_REGISTRY_STATUS.md` ; mode d'emploi : `pipelines/acquisition/README.md`.
+
+### Commandes exécutées (reproductibles, depuis `pipelines/acquisition`)
+```powershell
+uv sync --group dev --extra dicom
+uv run ezaria-acq catalog
+uv run ezaria-acq plan --quota smoke
+uv run ezaria-acq fetch --source pubmed --quota smoke
+uv run ezaria-acq fetch --source europepmc --quota smoke
+uv run ezaria-acq fetch --source ctgov --quota smoke
+uv run ezaria-acq fetch --source pmc_oa --quota smoke
+uv run ezaria-acq fetch --source pubmed --limit 10        # reprise
+uv run ezaria-acq fetch --source ctgov --limit 5          # reprise
+uv run ezaria-acq fetch --source synthea --quota smoke --dry-run
+uv run ezaria-acq fetch --source synthea --quota smoke    # puis relancé : idempotent
+uv run ezaria-acq synth-dicom --out ..\..\data\fixtures\dicom\synthetic_phantom_001.dcm
+uv run ezaria-acq verify
+uv run pytest -q
+uv run pytest -m network -q
+uv run ruff check src tests
+```
+
+### Preuves et résultats des tests
+- `uv run pytest -q` (hors ligne) : **29 passed, 4 deselected** (Python 3.12.16, pytest 9.2.0). Couvre : registre et portes d'accès (REVIEW/BLOCKED refusés, contrôlé ≠ APPROVED), limite, reprise sans doublon (aucun PMID re-téléchargé), dry-run sans écriture, retry 429/503 et abandon, `--max-bytes`, pagination ctgov et Europe PMC, corps vide, porte de licence PMC OA, md5 PMC, candidats depuis Europe PMC, détection d'altération, immuabilité bronze, masquage des clés, fixture DICOM déterministe.
+- `uv run pytest -m network -q` (API réelles, dossier temporaire) : **4 passed**.
+- `ruff check` : All checks passed. Tests racine : 39 passed.
+- Smoke réel : `ezaria-acq verify` → **PASS** sur les 5 sources : 60 références PubMed (toutes avec résumé), 50 Europe PMC, 10 textes intégraux PMC OA (CC BY 9, CC0 1), 25 essais, 11 patients Synthea ; aucun doublon, aucun checksum en écart. Bronze total ~62,4 Mo.
+- Reproductibilité Synthea : deux générations avec le même seed → 11 bundles patients identiques octet pour octet.
+- Les fichiers de test simulent la forme des API ; leurs contenus sont synthétiques.
+
+### Coût / stockage réels
+- 0 € dépensé. Téléchargements : jar Synthea 201 Mo (outil, hors Git, `artifacts/tools/`) ; données 62,4 Mo (hors Git).
+- Tailles mesurées par enregistrement (base des estimations du plan) : PubMed ~10,6 Ko, Europe PMC ~7,1 Ko, PMC OA ~138 Ko, ctgov ~12 Ko, Synthea ~5,4 Mo par patient → quota P0 estimé à ~0,9 Go au total, dont ~550 Mo Synthea.
+
+### Défauts rencontrés et corrigés
+- Premier téléchargement du jar corrompu (deux reprises concurrentes après la coupure) : sha256 en écart détecté, fichier rejeté, re-téléchargé, sha256 conforme.
+- Raison d'arrêt PubMed erronée (« liste épuisée » au lieu de « limite atteinte ») : corrigée.
+
+### Limites
+- Les statuts APPROVED sont des décisions d'ingénierie fondées sur les pages officielles ; **relecture par Louis attendue**, ce n'est pas un avis juridique. Aucun entraînement de modèle autorisé sur les résumés.
+- HAS et INCa : import manuel prêt mais **aucun document importé** (revue des droits document par document à faire).
+- TCIA et Orphadata : restent en REVIEW, aucune sélection faite (prévue aux lots 05 et 06).
+- Pas de déduplication inter-sources (PubMed ↔ Europe PMC ↔ PMC) : lot 02.
+- Quotas P0 non lancés (smoke uniquement), conformément à « commencer par les quotas smoke ».
+
+### Blocages
+- B1 à B9 du lot 00 inchangés.
+- Aucun nouveau blocage. NCBI_API_KEY toujours optionnelle (débit 3 req/s suffisant au smoke).
+
+### Prochaines tâches (lot 02, non démarré)
+Compose `core` (postgres, qdrant, api, worker) ; silver/gold avec déduplication DOI/PMID/NCT, quarantaine, validation de schéma ; mesures RAM réelles.

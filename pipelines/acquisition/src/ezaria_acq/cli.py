@@ -41,7 +41,7 @@ def cmd_catalog(args: argparse.Namespace, reg: Registry) -> int:
     print(f"{'source':<12} {'statut':<9} {'categorie':<11} {'connecteur':<11} finalites")
     for r in rows:
         print(f"{r['source_id']:<12} {r['status']:<9} {r['category']:<11} "
-              f"{str(r['connector']):<11} {','.join(r['purposes']) or '-'}")
+              f"{r['connector']!s:<11} {','.join(r['purposes']) or '-'}")
     return 0
 
 

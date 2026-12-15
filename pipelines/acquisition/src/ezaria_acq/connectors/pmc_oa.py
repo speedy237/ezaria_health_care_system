@@ -68,7 +68,7 @@ class PMCOAConnector(Connector):
         return None  # pas de comptage global pertinent : les candidats viennent d'Europe PMC
 
     def fetch(self, ctx: FetchContext) -> None:
-        store, client = ctx.store, ctx.client
+        store = ctx.store
         allowed = set(ctx.source.get("allowed_licenses") or [])
         if not allowed:
             raise FetchError("pmc_oa : allowed_licenses vide dans le registre")
@@ -124,7 +124,7 @@ class PMCOAConnector(Connector):
 
         xml_url, md5 = s3_to_https(meta["xml_url"])
         xml_resp = client.get(xml_url)
-        if md5 and hashlib.md5(xml_resp.content).hexdigest() != md5:  # noqa: S324 - controle PMC
+        if md5 and hashlib.md5(xml_resp.content).hexdigest() != md5:
             raise FetchError(f"{pmcid}: md5 du XML different de celui annonce par PMC")
         meta_rel = f"{version_dir}/{version_dir}.json"
         xml_rel = f"{version_dir}/{version_dir}.xml"
