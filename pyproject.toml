@@ -1,0 +1,23 @@
+[project]
+name = "ezaria-workspace"
+version = "0.0.1"
+description = "EZARIA Healthcare System (TEVUNOR AI) - outillage racine du monorepo. Pilote de recherche, pas un dispositif medical."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
