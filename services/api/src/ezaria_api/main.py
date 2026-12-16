@@ -143,6 +143,21 @@ def clinical_capabilities() -> dict[str, str]:
             "trial_matching": "experimental (recoupement lexical ; aucune eligibilite calculee)"}
 
 
+def imaging_capabilities() -> dict[str, str]:
+    """Orthanc (profil imaging) sonde en direct ; la segmentation tourne hors ligne (lot 05)."""
+    url = os.environ.get("ORTHANC_URL", "http://orthanc:8042")
+    pw = os.environ.get("ORTHANC_PASSWORD", "")
+    try:
+        r = httpx.get(f"{url}/system", auth=("ezaria", pw), timeout=2)
+        r.raise_for_status()
+        server = f"operational-research (Orthanc {r.json().get('Version', '?')}, DICOMweb, OHIF)"
+    except (httpx.HTTPError, ValueError) as exc:
+        server = f"unavailable (Orthanc injoignable : {type(exc).__name__} ; profil imaging)"
+    return {"imaging_server": server,
+            "imaging": "experimental (segmentation pulmonaire sur radiographie, jeu NLM "
+                       "Montgomery, evaluation hors ligne ; aucun diagnostic)"}
+
+
 @app.get("/api/v1/status")
 def status() -> dict[str, Any]:
     """Statut reel des capacites. Rien n'est annonce operationnel sans implementation."""
@@ -154,7 +169,7 @@ def status() -> dict[str, Any]:
             "lexical_index": "operational-research",
             **rag_capabilities(),
             **clinical_capabilities(),
-            "imaging": "unavailable (lot 05)",
+            **imaging_capabilities(),
         },
     }
 

@@ -122,6 +122,8 @@ def test_model_lock_is_pinned() -> None:
         assert m["license"] == "apache-2.0"
         if m["role"] == "generator":
             assert len(m["ollama_digest"]) == 64
+        elif m["role"] == "imaging-segmentation":   # poids GitHub release : sha256 fichier
+            assert all(len(v) == 64 for v in m["files"].values())
         else:
             assert len(m["revision"]) == 40 and any(v for v in m["files"].values())
     assert lock_entry("embedding")["dim"] == 1024

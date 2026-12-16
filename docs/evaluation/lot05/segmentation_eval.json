@@ -1,0 +1,4470 @@
+{
+ "task": "segmentation pulmonaire, radiographie thoracique de face",
+ "dataset": {
+  "name": "NLM Montgomery County CXR Set",
+  "cases": 138,
+  "unit": "1 image = 1 patient (pas de fuite inter-patient)",
+  "license": "public NLM, aucune licence explicite : recherche, citation"
+ },
+ "provenance": {
+  "model": "torchxrayvision.chestx_det.PSPNet",
+  "torchxrayvision": "1.5.7",
+  "torch": "2.15.0+cpu",
+  "weights_sha256": "019b167eac6b729fc1bb92bbbc185fc1730aaa65819f4e3fe718186cadc044fc",
+  "weights_training_data": "ChestX-Det (Apache-2.0), sans image Montgomery",
+  "preprocessing": "remplissage carre, 512 px, normalisation [-1024,1024], seuil 0.5",
+  "evaluation_resolution": "resolution d'origine (masques NLM)",
+  "status": "EXPERIMENTAL - non valide cliniquement"
+ },
+ "host": {
+  "cpu": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "threads": 4,
+  "device": "cpu"
+ },
+ "summary": {
+  "model.dice": {
+   "n": 138,
+   "mean": 0.8651,
+   "median": 0.8664,
+   "min": 0.7935,
+   "p05": 0.8238,
+   "ci95_mean": [
+    0.861,
+    0.8688
+   ]
+  },
+  "model.iou": {
+   "n": 138,
+   "mean": 0.763,
+   "median": 0.7643,
+   "min": 0.6577,
+   "p05": 0.7004,
+   "ci95_mean": [
+    0.7567,
+    0.7687
+   ]
+  },
+  "model.dice_left": {
+   "n": 138,
+   "mean": 0.8253,
+   "median": 0.8284,
+   "min": 0.7012,
+   "p05": 0.7684,
+   "ci95_mean": [
+    0.8192,
+    0.831
+   ]
+  },
+  "model.dice_right": {
+   "n": 138,
+   "mean": 0.9005,
+   "median": 0.9039,
+   "min": 0.7186,
+   "p05": 0.8512,
+   "ci95_mean": [
+    0.8956,
+    0.9049
+   ]
+  },
+  "model.dice.normal": {
+   "n": 80,
+   "mean": 0.865,
+   "median": 0.8638,
+   "min": 0.7943,
+   "p05": 0.8274,
+   "ci95_mean": [
+    0.8603,
+    0.8699
+   ]
+  },
+  "model.dice.tb": {
+   "n": 58,
+   "mean": 0.8651,
+   "median": 0.8709,
+   "min": 0.7935,
+   "p05": 0.8123,
+   "ci95_mean": [
+    0.8586,
+    0.8711
+   ]
+  },
+  "baseline.dice": {
+   "n": 138,
+   "mean": 0.3299,
+   "median": 0.0059,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.2693,
+    0.3881
+   ]
+  },
+  "baseline.iou": {
+   "n": 138,
+   "mean": 0.2605,
+   "median": 0.0029,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.2094,
+    0.3105
+   ]
+  },
+  "baseline.dice_left": {
+   "n": 138,
+   "mean": 0.1834,
+   "median": 0.0,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.1244,
+    0.2434
+   ]
+  },
+  "baseline.dice_right": {
+   "n": 138,
+   "mean": 0.3887,
+   "median": 0.0,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.3197,
+    0.4584
+   ]
+  },
+  "baseline.dice.normal": {
+   "n": 80,
+   "mean": 0.3129,
+   "median": 0.0,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.2387,
+    0.3938
+   ]
+  },
+  "baseline.dice.tb": {
+   "n": 58,
+   "mean": 0.3534,
+   "median": 0.5112,
+   "min": 0.0,
+   "p05": 0.0,
+   "ci95_mean": [
+    0.2681,
+    0.4376
+   ]
+  },
+  "model.dice.sans_abstention": {
+   "n": 134,
+   "mean": 0.8655,
+   "median": 0.8673,
+   "min": 0.7935,
+   "p05": 0.8228,
+   "ci95_mean": [
+    0.8615,
+    0.8693
+   ]
+  },
+  "abstentions": 4,
+  "model_better_than_baseline": 123,
+  "seconds_per_image_model": {
+   "n": 138,
+   "mean": 7.4236,
+   "median": 7.4224,
+   "min": 6.5869,
+   "p05": 6.9121,
+   "ci95_mean": [
+    7.3753,
+    7.475
+   ]
+  }
+ },
+ "cases": [
+  {
+   "case_id": "MCUCXR_0001_0",
+   "pseudo_id": "MC-0001",
+   "label_abnormal": false,
+   "image_sha256": "754d3ef3986e8682624f2e1c2cd14aacd3a503869f965a38235b6b07465e12da",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8764,
+    "iou": 0.78,
+    "dice_left": 0.8549,
+    "dice_right": 0.8975
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1087,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.29
+  },
+  {
+   "case_id": "MCUCXR_0002_0",
+   "pseudo_id": "MC-0002",
+   "label_abnormal": false,
+   "image_sha256": "15d5fd2d870d166e1b95d51e0d62080057d7be66bebec49eb47cb1b92ea0c007",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.827,
+    "iou": 0.705,
+    "dice_left": 0.7955,
+    "dice_right": 0.8585
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.13,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.09
+  },
+  {
+   "case_id": "MCUCXR_0003_0",
+   "pseudo_id": "MC-0003",
+   "label_abnormal": false,
+   "image_sha256": "56fdf66348025487d6b18a9483b9cbc3ed9a12581abb207bb51f04faf37d2fc5",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8418,
+    "iou": 0.7268,
+    "dice_left": 0.8309,
+    "dice_right": 0.8516
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.78
+  },
+  {
+   "case_id": "MCUCXR_0004_0",
+   "pseudo_id": "MC-0004",
+   "label_abnormal": false,
+   "image_sha256": "41b10c7b35613138f68fd8b7d3ad92589636304f0064f73dbc9d0c0e45e7644a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8655,
+    "iou": 0.7629,
+    "dice_left": 0.8232,
+    "dice_right": 0.9038
+   },
+   "baseline": {
+    "dice": 0.7478,
+    "iou": 0.5972,
+    "dice_left": 0.7878,
+    "dice_right": 0.7114
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1084,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 8.09
+  },
+  {
+   "case_id": "MCUCXR_0005_0",
+   "pseudo_id": "MC-0005",
+   "label_abnormal": false,
+   "image_sha256": "6ebc18fcd0528b8e9c36ca28d8c9a46dc303147d215542f91c79ea473752c630",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8695,
+    "iou": 0.7692,
+    "dice_left": 0.8165,
+    "dice_right": 0.9204
+   },
+   "baseline": {
+    "dice": 0.637,
+    "iou": 0.4674,
+    "dice_left": 0.0,
+    "dice_right": 0.9316
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1002,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.11
+  },
+  {
+   "case_id": "MCUCXR_0006_0",
+   "pseudo_id": "MC-0006",
+   "label_abnormal": false,
+   "image_sha256": "5dccaecfc6c08341ec4ab4437085d65acf607e622c4b4f90df32a785d6891b4c",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8523,
+    "iou": 0.7426,
+    "dice_left": 0.81,
+    "dice_right": 0.892
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.13,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.46
+  },
+  {
+   "case_id": "MCUCXR_0008_0",
+   "pseudo_id": "MC-0008",
+   "label_abnormal": false,
+   "image_sha256": "bb8f5ea73da3af05228dd4a48f31f000cacf03a736992f41a68299d8171bed5c",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8605,
+    "iou": 0.7552,
+    "dice_left": 0.8171,
+    "dice_right": 0.9003
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1141,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.04
+  },
+  {
+   "case_id": "MCUCXR_0011_0",
+   "pseudo_id": "MC-0011",
+   "label_abnormal": false,
+   "image_sha256": "a0395314047dc34f5ff19b2fc39dc8fc55e59055be318dbe6676bd6ee4b93793",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8967,
+    "iou": 0.8127,
+    "dice_left": 0.8663,
+    "dice_right": 0.9239
+   },
+   "baseline": {
+    "dice": 0.5996,
+    "iou": 0.4282,
+    "dice_left": 0.0,
+    "dice_right": 0.8842
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0978,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.56
+  },
+  {
+   "case_id": "MCUCXR_0013_0",
+   "pseudo_id": "MC-0013",
+   "label_abnormal": false,
+   "image_sha256": "fb9af469086aef1fdacbcc373e66184bbba0ebcd29b9a26c6799c9598f6ee5fc",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8584,
+    "iou": 0.752,
+    "dice_left": 0.7876,
+    "dice_right": 0.9241
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.112,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.95
+  },
+  {
+   "case_id": "MCUCXR_0015_0",
+   "pseudo_id": "MC-0015",
+   "label_abnormal": false,
+   "image_sha256": "e6b7e672379b6a801ce5153c341820c7465f681b34d69cff24d216ca8641d090",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8461,
+    "iou": 0.7332,
+    "dice_left": 0.8128,
+    "dice_right": 0.877
+   },
+   "baseline": {
+    "dice": 0.609,
+    "iou": 0.4378,
+    "dice_left": 0.0,
+    "dice_right": 0.8906
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1025,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.77
+  },
+  {
+   "case_id": "MCUCXR_0016_0",
+   "pseudo_id": "MC-0016",
+   "label_abnormal": false,
+   "image_sha256": "ca640b5b47342c5b1de276d528ad89bc6f480357d780222417f5d1188970e3e2",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8787,
+    "iou": 0.7836,
+    "dice_left": 0.847,
+    "dice_right": 0.912
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1135,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.28
+  },
+  {
+   "case_id": "MCUCXR_0017_0",
+   "pseudo_id": "MC-0017",
+   "label_abnormal": false,
+   "image_sha256": "e76f182ec40284765122afd40047fe0df0fb3ca1e617b2f43999f6dc5af504e2",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8693,
+    "iou": 0.7688,
+    "dice_left": 0.8381,
+    "dice_right": 0.8979
+   },
+   "baseline": {
+    "dice": 0.8979,
+    "iou": 0.8147,
+    "dice_left": 0.912,
+    "dice_right": 0.8843
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1257,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.49
+  },
+  {
+   "case_id": "MCUCXR_0019_0",
+   "pseudo_id": "MC-0019",
+   "label_abnormal": false,
+   "image_sha256": "034da5a4400b4265200bb708163f51196d156ecdacad8643b942ccd9df677526",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8684,
+    "iou": 0.7673,
+    "dice_left": 0.8332,
+    "dice_right": 0.9012
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1061,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.9
+  },
+  {
+   "case_id": "MCUCXR_0020_0",
+   "pseudo_id": "MC-0020",
+   "label_abnormal": false,
+   "image_sha256": "d90d8cc8ac2b919df27c039d79525e2df4028e9be7a17e5b98b49ac87d12fde6",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8897,
+    "iou": 0.8014,
+    "dice_left": 0.866,
+    "dice_right": 0.9124
+   },
+   "baseline": {
+    "dice": 0.5681,
+    "iou": 0.3967,
+    "dice_left": 0.0,
+    "dice_right": 0.8636
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1019,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.78
+  },
+  {
+   "case_id": "MCUCXR_0021_0",
+   "pseudo_id": "MC-0021",
+   "label_abnormal": false,
+   "image_sha256": "5d9d23863ec8d96e811197a8d31ff610c44cea34ecadf54f6092b0ac7ba17d74",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.869,
+    "iou": 0.7684,
+    "dice_left": 0.8265,
+    "dice_right": 0.9053
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1172,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.59
+  },
+  {
+   "case_id": "MCUCXR_0022_0",
+   "pseudo_id": "MC-0022",
+   "label_abnormal": false,
+   "image_sha256": "f032fd33169e783adf609278853f84f372577afde0dd4bc974da5401712c7860",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9013,
+    "iou": 0.8204,
+    "dice_left": 0.8912,
+    "dice_right": 0.9108
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1148,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.66
+  },
+  {
+   "case_id": "MCUCXR_0023_0",
+   "pseudo_id": "MC-0023",
+   "label_abnormal": false,
+   "image_sha256": "7404a158c63876ca3d9682a2ce9c8cc6daf5b488fe930d3202ac2f92a3be6876",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9043,
+    "iou": 0.8253,
+    "dice_left": 0.876,
+    "dice_right": 0.9312
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1069,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.0
+  },
+  {
+   "case_id": "MCUCXR_0024_0",
+   "pseudo_id": "MC-0024",
+   "label_abnormal": false,
+   "image_sha256": "cd03025858ef7753af7e9d3a71a4ab5395dfb230885b861b8fc8ca503ba35cec",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8589,
+    "iou": 0.7527,
+    "dice_left": 0.7931,
+    "dice_right": 0.9254
+   },
+   "baseline": {
+    "dice": 0.5887,
+    "iou": 0.4172,
+    "dice_left": 0.0,
+    "dice_right": 0.8783
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1084,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.37
+  },
+  {
+   "case_id": "MCUCXR_0026_0",
+   "pseudo_id": "MC-0026",
+   "label_abnormal": false,
+   "image_sha256": "9d7819bf3849a694bb76e611b73de7343c04f1cfdccaa89ff9d97e13169b6078",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8403,
+    "iou": 0.7246,
+    "dice_left": 0.7748,
+    "dice_right": 0.8998
+   },
+   "baseline": {
+    "dice": 0.7938,
+    "iou": 0.6582,
+    "dice_left": 0.8403,
+    "dice_right": 0.7518
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1246,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.74
+  },
+  {
+   "case_id": "MCUCXR_0027_0",
+   "pseudo_id": "MC-0027",
+   "label_abnormal": false,
+   "image_sha256": "4df8b39bdd4d2d63377dca1abb94dfc4062074fe7befbf9c5ad79ae9b534d812",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8276,
+    "iou": 0.7059,
+    "dice_left": 0.7814,
+    "dice_right": 0.8658
+   },
+   "baseline": {
+    "dice": 0.8483,
+    "iou": 0.7366,
+    "dice_left": 0.8649,
+    "dice_right": 0.8347
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1105,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.5
+  },
+  {
+   "case_id": "MCUCXR_0028_0",
+   "pseudo_id": "MC-0028",
+   "label_abnormal": false,
+   "image_sha256": "a966be5a73aadf53840df72447982e2c33a25e64376ed8b10eb32767f146994e",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8422,
+    "iou": 0.7274,
+    "dice_left": 0.7951,
+    "dice_right": 0.8841
+   },
+   "baseline": {
+    "dice": 0.5821,
+    "iou": 0.4105,
+    "dice_left": 0.0,
+    "dice_right": 0.857
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1047,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.18
+  },
+  {
+   "case_id": "MCUCXR_0029_0",
+   "pseudo_id": "MC-0029",
+   "label_abnormal": false,
+   "image_sha256": "8bb307a1be7a29ca04030c555c85f5e67a40daaf0ee0a326b4f91849dda93c16",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8777,
+    "iou": 0.7821,
+    "dice_left": 0.831,
+    "dice_right": 0.9214
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1052,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.51
+  },
+  {
+   "case_id": "MCUCXR_0030_0",
+   "pseudo_id": "MC-0030",
+   "label_abnormal": false,
+   "image_sha256": "7acfe6a99e90474ebc0ea5bd32dd7695bffda96e33c80c8e3969d9c85be97c0a",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8962,
+    "iou": 0.8119,
+    "dice_left": 0.8674,
+    "dice_right": 0.923
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1035,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.24
+  },
+  {
+   "case_id": "MCUCXR_0031_0",
+   "pseudo_id": "MC-0031",
+   "label_abnormal": false,
+   "image_sha256": "ca586d1640072b793c747ab107b3f6db32f258d4b595c090d6c443c7d3de4507",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9024,
+    "iou": 0.8221,
+    "dice_left": 0.8612,
+    "dice_right": 0.9417
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1142,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.64
+  },
+  {
+   "case_id": "MCUCXR_0035_0",
+   "pseudo_id": "MC-0035",
+   "label_abnormal": false,
+   "image_sha256": "d15aee38a1fb8342fb3bf6f25ab17b3e6d0eab090bb66755b76f90544fa60421",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8575,
+    "iou": 0.7506,
+    "dice_left": 0.8001,
+    "dice_right": 0.9057
+   },
+   "baseline": {
+    "dice": 0.8697,
+    "iou": 0.7694,
+    "dice_left": 0.8767,
+    "dice_right": 0.8641
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1043,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.38
+  },
+  {
+   "case_id": "MCUCXR_0038_0",
+   "pseudo_id": "MC-0038",
+   "label_abnormal": false,
+   "image_sha256": "9adb2e4180532e4d97a3bfe297184aa8a1e87cb5d955d4653f72902feac92a79",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8628,
+    "iou": 0.7588,
+    "dice_left": 0.8285,
+    "dice_right": 0.8925
+   },
+   "baseline": {
+    "dice": 0.8531,
+    "iou": 0.7438,
+    "dice_left": 0.8627,
+    "dice_right": 0.8446
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1008,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.34
+  },
+  {
+   "case_id": "MCUCXR_0040_0",
+   "pseudo_id": "MC-0040",
+   "label_abnormal": false,
+   "image_sha256": "293f573857605a6bd2de5c05caaa8e1d1abda6bb45d0f7c66fcf87a0db8786e7",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8875,
+    "iou": 0.7978,
+    "dice_left": 0.8766,
+    "dice_right": 0.8976
+   },
+   "baseline": {
+    "dice": 0.6,
+    "iou": 0.4286,
+    "dice_left": 0.0,
+    "dice_right": 0.9046
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1172,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.69
+  },
+  {
+   "case_id": "MCUCXR_0041_0",
+   "pseudo_id": "MC-0041",
+   "label_abnormal": false,
+   "image_sha256": "017f9851a46b5e7590a4a3ffa938a49bb12811077eaf49a2618cb2fcb49ffae9",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8656,
+    "iou": 0.7631,
+    "dice_left": 0.8035,
+    "dice_right": 0.921
+   },
+   "baseline": {
+    "dice": 0.8867,
+    "iou": 0.7965,
+    "dice_left": 0.8859,
+    "dice_right": 0.8874
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1317,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.25
+  },
+  {
+   "case_id": "MCUCXR_0042_0",
+   "pseudo_id": "MC-0042",
+   "label_abnormal": false,
+   "image_sha256": "d2e4a2dfa6820dada246c8a7074be9f891507749def02bf6bbf35b264e432977",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.858,
+    "iou": 0.7513,
+    "dice_left": 0.7994,
+    "dice_right": 0.9108
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1245,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.29
+  },
+  {
+   "case_id": "MCUCXR_0043_0",
+   "pseudo_id": "MC-0043",
+   "label_abnormal": false,
+   "image_sha256": "4f70938ee20610cc1648076564929fcac6422fabdc1e6b4c051018c87c413a04",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8547,
+    "iou": 0.7462,
+    "dice_left": 0.8682,
+    "dice_right": 0.8397
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.111,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.91
+  },
+  {
+   "case_id": "MCUCXR_0044_0",
+   "pseudo_id": "MC-0044",
+   "label_abnormal": false,
+   "image_sha256": "98d3e68ba04d1a1f9f570ccf8ebe11967ba45db50e53da31574e69ab3123389a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8716,
+    "iou": 0.7724,
+    "dice_left": 0.8611,
+    "dice_right": 0.8815
+   },
+   "baseline": {
+    "dice": 0.8849,
+    "iou": 0.7936,
+    "dice_left": 0.9016,
+    "dice_right": 0.869
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0977,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.29
+  },
+  {
+   "case_id": "MCUCXR_0045_0",
+   "pseudo_id": "MC-0045",
+   "label_abnormal": false,
+   "image_sha256": "357a7265b7f965e74fdf7ec3278529d0fa910f6c85bb27d03ca6ed29570a7cb6",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8696,
+    "iou": 0.7693,
+    "dice_left": 0.8106,
+    "dice_right": 0.9225
+   },
+   "baseline": {
+    "dice": 0.9039,
+    "iou": 0.8247,
+    "dice_left": 0.9183,
+    "dice_right": 0.8921
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1222,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.17
+  },
+  {
+   "case_id": "MCUCXR_0046_0",
+   "pseudo_id": "MC-0046",
+   "label_abnormal": false,
+   "image_sha256": "c085234bbbfeb888acf26ee636669e7aa7059febc718bc203205752e89665f6a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8875,
+    "iou": 0.7977,
+    "dice_left": 0.8444,
+    "dice_right": 0.9272
+   },
+   "baseline": {
+    "dice": 0.8908,
+    "iou": 0.803,
+    "dice_left": 0.8885,
+    "dice_right": 0.8929
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1075,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.2
+  },
+  {
+   "case_id": "MCUCXR_0047_0",
+   "pseudo_id": "MC-0047",
+   "label_abnormal": false,
+   "image_sha256": "70e7ba352ca7d42ad93eb2ad03c4d1aca54e65b19f4b4afca39507ade26e2fe9",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8497,
+    "iou": 0.7387,
+    "dice_left": 0.774,
+    "dice_right": 0.9146
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1044,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.29
+  },
+  {
+   "case_id": "MCUCXR_0048_0",
+   "pseudo_id": "MC-0048",
+   "label_abnormal": false,
+   "image_sha256": "3b19f2f655c0aee0e6e8876dd20ac090af747d6d7c5bd8291462157f623fc5fd",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8633,
+    "iou": 0.7595,
+    "dice_left": 0.7921,
+    "dice_right": 0.9289
+   },
+   "baseline": {
+    "dice": 0.6282,
+    "iou": 0.4579,
+    "dice_left": 0.0,
+    "dice_right": 0.9072
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1111,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.56
+  },
+  {
+   "case_id": "MCUCXR_0049_0",
+   "pseudo_id": "MC-0049",
+   "label_abnormal": false,
+   "image_sha256": "e18263f402d7693daafb998942738a85651271cd253c46841085c5cdb239bf29",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8577,
+    "iou": 0.7509,
+    "dice_left": 0.7728,
+    "dice_right": 0.9296
+   },
+   "baseline": {
+    "dice": 0.7481,
+    "iou": 0.5976,
+    "dice_left": 0.8088,
+    "dice_right": 0.6984
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1122,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.26
+  },
+  {
+   "case_id": "MCUCXR_0051_0",
+   "pseudo_id": "MC-0051",
+   "label_abnormal": false,
+   "image_sha256": "b8e8ba64f5bf39725728abb5817c94fa58f2c9f74835539b2ffd98ffc689052b",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8831,
+    "iou": 0.7907,
+    "dice_left": 0.8472,
+    "dice_right": 0.9167
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0943,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.08
+  },
+  {
+   "case_id": "MCUCXR_0052_0",
+   "pseudo_id": "MC-0052",
+   "label_abnormal": false,
+   "image_sha256": "cf2b71c54dcbe9e359683443a5038879d1339af5a50234498243ed47e287d302",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8246,
+    "iou": 0.7015,
+    "dice_left": 0.7483,
+    "dice_right": 0.887
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1185,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.21
+  },
+  {
+   "case_id": "MCUCXR_0053_0",
+   "pseudo_id": "MC-0053",
+   "label_abnormal": false,
+   "image_sha256": "f37c5fb99d31973e4063fc7a545003d4141d8f6e25c295801408d9f918fd7626",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8476,
+    "iou": 0.7355,
+    "dice_left": 0.787,
+    "dice_right": 0.896
+   },
+   "baseline": {
+    "dice": 0.599,
+    "iou": 0.4276,
+    "dice_left": 0.0,
+    "dice_right": 0.8494
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1131,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.25
+  },
+  {
+   "case_id": "MCUCXR_0054_0",
+   "pseudo_id": "MC-0054",
+   "label_abnormal": false,
+   "image_sha256": "1056bf68f29db9bbaa4184d8377aa31b75a65d0305ff35bd319eacdbbee8812a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8651,
+    "iou": 0.7622,
+    "dice_left": 0.8392,
+    "dice_right": 0.8899
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1023,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.55
+  },
+  {
+   "case_id": "MCUCXR_0055_0",
+   "pseudo_id": "MC-0055",
+   "label_abnormal": false,
+   "image_sha256": "60ebbbbc802c2621d243653bba2413a5453df27300a2d7e60dc96720a03122b8",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8557,
+    "iou": 0.7477,
+    "dice_left": 0.8151,
+    "dice_right": 0.8926
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.101,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.21
+  },
+  {
+   "case_id": "MCUCXR_0056_0",
+   "pseudo_id": "MC-0056",
+   "label_abnormal": false,
+   "image_sha256": "3334463cff7e1d8966439058d9e7c20fcc4f91220a2314b2cf8d5fad77ecc0cb",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8551,
+    "iou": 0.7469,
+    "dice_left": 0.8264,
+    "dice_right": 0.8812
+   },
+   "baseline": {
+    "dice": 0.7482,
+    "iou": 0.5978,
+    "dice_left": 0.8214,
+    "dice_right": 0.6737
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1147,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.39
+  },
+  {
+   "case_id": "MCUCXR_0057_0",
+   "pseudo_id": "MC-0057",
+   "label_abnormal": false,
+   "image_sha256": "c5e7f2bc6f4cfc299397db3bd35e2f6bcea29c21450c8956bbac046ed72b7f5b",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8596,
+    "iou": 0.7538,
+    "dice_left": 0.8197,
+    "dice_right": 0.8969
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1047,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.45
+  },
+  {
+   "case_id": "MCUCXR_0058_0",
+   "pseudo_id": "MC-0058",
+   "label_abnormal": false,
+   "image_sha256": "36b03371e99a019fce5c9ac8293f79959f627a98c896b850f66dc8d387eabfa6",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8571,
+    "iou": 0.7499,
+    "dice_left": 0.8454,
+    "dice_right": 0.868
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1074,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.18
+  },
+  {
+   "case_id": "MCUCXR_0059_0",
+   "pseudo_id": "MC-0059",
+   "label_abnormal": false,
+   "image_sha256": "91177526a666aabbbc19974457878ea38c896380f00f0c8882f5ece4c99880d3",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8623,
+    "iou": 0.7579,
+    "dice_left": 0.8173,
+    "dice_right": 0.9021
+   },
+   "baseline": {
+    "dice": 0.8918,
+    "iou": 0.8047,
+    "dice_left": 0.882,
+    "dice_right": 0.9
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1046,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.19
+  },
+  {
+   "case_id": "MCUCXR_0060_0",
+   "pseudo_id": "MC-0060",
+   "label_abnormal": false,
+   "image_sha256": "9489b956193f76ab73c1c662e84a655a78054bf6962063921970d7bd65b3b289",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8701,
+    "iou": 0.7701,
+    "dice_left": 0.83,
+    "dice_right": 0.9027
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1633,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [
+    "incertitude elevee (0.16)"
+   ],
+   "abstain": true,
+   "seconds_model": 7.25
+  },
+  {
+   "case_id": "MCUCXR_0061_0",
+   "pseudo_id": "MC-0061",
+   "label_abnormal": false,
+   "image_sha256": "531bec199f535382fbbc5ec864e16cb0113d03bec2f7bea519a5d35bf85b59c9",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.7943,
+    "iou": 0.6588,
+    "dice_left": 0.7253,
+    "dice_right": 0.8549
+   },
+   "baseline": {
+    "dice": 0.3568,
+    "iou": 0.2172,
+    "dice_left": 0.0,
+    "dice_right": 0.4655
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1259,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.33
+  },
+  {
+   "case_id": "MCUCXR_0062_0",
+   "pseudo_id": "MC-0062",
+   "label_abnormal": false,
+   "image_sha256": "2ac998e93bf1c89c52f6ce4d8e7921cb432bdf57aec3b52900293d29c2a6bcba",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8362,
+    "iou": 0.7185,
+    "dice_left": 0.783,
+    "dice_right": 0.8842
+   },
+   "baseline": {
+    "dice": 0.0299,
+    "iou": 0.0152,
+    "dice_left": 0.0655,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1084,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.46
+  },
+  {
+   "case_id": "MCUCXR_0063_0",
+   "pseudo_id": "MC-0063",
+   "label_abnormal": false,
+   "image_sha256": "9b547c3e88a962e059dce918f01716293c77c8d1362dac9a3dcf0202a243bc74",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8461,
+    "iou": 0.7332,
+    "dice_left": 0.7775,
+    "dice_right": 0.9118
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1032,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.53
+  },
+  {
+   "case_id": "MCUCXR_0064_0",
+   "pseudo_id": "MC-0064",
+   "label_abnormal": false,
+   "image_sha256": "dab1d232ef5e946669db71df2b03837a35018e8f4e419e94773201a723c48e5e",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8462,
+    "iou": 0.7333,
+    "dice_left": 0.7559,
+    "dice_right": 0.9247
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1166,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.43
+  },
+  {
+   "case_id": "MCUCXR_0068_0",
+   "pseudo_id": "MC-0068",
+   "label_abnormal": false,
+   "image_sha256": "22c17ac9de3366666a57d5cc3cd19834f4091ce9814edbc10692af016dbca07a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8729,
+    "iou": 0.7745,
+    "dice_left": 0.8625,
+    "dice_right": 0.8835
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1201,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.3
+  },
+  {
+   "case_id": "MCUCXR_0069_0",
+   "pseudo_id": "MC-0069",
+   "label_abnormal": false,
+   "image_sha256": "178613053a1d9177e5d8753bfe57a01a96bfa803f2216ba061a530bb92939995",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8772,
+    "iou": 0.7812,
+    "dice_left": 0.8604,
+    "dice_right": 0.8928
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1058,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.36
+  },
+  {
+   "case_id": "MCUCXR_0070_0",
+   "pseudo_id": "MC-0070",
+   "label_abnormal": false,
+   "image_sha256": "487b5fd7dfce50c785c50894bdedeb88d91bfa976dc7692a5eda12cae275287d",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8324,
+    "iou": 0.7129,
+    "dice_left": 0.7997,
+    "dice_right": 0.8631
+   },
+   "baseline": {
+    "dice": 0.5441,
+    "iou": 0.3738,
+    "dice_left": 0.8705,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.119,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.54
+  },
+  {
+   "case_id": "MCUCXR_0071_0",
+   "pseudo_id": "MC-0071",
+   "label_abnormal": false,
+   "image_sha256": "ce3d2cc6e9ad9c8e68fe135e9e30142806747ae96c5c544d441a2c21f1913d6a",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8624,
+    "iou": 0.7581,
+    "dice_left": 0.8436,
+    "dice_right": 0.8799
+   },
+   "baseline": {
+    "dice": 0.0091,
+    "iou": 0.0046,
+    "dice_left": 0.0,
+    "dice_right": 0.0175
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1031,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.78
+  },
+  {
+   "case_id": "MCUCXR_0072_0",
+   "pseudo_id": "MC-0072",
+   "label_abnormal": false,
+   "image_sha256": "55ca782f3acd41baa061d7f50c45db08908adcab95955e3f327202add91f86b9",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8553,
+    "iou": 0.7472,
+    "dice_left": 0.7964,
+    "dice_right": 0.9114
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1204,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.64
+  },
+  {
+   "case_id": "MCUCXR_0074_0",
+   "pseudo_id": "MC-0074",
+   "label_abnormal": false,
+   "image_sha256": "3ae933102130037c877d70dbabf846f3c55cc9a406b23c7292d548dcd3a39461",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8489,
+    "iou": 0.7375,
+    "dice_left": 0.781,
+    "dice_right": 0.9073
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1211,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.52
+  },
+  {
+   "case_id": "MCUCXR_0075_0",
+   "pseudo_id": "MC-0075",
+   "label_abnormal": false,
+   "image_sha256": "ff94471c313f48d92d3b530723ad128517d10cbdef31060f035e0a58fbbf0b59",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8699,
+    "iou": 0.7697,
+    "dice_left": 0.8451,
+    "dice_right": 0.8916
+   },
+   "baseline": {
+    "dice": 0.9144,
+    "iou": 0.8423,
+    "dice_left": 0.9072,
+    "dice_right": 0.921
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.103,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.73
+  },
+  {
+   "case_id": "MCUCXR_0077_0",
+   "pseudo_id": "MC-0077",
+   "label_abnormal": false,
+   "image_sha256": "61f646d87a0d375888f2cad89a4e8263df6506ce904232f30887fefd0544824a",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8453,
+    "iou": 0.732,
+    "dice_left": 0.7855,
+    "dice_right": 0.898
+   },
+   "baseline": {
+    "dice": 0.4862,
+    "iou": 0.3212,
+    "dice_left": 0.0,
+    "dice_right": 0.6497
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1153,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.57
+  },
+  {
+   "case_id": "MCUCXR_0079_0",
+   "pseudo_id": "MC-0079",
+   "label_abnormal": false,
+   "image_sha256": "1108b41ae8c803c4b44c53f59e56004610889534efc171773822a46d7c88398f",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9013,
+    "iou": 0.8204,
+    "dice_left": 0.8761,
+    "dice_right": 0.9258
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1137,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.63
+  },
+  {
+   "case_id": "MCUCXR_0080_0",
+   "pseudo_id": "MC-0080",
+   "label_abnormal": false,
+   "image_sha256": "13b5b49d0d7b3679683336cb82889debfcf352fcdcfe7f8ef53f9507b421866f",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8274,
+    "iou": 0.7056,
+    "dice_left": 0.7907,
+    "dice_right": 0.8628
+   },
+   "baseline": {
+    "dice": 0.9192,
+    "iou": 0.8504,
+    "dice_left": 0.9223,
+    "dice_right": 0.9161
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1226,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.55
+  },
+  {
+   "case_id": "MCUCXR_0081_0",
+   "pseudo_id": "MC-0081",
+   "label_abnormal": false,
+   "image_sha256": "5be69ce018c3c5ad67da83b7e9534dcc7895ffecb9487de521cc13c15d69b33f",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8959,
+    "iou": 0.8115,
+    "dice_left": 0.8594,
+    "dice_right": 0.929
+   },
+   "baseline": {
+    "dice": 0.5817,
+    "iou": 0.4102,
+    "dice_left": 0.0,
+    "dice_right": 0.8679
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1019,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.99
+  },
+  {
+   "case_id": "MCUCXR_0082_0",
+   "pseudo_id": "MC-0082",
+   "label_abnormal": false,
+   "image_sha256": "2bcbe9de5dc853f5f69929a3f6b4f8d82f161ca84f6b6e28f0b8118e75ac85f7",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8752,
+    "iou": 0.778,
+    "dice_left": 0.8584,
+    "dice_right": 0.8906
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1074,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.82
+  },
+  {
+   "case_id": "MCUCXR_0083_0",
+   "pseudo_id": "MC-0083",
+   "label_abnormal": false,
+   "image_sha256": "9db260f715a02f05c0b761a722cd6e9081990dac68a0b9c0755b2432d75487ef",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8914,
+    "iou": 0.8041,
+    "dice_left": 0.8728,
+    "dice_right": 0.9116
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1057,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.63
+  },
+  {
+   "case_id": "MCUCXR_0084_0",
+   "pseudo_id": "MC-0084",
+   "label_abnormal": false,
+   "image_sha256": "6f52232dd0fb0e7d9eaf5a01128d66ef565cd144e32c4efc5607e84c3840b552",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8112,
+    "iou": 0.6824,
+    "dice_left": 0.7189,
+    "dice_right": 0.897
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1181,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.15
+  },
+  {
+   "case_id": "MCUCXR_0085_0",
+   "pseudo_id": "MC-0085",
+   "label_abnormal": false,
+   "image_sha256": "f687cc0b788c8068aaa9d56c72bd9cf20ceca2b712089a512bf85d48188e3e62",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8534,
+    "iou": 0.7442,
+    "dice_left": 0.7984,
+    "dice_right": 0.906
+   },
+   "baseline": {
+    "dice": 0.616,
+    "iou": 0.4451,
+    "dice_left": 0.0,
+    "dice_right": 0.9033
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1194,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.64
+  },
+  {
+   "case_id": "MCUCXR_0086_0",
+   "pseudo_id": "MC-0086",
+   "label_abnormal": false,
+   "image_sha256": "a764d5d277e84bfbc92eb182847aca041673fc4d25bb0556dfd3737205610a0c",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8622,
+    "iou": 0.7577,
+    "dice_left": 0.8177,
+    "dice_right": 0.9
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1103,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.03
+  },
+  {
+   "case_id": "MCUCXR_0087_0",
+   "pseudo_id": "MC-0087",
+   "label_abnormal": false,
+   "image_sha256": "0b027c35c3a3f2e6bd93bfa5f6cea78136997b742ff8aa9e7b4c8e0762410404",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.881,
+    "iou": 0.7874,
+    "dice_left": 0.8371,
+    "dice_right": 0.9203
+   },
+   "baseline": {
+    "dice": 0.8535,
+    "iou": 0.7445,
+    "dice_left": 0.8636,
+    "dice_right": 0.8446
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1081,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.19
+  },
+  {
+   "case_id": "MCUCXR_0089_0",
+   "pseudo_id": "MC-0089",
+   "label_abnormal": false,
+   "image_sha256": "b32116336719b47c62569e063c48f0c72d951bee3190d3f030ff99718d43be9f",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8941,
+    "iou": 0.8086,
+    "dice_left": 0.8483,
+    "dice_right": 0.9361
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1003,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.82
+  },
+  {
+   "case_id": "MCUCXR_0090_0",
+   "pseudo_id": "MC-0090",
+   "label_abnormal": false,
+   "image_sha256": "568492d74ccafa60dcafba488eb502a007e77a893a2c6223b676e0c2d4fdd8ab",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.899,
+    "iou": 0.8166,
+    "dice_left": 0.8567,
+    "dice_right": 0.9377
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.107,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.36
+  },
+  {
+   "case_id": "MCUCXR_0091_0",
+   "pseudo_id": "MC-0091",
+   "label_abnormal": false,
+   "image_sha256": "af3e17430aa436f519d747179879beb4731dce661fd2b56b4e2f995eb60395b0",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8613,
+    "iou": 0.7563,
+    "dice_left": 0.8421,
+    "dice_right": 0.8789
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1067,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.55
+  },
+  {
+   "case_id": "MCUCXR_0092_0",
+   "pseudo_id": "MC-0092",
+   "label_abnormal": false,
+   "image_sha256": "d16fde57415d752bca4dd192b405cfefb03519bf5b8760d3efaadcf9264b8e9d",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.864,
+    "iou": 0.7605,
+    "dice_left": 0.8261,
+    "dice_right": 0.8988
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1199,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.32
+  },
+  {
+   "case_id": "MCUCXR_0094_0",
+   "pseudo_id": "MC-0094",
+   "label_abnormal": false,
+   "image_sha256": "3627bc46c515027cf0a65b7e87962a04fc18a8ce891057fad6833dd6367fd273",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8462,
+    "iou": 0.7334,
+    "dice_left": 0.7859,
+    "dice_right": 0.9004
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1159,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.57
+  },
+  {
+   "case_id": "MCUCXR_0095_0",
+   "pseudo_id": "MC-0095",
+   "label_abnormal": false,
+   "image_sha256": "2627f6e6710b3f8f37b0f4ba39fe919b4551118c9335220800b20d7aeb0f30de",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8684,
+    "iou": 0.7674,
+    "dice_left": 0.7873,
+    "dice_right": 0.9396
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1144,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.41
+  },
+  {
+   "case_id": "MCUCXR_0096_0",
+   "pseudo_id": "MC-0096",
+   "label_abnormal": false,
+   "image_sha256": "fac7532b38f2caec72534116b7002b3665bbf1c1a8da3eae2fbabe7729799e7c",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8636,
+    "iou": 0.7599,
+    "dice_left": 0.7919,
+    "dice_right": 0.9269
+   },
+   "baseline": {
+    "dice": 0.6197,
+    "iou": 0.449,
+    "dice_left": 0.0023,
+    "dice_right": 0.8912
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1061,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 8.0
+  },
+  {
+   "case_id": "MCUCXR_0097_0",
+   "pseudo_id": "MC-0097",
+   "label_abnormal": false,
+   "image_sha256": "54a2b6416c7d257589d4acc9a7fc935f3081ad8a6ff7fe8185f76ddc1588d05d",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8941,
+    "iou": 0.8085,
+    "dice_left": 0.835,
+    "dice_right": 0.9447
+   },
+   "baseline": {
+    "dice": 0.612,
+    "iou": 0.4409,
+    "dice_left": 0.0,
+    "dice_right": 0.8797
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1081,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.65
+  },
+  {
+   "case_id": "MCUCXR_0099_0",
+   "pseudo_id": "MC-0099",
+   "label_abnormal": false,
+   "image_sha256": "6a67109cfff83eb267716da8ee64db494278bddd3080c99d5010b37c5f7f40d0",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9077,
+    "iou": 0.831,
+    "dice_left": 0.8852,
+    "dice_right": 0.9286
+   },
+   "baseline": {
+    "dice": 0.6419,
+    "iou": 0.4726,
+    "dice_left": 0.0,
+    "dice_right": 0.94
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1025,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.42
+  },
+  {
+   "case_id": "MCUCXR_0100_0",
+   "pseudo_id": "MC-0100",
+   "label_abnormal": false,
+   "image_sha256": "4ef8cf50d126b5854303083a6c485fdda73555e3b33035a81898560d41716e91",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8763,
+    "iou": 0.7799,
+    "dice_left": 0.854,
+    "dice_right": 0.8975
+   },
+   "baseline": {
+    "dice": 0.5569,
+    "iou": 0.3859,
+    "dice_left": 0.0,
+    "dice_right": 0.8526
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0979,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.16
+  },
+  {
+   "case_id": "MCUCXR_0101_0",
+   "pseudo_id": "MC-0101",
+   "label_abnormal": false,
+   "image_sha256": "b9650b96952a6930c14edac602a9e1ce577526f8d4a9e628572171ef7c4c28b1",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8745,
+    "iou": 0.777,
+    "dice_left": 0.8211,
+    "dice_right": 0.9276
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0996,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.59
+  },
+  {
+   "case_id": "MCUCXR_0102_0",
+   "pseudo_id": "MC-0102",
+   "label_abnormal": false,
+   "image_sha256": "88475a99bc72bfcbed1ac6f98f418e51e105f2eb8b3e50dab739ed81885e2120",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8905,
+    "iou": 0.8027,
+    "dice_left": 0.856,
+    "dice_right": 0.922
+   },
+   "baseline": {
+    "dice": 0.9125,
+    "iou": 0.839,
+    "dice_left": 0.9142,
+    "dice_right": 0.911
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1155,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.38
+  },
+  {
+   "case_id": "MCUCXR_0103_0",
+   "pseudo_id": "MC-0103",
+   "label_abnormal": false,
+   "image_sha256": "963c29252c10bc99faa53f5b5126d7cf19dbbbd4cc67cc7479ff778aa0853098",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.89,
+    "iou": 0.8018,
+    "dice_left": 0.8642,
+    "dice_right": 0.9148
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1121,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.37
+  },
+  {
+   "case_id": "MCUCXR_0104_1",
+   "pseudo_id": "MC-0104",
+   "label_abnormal": true,
+   "image_sha256": "079741458b058a14b26e1c3e48f8056e01c1ec75119293eb5456b55bff4cdb16",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9064,
+    "iou": 0.8289,
+    "dice_left": 0.8552,
+    "dice_right": 0.9498
+   },
+   "baseline": {
+    "dice": 0.9472,
+    "iou": 0.8997,
+    "dice_left": 0.9351,
+    "dice_right": 0.957
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1107,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.2
+  },
+  {
+   "case_id": "MCUCXR_0108_1",
+   "pseudo_id": "MC-0108",
+   "label_abnormal": true,
+   "image_sha256": "3d9f4a33ad2b4240a55f4d2eb3fdd9b471ea569e216bb47b15189b67d9556d62",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8849,
+    "iou": 0.7936,
+    "dice_left": 0.832,
+    "dice_right": 0.9254
+   },
+   "baseline": {
+    "dice": 0.4473,
+    "iou": 0.2881,
+    "dice_left": 0.8002,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1224,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.47
+  },
+  {
+   "case_id": "MCUCXR_0113_1",
+   "pseudo_id": "MC-0113",
+   "label_abnormal": true,
+   "image_sha256": "7bf349f6b9379be0cd212bffc687252882473e073c5aab8eb43af03b171c3add",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8125,
+    "iou": 0.6843,
+    "dice_left": 0.7618,
+    "dice_right": 0.8694
+   },
+   "baseline": {
+    "dice": 0.5454,
+    "iou": 0.375,
+    "dice_left": 0.837,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1334,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.57
+  },
+  {
+   "case_id": "MCUCXR_0117_1",
+   "pseudo_id": "MC-0117",
+   "label_abnormal": true,
+   "image_sha256": "2e8b6b7e00a81b2d98b056bd8898e292aa8177b18e6650de8d31311edb5ed562",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8196,
+    "iou": 0.6944,
+    "dice_left": 0.7924,
+    "dice_right": 0.8479
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1322,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.22
+  },
+  {
+   "case_id": "MCUCXR_0126_1",
+   "pseudo_id": "MC-0126",
+   "label_abnormal": true,
+   "image_sha256": "f8e6c005ad85b2e36d9951b7ebba9e4099904e75f0f1de364acd82ddfccafde6",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8073,
+    "iou": 0.6768,
+    "dice_left": 0.879,
+    "dice_right": 0.7186
+   },
+   "baseline": {
+    "dice": 0.2205,
+    "iou": 0.1239,
+    "dice_left": 0.0,
+    "dice_right": 0.4032
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1483,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.73
+  },
+  {
+   "case_id": "MCUCXR_0140_1",
+   "pseudo_id": "MC-0140",
+   "label_abnormal": true,
+   "image_sha256": "35bb134787b720bacdecf1b61413f6861a219f35c1d28676abd23ea0ea24c0bd",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8744,
+    "iou": 0.7768,
+    "dice_left": 0.8435,
+    "dice_right": 0.9039
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1212,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.3
+  },
+  {
+   "case_id": "MCUCXR_0141_1",
+   "pseudo_id": "MC-0141",
+   "label_abnormal": true,
+   "image_sha256": "54e877d3a19bae56d1f6cb2f565251ba2ecac2428a737bfabbc4833ffd4f4138",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8781,
+    "iou": 0.7827,
+    "dice_left": 0.8473,
+    "dice_right": 0.9049
+   },
+   "baseline": {
+    "dice": 0.0026,
+    "iou": 0.0013,
+    "dice_left": 0.0057,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0956,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.22
+  },
+  {
+   "case_id": "MCUCXR_0142_1",
+   "pseudo_id": "MC-0142",
+   "label_abnormal": true,
+   "image_sha256": "97d36e56e7cc4ee3d372ca23b89106237f597b60c7218b4c31c0a2cd1ecb53ae",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8748,
+    "iou": 0.7774,
+    "dice_left": 0.827,
+    "dice_right": 0.9171
+   },
+   "baseline": {
+    "dice": 0.595,
+    "iou": 0.4234,
+    "dice_left": 0.0,
+    "dice_right": 0.8808
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1176,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 8.11
+  },
+  {
+   "case_id": "MCUCXR_0144_1",
+   "pseudo_id": "MC-0144",
+   "label_abnormal": true,
+   "image_sha256": "9a755d9177b43d2d421a94d4becee0a4ce6978d64cf1730f7527eda043e7a7fc",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8832,
+    "iou": 0.7908,
+    "dice_left": 0.8586,
+    "dice_right": 0.9053
+   },
+   "baseline": {
+    "dice": 0.8907,
+    "iou": 0.8029,
+    "dice_left": 0.8559,
+    "dice_right": 0.919
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1167,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.71
+  },
+  {
+   "case_id": "MCUCXR_0150_1",
+   "pseudo_id": "MC-0150",
+   "label_abnormal": true,
+   "image_sha256": "82bd01ef149f6e1a4cd02b4176719c2b7f2423b044b777e935006bd625511092",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8764,
+    "iou": 0.7799,
+    "dice_left": 0.8106,
+    "dice_right": 0.9287
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1221,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.62
+  },
+  {
+   "case_id": "MCUCXR_0162_1",
+   "pseudo_id": "MC-0162",
+   "label_abnormal": true,
+   "image_sha256": "660c85a59576e7ed9fad5b953375127c864c7588afe88ff29818e822fdd90980",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.898,
+    "iou": 0.8148,
+    "dice_left": 0.9013,
+    "dice_right": 0.8942
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1053,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.53
+  },
+  {
+   "case_id": "MCUCXR_0166_1",
+   "pseudo_id": "MC-0166",
+   "label_abnormal": true,
+   "image_sha256": "390bc263c635285fde7e93b02c41a059112af5a4c85fc4812d7b6079164d9f0d",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8862,
+    "iou": 0.7957,
+    "dice_left": 0.8769,
+    "dice_right": 0.8964
+   },
+   "baseline": {
+    "dice": 0.5827,
+    "iou": 0.4111,
+    "dice_left": 0.0,
+    "dice_right": 0.9177
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1039,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.6
+  },
+  {
+   "case_id": "MCUCXR_0170_1",
+   "pseudo_id": "MC-0170",
+   "label_abnormal": true,
+   "image_sha256": "f59d978a64a6b6fc48cd591478bf31bd9bdd8b5087611cd5b1f2003010f534cf",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8883,
+    "iou": 0.7991,
+    "dice_left": 0.8827,
+    "dice_right": 0.8946
+   },
+   "baseline": {
+    "dice": 0.5743,
+    "iou": 0.4028,
+    "dice_left": 0.0,
+    "dice_right": 0.9115
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1123,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.02
+  },
+  {
+   "case_id": "MCUCXR_0173_1",
+   "pseudo_id": "MC-0173",
+   "label_abnormal": true,
+   "image_sha256": "c4c5c9c04c322244a0f99bbc88f3109b9b789bda644d97adf38c798c7b02b1d3",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8707,
+    "iou": 0.7711,
+    "dice_left": 0.8066,
+    "dice_right": 0.9268
+   },
+   "baseline": {
+    "dice": 0.6503,
+    "iou": 0.4818,
+    "dice_left": 0.0,
+    "dice_right": 0.9226
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1232,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.38
+  },
+  {
+   "case_id": "MCUCXR_0182_1",
+   "pseudo_id": "MC-0182",
+   "label_abnormal": true,
+   "image_sha256": "1eef095386026f67b3e0bddef42523ad84cfdfa801acf39a4bed2601178edec9",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8528,
+    "iou": 0.7434,
+    "dice_left": 0.8376,
+    "dice_right": 0.8692
+   },
+   "baseline": {
+    "dice": 0.5555,
+    "iou": 0.3846,
+    "dice_left": 0.0,
+    "dice_right": 0.8815
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1128,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.8
+  },
+  {
+   "case_id": "MCUCXR_0188_1",
+   "pseudo_id": "MC-0188",
+   "label_abnormal": true,
+   "image_sha256": "7d538c9be133302c1e3617947d0d61294c46f59a0106e38606995c10b320b5e6",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.9159,
+    "iou": 0.8449,
+    "dice_left": 0.9045,
+    "dice_right": 0.9277
+   },
+   "baseline": {
+    "dice": 0.5481,
+    "iou": 0.3775,
+    "dice_left": 0.0,
+    "dice_right": 0.8588
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1151,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.8
+  },
+  {
+   "case_id": "MCUCXR_0194_1",
+   "pseudo_id": "MC-0194",
+   "label_abnormal": true,
+   "image_sha256": "9dae64258e7119e51f14b2c289391946d975745f9f883c3f49f910b60cac3df5",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8447,
+    "iou": 0.7312,
+    "dice_left": 0.8468,
+    "dice_right": 0.8427
+   },
+   "baseline": {
+    "dice": 0.5556,
+    "iou": 0.3846,
+    "dice_left": 0.0,
+    "dice_right": 0.8847
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1118,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.74
+  },
+  {
+   "case_id": "MCUCXR_0195_1",
+   "pseudo_id": "MC-0195",
+   "label_abnormal": true,
+   "image_sha256": "535b728f6ac647941ee020b18012c27a0ac770040aa0a7786aac7f6ae12084b3",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8458,
+    "iou": 0.7328,
+    "dice_left": 0.8058,
+    "dice_right": 0.8801
+   },
+   "baseline": {
+    "dice": 0.5647,
+    "iou": 0.3934,
+    "dice_left": 0.0,
+    "dice_right": 0.8365
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1097,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.22
+  },
+  {
+   "case_id": "MCUCXR_0196_1",
+   "pseudo_id": "MC-0196",
+   "label_abnormal": true,
+   "image_sha256": "4bb73f967c7ae22ff0a89eff5ee078ffe61f9788d3d26097b1c6a53710babef4",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8657,
+    "iou": 0.7631,
+    "dice_left": 0.7965,
+    "dice_right": 0.9138
+   },
+   "baseline": {
+    "dice": 0.8205,
+    "iou": 0.6956,
+    "dice_left": 0.7334,
+    "dice_right": 0.8708
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1104,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.61
+  },
+  {
+   "case_id": "MCUCXR_0203_1",
+   "pseudo_id": "MC-0203",
+   "label_abnormal": true,
+   "image_sha256": "94792adc5cd4433d35b5eb4c2b4fdf0f178d9c61d6297ffc1f1a2dab84555593",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8418,
+    "iou": 0.7268,
+    "dice_left": 0.8305,
+    "dice_right": 0.8528
+   },
+   "baseline": {
+    "dice": 0.5234,
+    "iou": 0.3544,
+    "dice_left": 0.0,
+    "dice_right": 0.8135
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1187,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.58
+  },
+  {
+   "case_id": "MCUCXR_0213_1",
+   "pseudo_id": "MC-0213",
+   "label_abnormal": true,
+   "image_sha256": "fcdb47eff0965fa434198bf16fc0f48f01b964971ad3b4a3679c05485d56f135",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8395,
+    "iou": 0.7234,
+    "dice_left": 0.8073,
+    "dice_right": 0.868
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1292,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.94
+  },
+  {
+   "case_id": "MCUCXR_0218_1",
+   "pseudo_id": "MC-0218",
+   "label_abnormal": true,
+   "image_sha256": "bf79a6c7f58a8dcf6cd13d28d8de524e6b68c883b45b1b07392057641ac25366",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.873,
+    "iou": 0.7745,
+    "dice_left": 0.8766,
+    "dice_right": 0.8696
+   },
+   "baseline": {
+    "dice": 0.5761,
+    "iou": 0.4045,
+    "dice_left": 0.0,
+    "dice_right": 0.873
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1134,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 8.27
+  },
+  {
+   "case_id": "MCUCXR_0223_1",
+   "pseudo_id": "MC-0223",
+   "label_abnormal": true,
+   "image_sha256": "f6e1fcac6c648a02ca87f81b25403fa395000b0ef41cc7fee585c5c5046d8e0d",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8613,
+    "iou": 0.7563,
+    "dice_left": 0.816,
+    "dice_right": 0.9007
+   },
+   "baseline": {
+    "dice": 0.9054,
+    "iou": 0.8272,
+    "dice_left": 0.9057,
+    "dice_right": 0.9052
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1194,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.56
+  },
+  {
+   "case_id": "MCUCXR_0228_1",
+   "pseudo_id": "MC-0228",
+   "label_abnormal": true,
+   "image_sha256": "5ec954d1b02a5a811e8d9f499e855ee5d8a7fd7a58e6898e08f27736cb5e7718",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8975,
+    "iou": 0.8141,
+    "dice_left": 0.8572,
+    "dice_right": 0.9339
+   },
+   "baseline": {
+    "dice": 0.8719,
+    "iou": 0.7729,
+    "dice_left": 0.8962,
+    "dice_right": 0.8506
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1149,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.48
+  },
+  {
+   "case_id": "MCUCXR_0243_1",
+   "pseudo_id": "MC-0243",
+   "label_abnormal": true,
+   "image_sha256": "f966e35079c92cc3fd6824f69ba50b99bd0b5e72493d389f8b186f670b126a2a",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8685,
+    "iou": 0.7675,
+    "dice_left": 0.7957,
+    "dice_right": 0.9339
+   },
+   "baseline": {
+    "dice": 0.664,
+    "iou": 0.497,
+    "dice_left": 0.0,
+    "dice_right": 0.9336
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1233,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.15
+  },
+  {
+   "case_id": "MCUCXR_0251_1",
+   "pseudo_id": "MC-0251",
+   "label_abnormal": true,
+   "image_sha256": "cbab0c435a5986ec1f469817228c7014d27bb45562a871c53e06f5358f011a10",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.7935,
+    "iou": 0.6577,
+    "dice_left": 0.766,
+    "dice_right": 0.8263
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1455,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.35
+  },
+  {
+   "case_id": "MCUCXR_0253_1",
+   "pseudo_id": "MC-0253",
+   "label_abnormal": true,
+   "image_sha256": "91699ddda3bf436f994532f08d25a3ee7f18d7addde309d14cdce54eaadace54",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8876,
+    "iou": 0.7979,
+    "dice_left": 0.8452,
+    "dice_right": 0.9267
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1045,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.51
+  },
+  {
+   "case_id": "MCUCXR_0254_1",
+   "pseudo_id": "MC-0254",
+   "label_abnormal": true,
+   "image_sha256": "9f4a804570cdd37ef8da4ebe99cf11b9f7310b3650805db697ca8787decc1140",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8757,
+    "iou": 0.7789,
+    "dice_left": 0.8368,
+    "dice_right": 0.9124
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1036,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.82
+  },
+  {
+   "case_id": "MCUCXR_0255_1",
+   "pseudo_id": "MC-0255",
+   "label_abnormal": true,
+   "image_sha256": "e3131b66c2512f7fbf31d607819a49b98fa991729e02f5e0b3faac998f03dade",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.871,
+    "iou": 0.7715,
+    "dice_left": 0.8283,
+    "dice_right": 0.9112
+   },
+   "baseline": {
+    "dice": 0.61,
+    "iou": 0.4388,
+    "dice_left": 0.0,
+    "dice_right": 0.8978
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1063,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.27
+  },
+  {
+   "case_id": "MCUCXR_0258_1",
+   "pseudo_id": "MC-0258",
+   "label_abnormal": true,
+   "image_sha256": "5da92b8ed8641e2be6b15e939cab8c7efb0272594fdde2e39359fb443fb76bfe",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8369,
+    "iou": 0.7195,
+    "dice_left": 0.7688,
+    "dice_right": 0.8862
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1727,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [
+    "incertitude elevee (0.17)"
+   ],
+   "abstain": true,
+   "seconds_model": 7.49
+  },
+  {
+   "case_id": "MCUCXR_0264_1",
+   "pseudo_id": "MC-0264",
+   "label_abnormal": true,
+   "image_sha256": "f54faeef0f9762f9e14c02e9b206b1b2ecb75a5a2c7a6ca7978e611229df682d",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8719,
+    "iou": 0.7728,
+    "dice_left": 0.8229,
+    "dice_right": 0.9126
+   },
+   "baseline": {
+    "dice": 0.6301,
+    "iou": 0.46,
+    "dice_left": 0.0098,
+    "dice_right": 0.9005
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1139,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.28
+  },
+  {
+   "case_id": "MCUCXR_0266_1",
+   "pseudo_id": "MC-0266",
+   "label_abnormal": true,
+   "image_sha256": "55f241f5fd54c37bb64bea8234c4b31023c315902f73d1b80536c20c6862e8d9",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8572,
+    "iou": 0.7501,
+    "dice_left": 0.7924,
+    "dice_right": 0.9087
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1106,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.67
+  },
+  {
+   "case_id": "MCUCXR_0275_1",
+   "pseudo_id": "MC-0275",
+   "label_abnormal": true,
+   "image_sha256": "84866a22ee595bb8aea3d518b6c64d29e53cb215c66b9da0559f41741d8473ea",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8951,
+    "iou": 0.8101,
+    "dice_left": 0.8141,
+    "dice_right": 0.9507
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1235,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.76
+  },
+  {
+   "case_id": "MCUCXR_0282_1",
+   "pseudo_id": "MC-0282",
+   "label_abnormal": true,
+   "image_sha256": "80ee88603c4b113e1859f7619b3bc1c35c64b4dab717d459f5a0898aede3d569",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8797,
+    "iou": 0.7853,
+    "dice_left": 0.8019,
+    "dice_right": 0.9416
+   },
+   "baseline": {
+    "dice": 0.6218,
+    "iou": 0.4512,
+    "dice_left": 0.0,
+    "dice_right": 0.8605
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1254,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.38
+  },
+  {
+   "case_id": "MCUCXR_0289_1",
+   "pseudo_id": "MC-0289",
+   "label_abnormal": true,
+   "image_sha256": "8eade2396ecefeaea8c0060b37bc799fc904b72e8b0c37313ab6e08f004fe52f",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8833,
+    "iou": 0.7909,
+    "dice_left": 0.8304,
+    "dice_right": 0.9377
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.114,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.44
+  },
+  {
+   "case_id": "MCUCXR_0294_1",
+   "pseudo_id": "MC-0294",
+   "label_abnormal": true,
+   "image_sha256": "672d753667542f8ecd5534c8b48ea76d9cab62c78be8d1f7d0a57feb10e2bdda",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8557,
+    "iou": 0.7477,
+    "dice_left": 0.7965,
+    "dice_right": 0.9074
+   },
+   "baseline": {
+    "dice": 0.5378,
+    "iou": 0.3678,
+    "dice_left": 0.0,
+    "dice_right": 0.8001
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1242,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.46
+  },
+  {
+   "case_id": "MCUCXR_0301_1",
+   "pseudo_id": "MC-0301",
+   "label_abnormal": true,
+   "image_sha256": "d48e5d2ddd329468e5ce3e2e266a4d5115567837c838cff5cf02432ee8495d5f",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8994,
+    "iou": 0.8172,
+    "dice_left": 0.8756,
+    "dice_right": 0.9258
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1261,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.03
+  },
+  {
+   "case_id": "MCUCXR_0309_1",
+   "pseudo_id": "MC-0309",
+   "label_abnormal": true,
+   "image_sha256": "764b62a471804de8e20d8f6d1ebeeb6de65065010cb760985659e98f2fda6c06",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8391,
+    "iou": 0.7229,
+    "dice_left": 0.7937,
+    "dice_right": 0.8787
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1521,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [
+    "incertitude elevee (0.15)"
+   ],
+   "abstain": true,
+   "seconds_model": 7.36
+  },
+  {
+   "case_id": "MCUCXR_0311_1",
+   "pseudo_id": "MC-0311",
+   "label_abnormal": true,
+   "image_sha256": "a966e361502a530f88a46432b660b612f069c968dcd1657396a9a7dcc3c91ba0",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8544,
+    "iou": 0.7457,
+    "dice_left": 0.8607,
+    "dice_right": 0.8492
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1587,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [
+    "incertitude elevee (0.16)"
+   ],
+   "abstain": true,
+   "seconds_model": 7.66
+  },
+  {
+   "case_id": "MCUCXR_0313_1",
+   "pseudo_id": "MC-0313",
+   "label_abnormal": true,
+   "image_sha256": "2bc208d0c49653b4829819380ecb4d7cff4b020de09718376221b3ef5f4b595b",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8635,
+    "iou": 0.7599,
+    "dice_left": 0.8283,
+    "dice_right": 0.893
+   },
+   "baseline": {
+    "dice": 0.628,
+    "iou": 0.4577,
+    "dice_left": 0.0,
+    "dice_right": 0.905
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1065,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.8
+  },
+  {
+   "case_id": "MCUCXR_0316_1",
+   "pseudo_id": "MC-0316",
+   "label_abnormal": true,
+   "image_sha256": "271651062cc4994d1e02abf081d1ce4b5f1deedee2d3caced92ce533a475a9b2",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.859,
+    "iou": 0.7529,
+    "dice_left": 0.8171,
+    "dice_right": 0.8942
+   },
+   "baseline": {
+    "dice": 0.6221,
+    "iou": 0.4515,
+    "dice_left": 0.0,
+    "dice_right": 0.896
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1128,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.61
+  },
+  {
+   "case_id": "MCUCXR_0331_1",
+   "pseudo_id": "MC-0331",
+   "label_abnormal": true,
+   "image_sha256": "29c45487617c78cdfe70db4ab8329fda115e408d03a08f94564d6d939d7e9bbc",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8822,
+    "iou": 0.7892,
+    "dice_left": 0.8334,
+    "dice_right": 0.927
+   },
+   "baseline": {
+    "dice": 0.5741,
+    "iou": 0.4027,
+    "dice_left": 0.9204,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.108,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.65
+  },
+  {
+   "case_id": "MCUCXR_0334_1",
+   "pseudo_id": "MC-0334",
+   "label_abnormal": true,
+   "image_sha256": "8116e234cc72927fa74937ff4a22e8c794ff09af4d1e7237b163fa232667b11b",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8794,
+    "iou": 0.7848,
+    "dice_left": 0.8466,
+    "dice_right": 0.9099
+   },
+   "baseline": {
+    "dice": 0.9033,
+    "iou": 0.8237,
+    "dice_left": 0.916,
+    "dice_right": 0.8916
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1087,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.58
+  },
+  {
+   "case_id": "MCUCXR_0338_1",
+   "pseudo_id": "MC-0338",
+   "label_abnormal": true,
+   "image_sha256": "ad6e4c09138230ab82f42ff4521f17e339c5c61af8c725515a8234ba8dd81aec",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8655,
+    "iou": 0.7629,
+    "dice_left": 0.8307,
+    "dice_right": 0.8959
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.0901,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 6.93
+  },
+  {
+   "case_id": "MCUCXR_0348_1",
+   "pseudo_id": "MC-0348",
+   "label_abnormal": true,
+   "image_sha256": "cd469627526a79754847d5d3eeb416c1d699112d88c3be4fe77b9d906d333cb9",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.811,
+    "iou": 0.6821,
+    "dice_left": 0.7012,
+    "dice_right": 0.8888
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1439,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.85
+  },
+  {
+   "case_id": "MCUCXR_0350_1",
+   "pseudo_id": "MC-0350",
+   "label_abnormal": true,
+   "image_sha256": "3082645d379e9e77d249b6bc7f79b67945b3eccbce128afb13531918111b11f8",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8783,
+    "iou": 0.7831,
+    "dice_left": 0.8492,
+    "dice_right": 0.9072
+   },
+   "baseline": {
+    "dice": 0.5946,
+    "iou": 0.423,
+    "dice_left": 0.0,
+    "dice_right": 0.8954
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1051,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.91
+  },
+  {
+   "case_id": "MCUCXR_0352_1",
+   "pseudo_id": "MC-0352",
+   "label_abnormal": true,
+   "image_sha256": "b3a393f3977bb0532d1a1cc92cdc2b77dae75246b94836910468896156ba47d3",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8634,
+    "iou": 0.7596,
+    "dice_left": 0.8183,
+    "dice_right": 0.9042
+   },
+   "baseline": {
+    "dice": 0.5987,
+    "iou": 0.4272,
+    "dice_left": 0.0,
+    "dice_right": 0.8812
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1031,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.18
+  },
+  {
+   "case_id": "MCUCXR_0354_1",
+   "pseudo_id": "MC-0354",
+   "label_abnormal": true,
+   "image_sha256": "849375254397ca1d6492c67b61b3faa50d0709cd7448974d82225f84298dff62",
+   "shape": [
+    4020,
+    4892
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8818,
+    "iou": 0.7886,
+    "dice_left": 0.8327,
+    "dice_right": 0.923
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.117,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.65
+  },
+  {
+   "case_id": "MCUCXR_0362_1",
+   "pseudo_id": "MC-0362",
+   "label_abnormal": true,
+   "image_sha256": "dd1c4f3ae4cb729bcb2052455fd58b782e0064721b6f3fbae8dbfc47c81ff737",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.845,
+    "iou": 0.7316,
+    "dice_left": 0.8288,
+    "dice_right": 0.8626
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1341,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.63
+  },
+  {
+   "case_id": "MCUCXR_0367_1",
+   "pseudo_id": "MC-0367",
+   "label_abnormal": true,
+   "image_sha256": "3c3dfee5930cb0e121716a8fc59e2378ae21cda509c6a4dfe2611e4761353522",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8405,
+    "iou": 0.7249,
+    "dice_left": 0.8264,
+    "dice_right": 0.8553
+   },
+   "baseline": {
+    "dice": 0.499,
+    "iou": 0.3325,
+    "dice_left": 0.0,
+    "dice_right": 0.806
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1103,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.25
+  },
+  {
+   "case_id": "MCUCXR_0369_1",
+   "pseudo_id": "MC-0369",
+   "label_abnormal": true,
+   "image_sha256": "dfbba4d8856d7577eb98e598f57a402d15d8c44d843972eb2c55009407b1fd16",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8295,
+    "iou": 0.7086,
+    "dice_left": 0.8132,
+    "dice_right": 0.8462
+   },
+   "baseline": {
+    "dice": 0.7903,
+    "iou": 0.6533,
+    "dice_left": 0.8523,
+    "dice_right": 0.7173
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1094,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.48
+  },
+  {
+   "case_id": "MCUCXR_0372_1",
+   "pseudo_id": "MC-0372",
+   "label_abnormal": true,
+   "image_sha256": "a775a5ccbe57e4c4e2b5322d874717ce5642be4418229d82fff58d3d86a9964d",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.872,
+    "iou": 0.7731,
+    "dice_left": 0.8423,
+    "dice_right": 0.9035
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1139,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 8.28
+  },
+  {
+   "case_id": "MCUCXR_0375_1",
+   "pseudo_id": "MC-0375",
+   "label_abnormal": true,
+   "image_sha256": "2fadf3a17e10cd0e6eae958c1844ab334b4b18736d27d6ae2bad364a1d9ed9a9",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.874,
+    "iou": 0.7763,
+    "dice_left": 0.8692,
+    "dice_right": 0.8791
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1224,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.61
+  },
+  {
+   "case_id": "MCUCXR_0383_1",
+   "pseudo_id": "MC-0383",
+   "label_abnormal": true,
+   "image_sha256": "32089155eb977431f7b0ddfd8ee15e62f39c8e814896960228bae639a841f27b",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8643,
+    "iou": 0.761,
+    "dice_left": 0.8225,
+    "dice_right": 0.9025
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1067,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.41
+  },
+  {
+   "case_id": "MCUCXR_0387_1",
+   "pseudo_id": "MC-0387",
+   "label_abnormal": true,
+   "image_sha256": "353eb675ed32f8c04cc7fbc92e576cec40dbc2295f57285c6ecfcbd768cdbb07",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8674,
+    "iou": 0.7659,
+    "dice_left": 0.84,
+    "dice_right": 0.8924
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1109,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.38
+  },
+  {
+   "case_id": "MCUCXR_0390_1",
+   "pseudo_id": "MC-0390",
+   "label_abnormal": true,
+   "image_sha256": "6e3c3557c10dea99b484cf75da5e85cc5baa458386056ca94b250394f1a961a3",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8921,
+    "iou": 0.8053,
+    "dice_left": 0.862,
+    "dice_right": 0.9195
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.123,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.5
+  },
+  {
+   "case_id": "MCUCXR_0393_1",
+   "pseudo_id": "MC-0393",
+   "label_abnormal": true,
+   "image_sha256": "fdc801a2af6503f7c13fa4deb0b20f1faffedaf528616491866d3ae59f06b2a2",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8726,
+    "iou": 0.7741,
+    "dice_left": 0.8293,
+    "dice_right": 0.9075
+   },
+   "baseline": {
+    "dice": 0.8443,
+    "iou": 0.7306,
+    "dice_left": 0.8471,
+    "dice_right": 0.8422
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.102,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.18
+  },
+  {
+   "case_id": "MCUCXR_0399_1",
+   "pseudo_id": "MC-0399",
+   "label_abnormal": true,
+   "image_sha256": "11160a54e2e5afc528dcb5b3c2879d03d24c779bfcef54d90eef4db2d7866d11",
+   "shape": [
+    4892,
+    4020
+   ],
+   "bits_max": 255,
+   "model": {
+    "dice": 0.8672,
+    "iou": 0.7656,
+    "dice_left": 0.808,
+    "dice_right": 0.9219
+   },
+   "baseline": {
+    "dice": 0.0,
+    "iou": 0.0,
+    "dice_left": 0.0,
+    "dice_right": 0.0
+   },
+   "uncertainty": {
+    "available": true,
+    "uncertain_fraction": 0.1099,
+    "definition": "part des pixels pulmonaires candidats avec 0.3 < p < 0.7"
+   },
+   "quality_flags": [],
+   "abstain": false,
+   "seconds_model": 7.4
+  }
+ ]
+}

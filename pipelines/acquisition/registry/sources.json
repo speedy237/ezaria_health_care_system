@@ -1,6 +1,6 @@
 {
   "schema": "ezaria.source-registry/v1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "policy": "Statut par defaut REVIEW. Seules les sources APPROVED peuvent etre acquises automatiquement (fetch) et ingerees (lot 02). BLOCKED = interdit sans DUA/autorisation ecrite. Les decisions APPROVED de ce fichier sont des decisions d'ingenierie fondees sur les preuves citees ; elles doivent etre relues par le proprietaire du projet et ne constituent pas un avis juridique.",
   "sources": [
     {
@@ -219,6 +219,34 @@
     {"source_id": "ptbxl", "name": "PTB-XL", "url": "https://physionet.org/content/ptb-xl/", "connector": null, "access": "manual-selection", "version": null, "license": "A verifier (version/licence)", "license_evidence": [], "license_checked": null, "purposes": {"rag": false, "eval": false, "demo": false, "train": false, "cloud": false}, "restrictions": ["Extension ECG / surveillance simulee (P1)"], "rate_limit_per_s": null, "provenance": "PhysioNet", "category": "public", "status": "REVIEW", "retention": null, "checksum": null},
     {"source_id": "mimic_iv", "name": "MIMIC-IV", "url": "https://physionet.org/content/mimiciv/", "connector": null, "access": "controlled", "version": null, "license": "PhysioNet Credentialed Health Data License + DUA", "license_evidence": [], "license_checked": null, "purposes": {"rag": false, "eval": false, "demo": false, "train": false, "cloud": false}, "restrictions": ["Accreditation + DUA requises ; jamais vers LLM externe, telemetrie, cloud ou agent non autorise"], "rate_limit_per_s": null, "provenance": "MIT LCP / PhysioNet", "category": "controlled", "status": "BLOCKED", "retention": null, "checksum": null},
     {"source_id": "mimic_cxr", "name": "MIMIC-CXR", "url": "https://physionet.org/content/mimic-cxr/", "connector": null, "access": "controlled", "version": null, "license": "PhysioNet Credentialed Health Data License + DUA", "license_evidence": [], "license_checked": null, "purposes": {"rag": false, "eval": false, "demo": false, "train": false, "cloud": false}, "restrictions": ["Accreditation + DUA requises"], "rate_limit_per_s": null, "provenance": "MIT LCP / PhysioNet", "category": "controlled", "status": "BLOCKED", "retention": null, "checksum": null},
-    {"source_id": "adni", "name": "ADNI", "url": "https://adni.loni.usc.edu/", "connector": null, "access": "controlled", "version": null, "license": "Demande d'acces + DUA", "license_evidence": [], "license_checked": null, "purposes": {"rag": false, "eval": false, "demo": false, "train": false, "cloud": false}, "restrictions": ["Demande d'acces requise"], "rate_limit_per_s": null, "provenance": "LONI / USC", "category": "controlled", "status": "BLOCKED", "retention": null, "checksum": null}
+    {"source_id": "adni", "name": "ADNI", "url": "https://adni.loni.usc.edu/", "connector": null, "access": "controlled", "version": null, "license": "Demande d'acces + DUA", "license_evidence": [], "license_checked": null, "purposes": {"rag": false, "eval": false, "demo": false, "train": false, "cloud": false}, "restrictions": ["Demande d'acces requise"], "rate_limit_per_s": null, "provenance": "LONI / USC", "category": "controlled", "status": "BLOCKED", "retention": null, "checksum": null},
+    {
+      "source_id": "nlm_montgomery_cxr",
+      "name": "NLM Montgomery County Chest X-ray Set (masques pulmonaires manuels)",
+      "url": "https://data.lhncbc.nlm.nih.gov/public/Tuberculosis-Chest-X-ray-Datasets/Montgomery-County-CXR-Set/MontgomerySet/index.html",
+      "connector": "pipelines/imaging (ezaria_img.fetch)",
+      "access": "https (index public NLM)",
+      "version": "fichiers dates 2024-08-28 dans l'index NLM ; manifeste sha256 par fichier",
+      "license": "Jeu public NLM ; aucune licence explicite dans le ReadMe ni l'index : recherche et citation uniquement",
+      "license_evidence": [
+        "https://data.lhncbc.nlm.nih.gov/public/Tuberculosis-Chest-X-ray-Datasets/Montgomery-County-CXR-Set/MontgomerySet/NLM-MontgomeryCXRSet-ReadMe.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4256233"
+      ],
+      "license_checked": "2026-12-16",
+      "purposes": {"rag": false, "eval": true, "demo": true, "train": false, "cloud": false},
+      "restrictions": [
+        "Recherche uniquement, citation obligatoire (Jaeger et al. 2014 ; Candemir et al. 2014)",
+        "Pas de redistribution des images, ni dans Git ; pas d'envoi a un tiers ni a la VM sans accord",
+        "Patients reels desidentifies : jamais relies a d'autres dossiers (espace d'identifiants propre)",
+        "Aucun entrainement : evaluation de modeles pre-entraines uniquement",
+        "Telechargement approuve par Louis le 2026-12-16 (lot 05)"
+      ],
+      "rate_limit_per_s": null,
+      "provenance": "NLM et Department of Health and Human Services, Montgomery County, Maryland, USA",
+      "category": "public",
+      "status": "APPROVED",
+      "retention": "data/bronze/imaging/montgomery (hors Git), supprimable a tout moment",
+      "checksum": "data/bronze/imaging/montgomery/manifest.json (sha256 par fichier)"
+    }
   ]
 }

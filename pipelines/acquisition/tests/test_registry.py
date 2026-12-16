@@ -10,7 +10,7 @@ from ezaria_acq.registry import DEFAULT_REGISTRY, AccessDenied, Registry, Regist
 def test_registry_is_valid_and_complete(registry: Registry) -> None:
     expected = {"pubmed", "europepmc", "pmc_oa", "ctgov", "synthea", "has", "inca", "orphadata",
                 "tcia", "clinvar", "civic", "opentargets", "gdc", "brats", "ptbxl",
-                "mimic_iv", "mimic_cxr", "adni"}
+                "mimic_iv", "mimic_cxr", "adni", "nlm_montgomery_cxr"}
     assert set(registry.sources) == expected
 
 

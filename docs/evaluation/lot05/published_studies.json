@@ -1,0 +1,123 @@
+{
+ "orthanc": "http://127.0.0.1:8042",
+ "provenance": {
+  "model": "torchxrayvision.chestx_det.PSPNet",
+  "torchxrayvision": "1.5.7",
+  "torch": "2.15.0+cpu",
+  "weights_sha256": "019b167eac6b729fc1bb92bbbc185fc1730aaa65819f4e3fe718186cadc044fc",
+  "weights_training_data": "ChestX-Det (Apache-2.0), sans image Montgomery",
+  "preprocessing": "remplissage carre, 512 px, normalisation [-1024,1024], seuil 0.5",
+  "evaluation_resolution": "resolution d'origine (masques NLM)",
+  "status": "EXPERIMENTAL - non valide cliniquement"
+ },
+ "studies": [
+  {
+   "case_id": "MCUCXR_0001_0",
+   "study_uid": "2.25.215142857975051742951751416464387964503",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0002_0",
+   "study_uid": "2.25.286232922893762900732283883978040990450",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0003_0",
+   "study_uid": "2.25.120159393659279675491171331601585380534",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0004_0",
+   "study_uid": "2.25.268319619020932932708538915719192900346",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0005_0",
+   "study_uid": "2.25.22427692566933835127737833481041500009",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0006_0",
+   "study_uid": "2.25.340200537065731008177058898401372556403",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0104_1",
+   "study_uid": "2.25.236479328093725610681333856516812994826",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0108_1",
+   "study_uid": "2.25.37159863109299860583011110794201026115",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0113_1",
+   "study_uid": "2.25.63190265579444449524753234551114223223",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0117_1",
+   "study_uid": "2.25.234865284818502677301820326738783813013",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0126_1",
+   "study_uid": "2.25.332243342334915083678356099721352186449",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  },
+  {
+   "case_id": "MCUCXR_0140_1",
+   "study_uid": "2.25.89574395275968098735629568320362895790",
+   "seg": true,
+   "flags": [],
+   "status": 200,
+   "stored": 2,
+   "failed": 0
+  }
+ ]
+}

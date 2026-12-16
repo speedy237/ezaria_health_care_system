@@ -340,4 +340,61 @@ cd services/api; $env:EZARIA_API_URL="http://127.0.0.1:8000"; uv run --group dev
 - B8 (référent clinique) inchangé.
 
 ### Prochaines tâches
-- Lot 05 : une tâche d'imagerie expérimentale sur dataset autorisé (Orthanc/OHIF) ou BLOCKED documenté.
+- Lot 05 : une tâche d'imagerie expérimentale sur dataset autorisé (fait, voir ci-dessous).
+
+
+## Lot 05 — Imagerie : Orthanc/OHIF et segmentation pulmonaire expérimentale
+
+- Date : 2026-12-16. Statut : **terminé** pour une tâche (pilote de recherche, aucun diagnostic). Décisions : ADR 0010.
+- Accords de Louis le 2026-12-16 : WSL passé à 12 Go ; téléchargement du jeu Montgomery et des poids PSPNet.
+
+### Tâches accomplies
+- Profil compose `imaging` : Orthanc 1.13.1 (image `orthancteam/orthanc:26.12.0`) avec DICOMweb et OHIF, mot de passe obligatoire, 127.0.0.1:8042, port DICOM fermé.
+- Paquet `pipelines/imaging` (CLI `ezaria-img`) : téléchargement contrôlé avec manifeste sha256, lecture du jeu, inférence PSPNet, méthode de base, métriques par patient, abstention, conversion DX + DICOM SEG, envoi STOW-RS, fusion structurée.
+- Registre des sources : `nlm_montgomery_cxr` (APPROVED, recherche, pas de train ni cloud). Verrou modèle : entrée `imaging-segmentation`.
+- API 0.5.0 : statut `imaging_server` sondé en direct sur Orthanc, `imaging` marqué expérimental.
+
+### Commandes exécutées
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/init-env.ps1       # ORTHANC_PASSWORD
+docker compose --profile imaging up -d orthanc
+cd pipelines/imaging
+uv sync --group dev
+uv run python src/ezaria_img/fetch.py weights ../../artifacts/models/torchxrayvision
+uv run python src/ezaria_img/fetch.py montgomery ../../data/bronze/imaging/montgomery
+uv run ezaria-img evaluate                     # 138 patients -> docs/evaluation/lot05/
+uv run ezaria-img publish --per-class 6        # 12 radiographies + SEG dans Orthanc
+uv run ezaria-img fuse --case MCUCXR_0104_1
+uv run --group dev pytest
+```
+
+### Preuves et résultats (138 patients, 80 normaux, 58 tuberculose)
+- **Modèle** : Dice moyen **0,865** (IC95 0,861 à 0,869), médiane 0,866, minimum 0,794 ; IoU 0,763. Poumon droit 0,901, poumon gauche 0,825 (zone cardiaque, convention de contour). Normaux 0,865, tuberculose 0,865.
+- **Méthode de base** (Otsu + morphologie) : Dice moyen 0,330, médiane 0,006 (échoue sur la plupart des images). Le modèle fait mieux sur 123/138 patients. La base est volontairement simple : elle sert de plancher, pas de concurrent sérieux.
+- **Abstention** : 4/138 (incertitude 0,15 à 0,17) ; Dice sur les 134 restants 0,866.
+- Temps : 7,4 s par image sur CPU (4 fils).
+- Visualiseur : image synthétique et radiographies avec contours IA affichées dans OHIF (capture synthétique `docs/evaluation/lot05/ohif_synthetic_phantom.jpg` ; la capture d'une radiographie Montgomery reste hors Git dans `artifacts/eval/lot05/`, pas de redistribution d'images) ; latéralité du SEG vérifiée dans Orthanc (poumon gauche du patient à droite de l'image).
+- Fusion (rapports hors Git dans `artifacts/eval/lot05/`, car ils citent la lecture clinique du jeu) : `fusion_MCUCXR_0104_1.json` (imagerie et lecture clinique, biologie signalée manquante) ; `fusion_MCUCXR_0258_1_abstention.json` (imagerie en abstention, discordance listée).
+- Tests hors ligne : imaging 14 passed ; api 47 passed ; acquisition 34 passed ; ruff OK.
+- Détail par patient : `docs/evaluation/lot05/segmentation_per_patient.csv` et `segmentation_eval.json` (sha256 de chaque image et des poids).
+
+### Coût / stockage réels
+- 0 €. Jeu Montgomery 619 Mo (hors Git), poids 273 Mo (hors Git), environnement Python 1 Go environ, image Orthanc 409 Mo, Orthanc 22 Mo pour 13 études. Orthanc au repos : 22 Mo de mémoire.
+
+### Défauts rencontrés et corrigés
+- Latéralité : les dossiers `leftMask`/`rightMask` NLM sont nommés selon le côté de l'image ; vérifié par centroïdes, corrigé et testé.
+- Le ReadMe annonce 12 bits mais les PNG publiés sont en 8 bits : profondeur détectée à la lecture.
+- OHIF refusait le SEG (pas de repère patient sur une radiographie) : repère plan nominal ajouté à la copie d'affichage (ADR 0010).
+- Vérification visuelle : comptes Orthanc temporaires créés pour le navigateur intégré puis supprimés (refus 401 vérifié).
+
+### Limites
+- Une seule tâche, un seul jeu (138 patients, Maryland) ; pas de validation externe ni clinique (B8).
+- Le Dice mesure l'accord avec une convention de contour, pas une performance diagnostique. Aucun diagnostic de tuberculose n'est produit.
+- Licence du jeu non explicite : usage recherche et citation uniquement, pas de redistribution.
+- Plugin Orthanc DICOMweb sous AGPL-3.0 : revue juridique nécessaire avant toute offre à des tiers.
+- Patients synthétiques Synthea : pas de pixels ; aucune jointure avec les patients Montgomery (refusée par la fusion).
+- Fusion disponible en CLI ; pas encore exposée dans l'API ni l'interface (lot 07).
+- IRM, scanner, TEP, échographie : non implémentés (P1).
+
+### Prochaines tâches
+- Lot 06 : extensions (selon `prompts/06_EXTENSIONS.md`).

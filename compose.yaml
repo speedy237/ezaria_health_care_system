@@ -45,7 +45,7 @@ services:
   api:
     profiles: ["core"]
     build: ./services/api
-    image: ezaria-api:0.4.0
+    image: ezaria-api:0.5.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
@@ -64,6 +64,8 @@ services:
       OIDC_ISSUER: http://localhost:${EZARIA_KEYCLOAK_PORT:-8180}/realms/ezaria
       OIDC_JWKS_URL: http://keycloak:8080/realms/ezaria/protocol/openid-connect/certs
       OIDC_AUDIENCE: ezaria-api
+      ORTHANC_URL: http://orthanc:8042
+      ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:-}
     volumes:
       # Modeles verrouilles (services/api/models/models.lock.json), telecharges par
       # services/api/scripts/fetch_models.py ; montes en lecture seule.
@@ -173,6 +175,28 @@ services:
     restart: unless-stopped
     networks: [internal]
 
+  # Imagerie (lot 05, profil imaging) : Orthanc + DICOMweb + visualiseur OHIF (plugin), 127.0.0.1.
+  orthanc:
+    profiles: ["imaging"]
+    image: orthancteam/orthanc:26.12.0
+    environment:
+      DICOM_WEB_PLUGIN_ENABLED: "true"
+      OHIF_PLUGIN_ENABLED: "true"
+      ORTHANC__NAME: "EZARIA-research-pilot"
+      ORTHANC__AUTHENTICATION_ENABLED: "true"
+      ORTHANC__REGISTERED_USERS: '{"ezaria": "${ORTHANC_PASSWORD:?ORTHANC_PASSWORD manquant (lancer scripts/init-env.ps1)}"}'
+      ORTHANC__DICOM_SERVER_ENABLED: "false"   # pas de port DICOM (C-STORE) : DICOMweb seulement
+      ORTHANC__REMOTE_ACCESS_ALLOWED: "true"   # dans le conteneur ; publie sur 127.0.0.1 uniquement
+      ORTHANC__STABLE_AGE: "5"
+      ORTHANC__OVERWRITE_INSTANCES: "true"     # republication idempotente (UID deterministes)
+    volumes:
+      - orthancdata:/var/lib/orthanc/db
+    ports:
+      - "127.0.0.1:${EZARIA_ORTHANC_PORT:-8042}:8042"
+    mem_limit: 768m
+    restart: unless-stopped
+    networks: [internal]
+
   # Job a la demande : docker compose --profile core run --rm worker run-all
   worker:
     profiles: ["core"]
@@ -195,6 +219,7 @@ services:
 
 volumes:
   ollamadata:
+  orthancdata:
   pgdata:
   qdrantdata:
 
