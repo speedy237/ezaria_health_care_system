@@ -96,3 +96,19 @@ def provider(cfg: RagSettings, api_key: str | None = None) -> LLMProvider:
             raise LLMUnavailable("LLM_BASE_URL et LLM_MODEL requis")
         return Ollama(cfg.llm_base_url, cfg.llm_model, cfg.llm_allow_remote)
     raise LLMUnavailable(f"fournisseur inconnu : {cfg.llm_provider}")
+
+
+def ollama_status(cfg: RagSettings, expected_digest: str | None) -> dict:
+    """Etat reel du generateur Ollama : joignable, modele present, digest conforme au verrou."""
+    if cfg.llm_provider != "ollama" or not cfg.llm_base_url:
+        return {"available": False, "reason": f"fournisseur {cfg.llm_provider}"}
+    try:
+        tags = httpx.get(f"{cfg.llm_base_url.rstrip('/')}/api/tags", timeout=3).json()
+    except (httpx.HTTPError, ValueError) as exc:
+        return {"available": False, "reason": f"serveur LLM injoignable ({type(exc).__name__})"}
+    model = next((m for m in tags.get("models", []) if m.get("name") == cfg.llm_model), None)
+    if model is None:
+        return {"available": False, "reason": f"modele {cfg.llm_model} absent (scripts/llm-pull)"}
+    if expected_digest and model.get("digest") != expected_digest:
+        return {"available": False, "reason": "digest du modele different du verrou"}
+    return {"available": True, "model": cfg.llm_model, "digest": model.get("digest")}

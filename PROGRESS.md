@@ -236,11 +236,50 @@ $env:EZARIA_API_URL="http://127.0.0.1:8000" ; uv run --group dev pytest -q -m li
 - Pas d'authentification avant le lot 04 (API sur 127.0.0.1).
 
 ### Blocages
-- **B1 — LLM de génération : toujours en attente, bloque la génération et la mesure de fidélité.**
+- B1 — LLM de génération : tranché le 2026-12-16 (voir lot 03 bis).
 - B5 (GPU en conteneur) devient utile pour accélérer le reranking.
 - B6 (mémoire) : l'api utilise désormais ~2,3 Go.
 - B2, B3, B4, B7, B8, B9 inchangés.
 
 ### Prochaines tâches
 - Lot 03 bis, après décision B1 : brancher le LLM choisi et mesurer la fidélité des réponses.
+- Lot 04 : dossier clinique FHIR synthétique et authentification.
+
+
+## Lot 03 bis — Génération de réponses citées (décision B1)
+
+- Date : 2026-12-16. Statut : **terminé** (expérimental, non validé cliniquement).
+- Décision : Ministral 3 3B local (Apache-2.0) via Ollama sur GPU, après benchmark de 5 modèles (`docs/evaluation/LLM_BENCH_B1.md`, ADR 0008).
+
+### Tâches accomplies
+- Service compose `llm` (Ollama 0.40.22 épinglé par digest, GPU, 127.0.0.1, cloud désactivé) ajouté au profil `core`.
+- Modèle verrouillé par digest dans `models.lock.json` ; `scripts/llm-pull.ps1` télécharge et vérifie.
+- `/api/v1/status` vérifie réellement le serveur, la présence du modèle et son digest ; en cas de panne, `/api/v1/ask` renvoie les preuves sans texte généré.
+- Vérification des citations : tolérance limitée à l'espacement et à la typographie ; la citation affichée est le texte exact du passage.
+- Outils : `bench_llm` (benchmark), `scripts/eval_ask.py` (évaluation de bout en bout).
+
+### Commandes exécutées
+- `powershell -File scripts/llm-pull.ps1` → digest vérifié.
+- `cd services/api; uv run --group dev pytest -q` → 30 passed, 11 skipped ; ruff OK.
+- `EZARIA_API_URL=http://127.0.0.1:8000 uv run --group dev pytest -m live` → 11 passed.
+- `uv run python scripts/eval_ask.py http://127.0.0.1:8000 ../../docs/evaluation/ask_eval_lot03.json`.
+
+### Preuves et résultats (46 questions, stack complète, `docs/evaluation/ask_eval_lot03.json`)
+- Réponse rédigée et citée : 36/40 questions known-item, toutes citant la source attendue ; 4 abstentions (q05-fr, q16-fr, q19-en, q19-fr).
+- Hors corpus : 6/6 abstentions.
+- 79 affirmations affichées, toutes avec citation vérifiée ; 8 rejetées par le vérificateur.
+- Latence /ask (recherche + reranking CPU + génération) : p50 18,9 s, max 47,9 s.
+- Mémoire pic : api 2,31 Go, llm 3,97 Go, postgres 0,05, qdrant 0,06 → 6,4 Go sur 8 Go alloués à WSL. VRAM ~3,7 Go.
+
+### Défauts rencontrés et corrigés
+- Citations rejetées à tort à cause d'espaces fins (U+2009) et d'un point final : comparaison normalisée, texte exact renvoyé.
+- Benchmark : deux séries parallèles ont bloqué Ollama ; relancé un modèle à la fois.
+
+### Limites
+- Justesse clinique non évaluée (B8) ; questions rédigées par une IA.
+- Mémoire proche de la limite WSL (6,4/8 Go) : pas de place pour d'autres services lourds sans arrêter le LLM (B6).
+- Reranking toujours sur CPU (p50 ~8 s de la latence).
+- Détection de conflit : drapeau du LLM, non vérifié.
+
+### Prochaines tâches
 - Lot 04 : dossier clinique FHIR synthétique et authentification.

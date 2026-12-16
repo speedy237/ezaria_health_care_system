@@ -12,6 +12,7 @@ import json
 import os
 from typing import Any
 
+import httpx
 import psycopg
 
 from . import llm, safety
@@ -48,6 +49,43 @@ def _prompt(question: str, evidence: list[dict]) -> str:
     return f"QUESTION : {question}\n\nPASSAGES :\n" + "\n\n".join(blocks)
 
 
+_TYPO = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+                       "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+                       "\u2212": "-"})
+
+
+def _norm_map(text: str) -> tuple[str, list[int]]:
+    """Normalise espaces (y compris insecables/fins) et typographie ; garde l'index d'origine."""
+    out, idx, prev_space = [], [], False
+    for i, ch in enumerate(text.translate(_TYPO)):
+        if ch.isspace():
+            if prev_space:
+                continue
+            ch, prev_space = " ", True
+        else:
+            prev_space = False
+        out.append(ch)
+        idx.append(i)
+    return "".join(out), idx
+
+
+def locate_quote(quote: str, excerpt: str) -> str | None:
+    """Retrouve la citation dans le passage, a l'espacement/typographie pres.
+
+    Les mots doivent etre identiques. Renvoie le texte EXACT du passage (jamais celui du modele),
+    ou None. La ponctuation finale ajoutee par le modele est toleree.
+    """
+    q, _ = _norm_map(quote.strip())
+    q = q.strip().rstrip(".;:,").strip()
+    if len(q) < 12:
+        return None
+    ex, idx = _norm_map(excerpt)
+    pos = ex.find(q)
+    if pos < 0:
+        return None
+    return excerpt[idx[pos]: idx[pos + len(q) - 1] + 1]
+
+
 def verify_generation(raw: str, evidence: list[dict]) -> dict[str, Any]:
     by_id = {e["passage_id"]: e for e in evidence}
     try:
@@ -66,11 +104,12 @@ def verify_generation(raw: str, evidence: list[dict]) -> dict[str, Any]:
         raw_ids = c.get("citations") if isinstance(c.get("citations"), list) else []
         ids = [i for i in raw_ids if isinstance(i, str) and i in by_id]
         quote = c.get("quote") if isinstance(c.get("quote"), str) else ""
-        quote = quote.strip()
-        ok = (bool(ids) and len(ids) == len(raw_ids)
-              and bool(quote) and any(quote in by_id[i]["citation"]["excerpt"] for i in ids))
-        if ok:
-            kept.append({"text": c.get("text", ""), "citations": ids, "quote": quote,
+        exact = None
+        if ids and len(ids) == len(raw_ids) and quote.strip():
+            exact = next((m for i in ids
+                          if (m := locate_quote(quote, by_id[i]["citation"]["excerpt"]))), None)
+        if exact:
+            kept.append({"text": c.get("text", ""), "citations": ids, "quote": exact,
                          "quote_verified": True})
         else:
             rejected += 1
@@ -119,7 +158,14 @@ def ask(conn: psycopg.Connection, question: str, f: Filters, k: int = 5,
         result["generation"]["reason"] = str(exc)
         result["answer_type"] = "evidence_only"
         return result
-    gen = verify_generation(prov.generate(SYSTEM_PROMPT, _prompt(question, supported)), supported)
+    try:
+        raw = prov.generate(SYSTEM_PROMPT, _prompt(question, supported))
+    except (llm.LLMUnavailable, httpx.HTTPError) as exc:
+        # Generateur en panne : on renvoie les preuves citees, sans texte genere ni simulation.
+        result["generation"] = {"status": "error", "reason": str(exc) or type(exc).__name__}
+        result["answer_type"] = "evidence_only"
+        return result
+    gen = verify_generation(raw, supported)
     result["generation"] = {"status": "generated", "provider": prov.name, **gen}
     result["conflict_detection"] = "llm_flag_unverified"
     result["answer_type"] = "abstention" if gen["abstain"] else "generated_with_citations"

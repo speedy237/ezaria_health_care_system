@@ -17,8 +17,11 @@
       "files": {
         "onnx/model_quantized.onnx": "b39d0623bfc7d2dfc2dcc0d32152c5c5b8d61e9e74679e8222dcce5cf32486b9",
         "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
-        "config.json": null, "tokenizer_config.json": null, "special_tokens_map.json": null,
-        "vocab.json": null, "merges.txt": null
+        "config.json": null,
+        "tokenizer_config.json": null,
+        "special_tokens_map.json": null,
+        "vocab.json": null,
+        "merges.txt": null
       }
     },
     {
@@ -34,8 +37,24 @@
       "files": {
         "onnx/model_int8.onnx": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
         "tokenizer.json": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
-        "config.json": null, "tokenizer_config.json": null, "special_tokens_map.json": null
+        "config.json": null,
+        "tokenizer_config.json": null,
+        "special_tokens_map.json": null
       }
+    },
+    {
+      "role": "generator",
+      "name": "Ministral 3 3B Instruct (GGUF Q4_K_M, bibliotheque Ollama)",
+      "runtime": "ollama 0.40.22",
+      "ollama_tag": "ministral-3:3b",
+      "ollama_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+      "size_bytes": 2953840808,
+      "license": "apache-2.0",
+      "license_source": "ollama show --license (Apache License 2.0), editeur Mistral AI",
+      "commercial_use": true,
+      "languages": "multilingue (FR et EN inclus)",
+      "decision": "B1 tranchee le 2026-12-16 par Louis apres benchmark (docs/evaluation/LLM_BENCH_B1.md)",
+      "files": {}
     }
   ]
 }

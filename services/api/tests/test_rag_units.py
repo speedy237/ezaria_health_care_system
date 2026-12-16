@@ -119,8 +119,11 @@ def test_llm_remote_host_refused_without_authorisation() -> None:
 
 def test_model_lock_is_pinned() -> None:
     for m in model_lock()["models"]:
-        assert len(m["revision"]) == 40 and m["license"] == "apache-2.0"
-        assert any(v for v in m["files"].values())
+        assert m["license"] == "apache-2.0"
+        if m["role"] == "generator":
+            assert len(m["ollama_digest"]) == 64
+        else:
+            assert len(m["revision"]) == 40 and any(v for v in m["files"].values())
     assert lock_entry("embedding")["dim"] == 1024
 
 
@@ -131,3 +134,14 @@ def test_model_lock_is_pinned() -> None:
 ])
 def test_generation_malformed_structures_rejected(raw: str) -> None:
     assert answer.verify_generation(raw, EVIDENCE)["abstain"]
+
+
+def test_locate_quote_tolerates_spacing_only() -> None:
+    from ezaria_api.rag.answer import locate_quote
+
+    ex = "Among the group, risk fell (HR = 0.67, I\u2009=\u20090%) in ER\u2011low tumors."
+    assert locate_quote("risk fell (HR = 0.67, I = 0%) in ER-low tumors.", ex) == \
+        "risk fell (HR = 0.67, I\u2009=\u20090%) in ER\u2011low tumors"
+    assert locate_quote("risk rose (HR = 0.67", ex) is None          # mot change : rejet
+    assert locate_quote("risk fell", ex) is None                      # trop court
+    assert locate_quote("le risque baisse (HR = 0.67", ex) is None    # traduction : rejet

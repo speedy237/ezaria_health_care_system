@@ -54,9 +54,10 @@ services:
       EZARIA_PILOT_STATUS: ${EZARIA_PILOT_STATUS:-research-pilot-not-a-medical-device}
       EZARIA_MODELS_DIR: /models
       EZARIA_ONNX_THREADS: ${EZARIA_ONNX_THREADS:-4}
-      LLM_PROVIDER: ${LLM_PROVIDER:-disabled}
-      LLM_BASE_URL: ${LLM_BASE_URL:-}
-      LLM_MODEL: ${LLM_MODEL:-}
+      # Decision B1 (2026-12-16) : Ministral 3 3B local via le service llm (Ollama, GPU).
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:11434}
+      LLM_MODEL: ${LLM_MODEL:-ministral-3:3b}
       LLM_ALLOW_REMOTE: ${LLM_ALLOW_REMOTE:-false}
     volumes:
       # Modeles verrouilles (services/api/models/models.lock.json), telecharges par
@@ -71,10 +72,10 @@ services:
     restart: unless-stopped
     networks: [internal]
 
-  # LLM local (profil llm, decision B1 en cours) : Ollama sur GPU, publie sur 127.0.0.1 seulement.
-  # docker compose --profile llm up -d llm ; docker compose exec llm ollama pull <modele>
+  # LLM local (decision B1 : Ministral 3 3B) : Ollama sur GPU, publie sur 127.0.0.1 seulement.
+  # Modele : scripts/llm-pull.ps1 (tag et digest verifies contre models.lock.json).
   llm:
-    profiles: ["llm"]
+    profiles: ["core", "llm"]
     image: ollama/ollama:0.40.22
     environment:
       OLLAMA_HOST: 0.0.0.0:11434

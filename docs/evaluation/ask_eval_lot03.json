@@ -1,0 +1,427 @@
+{
+ "summary": {
+  "known_item_generated": "36/40",
+  "known_item_cites_target": "36/40",
+  "claims_shown": 79,
+  "claims_rejected": 8,
+  "out_of_corpus_abstained": "6/6",
+  "latency_s_p50": 18.9,
+  "latency_s_max": 47.86
+ },
+ "rows": [
+  {
+   "qid": "q01-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 23.5
+  },
+  {
+   "qid": "q01-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 27.33
+  },
+  {
+   "qid": "q02-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 21.25
+  },
+  {
+   "qid": "q02-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 20.49
+  },
+  {
+   "qid": "q03-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 18.05
+  },
+  {
+   "qid": "q03-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 22.18
+  },
+  {
+   "qid": "q04-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 17.89
+  },
+  {
+   "qid": "q04-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 2,
+   "cites_target": true,
+   "latency_s": 16.1
+  },
+  {
+   "qid": "q05-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 17.2
+  },
+  {
+   "qid": "q05-fr",
+   "kind": "known_item",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 7.79
+  },
+  {
+   "qid": "q06-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 21.54
+  },
+  {
+   "qid": "q06-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 13.99
+  },
+  {
+   "qid": "q07-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 1,
+   "cites_target": true,
+   "latency_s": 20.36
+  },
+  {
+   "qid": "q07-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 19.41
+  },
+  {
+   "qid": "q08-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 20.1
+  },
+  {
+   "qid": "q08-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 1,
+   "cites_target": true,
+   "latency_s": 27.82
+  },
+  {
+   "qid": "q09-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 5,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 30.69
+  },
+  {
+   "qid": "q09-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 4,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 18.4
+  },
+  {
+   "qid": "q10-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 4,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 21.09
+  },
+  {
+   "qid": "q10-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 1,
+   "cites_target": true,
+   "latency_s": 19.43
+  },
+  {
+   "qid": "q11-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 2,
+   "cites_target": true,
+   "latency_s": 30.71
+  },
+  {
+   "qid": "q11-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 23.82
+  },
+  {
+   "qid": "q12-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 1,
+   "cites_target": true,
+   "latency_s": 32.73
+  },
+  {
+   "qid": "q12-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 28.46
+  },
+  {
+   "qid": "q13-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 44.83
+  },
+  {
+   "qid": "q13-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 3,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 47.86
+  },
+  {
+   "qid": "q14-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 21.48
+  },
+  {
+   "qid": "q14-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 4,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 20.9
+  },
+  {
+   "qid": "q15-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 22.27
+  },
+  {
+   "qid": "q15-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 12.68
+  },
+  {
+   "qid": "q16-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 13.22
+  },
+  {
+   "qid": "q16-fr",
+   "kind": "known_item",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 12.98
+  },
+  {
+   "qid": "q17-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 16.72
+  },
+  {
+   "qid": "q17-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 11.92
+  },
+  {
+   "qid": "q18-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 13.34
+  },
+  {
+   "qid": "q18-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 14.74
+  },
+  {
+   "qid": "q19-en",
+   "kind": "known_item",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 9.29
+  },
+  {
+   "qid": "q19-fr",
+   "kind": "known_item",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 9.26
+  },
+  {
+   "qid": "q20-en",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 2,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 16.3
+  },
+  {
+   "qid": "q20-fr",
+   "kind": "known_item",
+   "answer_type": "generated_with_citations",
+   "claims": 1,
+   "rejected": 0,
+   "cites_target": true,
+   "latency_s": 24.49
+  },
+  {
+   "qid": "n01-en",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 16.01
+  },
+  {
+   "qid": "n02-fr",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 8.6
+  },
+  {
+   "qid": "n03-en",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 9.57
+  },
+  {
+   "qid": "n04-fr",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 7.38
+  },
+  {
+   "qid": "n05-fr",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 6.45
+  },
+  {
+   "qid": "n06-en",
+   "kind": "out_of_corpus",
+   "answer_type": "abstention",
+   "claims": 0,
+   "rejected": 0,
+   "cites_target": false,
+   "latency_s": 10.11
+  }
+ ]
+}

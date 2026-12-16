@@ -76,6 +76,21 @@ def ready(response: Response) -> dict[str, Any]:
     return {"status": "ready" if ok else "not_ready", "checks": checks}
 
 
+def _generation_status(cfg) -> str:
+    from .rag.llm import ollama_status
+    from .rag.settings import lock_entry
+
+    if cfg.llm_provider == "disabled":
+        return "unavailable (LLM desactive par configuration)"
+    if cfg.llm_provider == "ollama":
+        st = ollama_status(cfg, lock_entry("generator").get("ollama_digest"))
+        if not st["available"]:
+            return f"unavailable ({st['reason']})"
+        return (f"experimental ({cfg.llm_model}, local ; affirmations verifiees par citation "
+                "exacte ; non valide cliniquement)")
+    return f"experimental ({cfg.llm_provider})"
+
+
 def rag_capabilities() -> dict[str, str]:
     """Etat reel : modeles presents sur disque, collection Qdrant peuplee, LLM configure."""
     from .rag import models as rag_models
@@ -99,8 +114,7 @@ def rag_capabilities() -> dict[str, str]:
         "rag_citations": "operational-research (identifiant + offsets verifies)",
         "rag_abstention": "experimental (seuil reranker non valide cliniquement)"
         if rr else "unavailable (reranker absent)",
-        "rag_generation": "unavailable (decision B1 : LLM non choisi)"
-        if cfg.llm_provider == "disabled" else f"experimental ({cfg.llm_provider})",
+        "rag_generation": _generation_status(cfg),
     }
 
 

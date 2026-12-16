@@ -22,7 +22,7 @@ def test_status_reports_real_rag_state() -> None:
     caps = httpx.get(f"{URL}/api/v1/status", timeout=10).json()["capabilities"]
     assert caps["rag_dense_search"] == "operational-research"
     assert caps["rag_reranking"] == "operational-research"
-    assert caps["rag_generation"].startswith("unavailable")
+    assert caps["rag_generation"].startswith("experimental (ministral-3:3b")
 
 
 @pytest.mark.parametrize("mode", ["lexical", "dense", "hybrid"])
@@ -69,12 +69,20 @@ def test_ask_abstains_out_of_corpus() -> None:
     assert "dispositif medical" in body["disclaimer"]
 
 
-def test_ask_in_corpus_returns_evidence_only_without_llm() -> None:
-    body = post("/api/v1/ask", {"question": "Does endocrine therapy benefit ER-low early "
-                                            "breast cancer?"}).json()
-    assert body["answer_type"] == "evidence_only"
-    assert body["generation"]["status"] == "unavailable" and "B1" in body["generation"]["reason"]
-    assert body["evidence"][0]["citation"]["verification"]["verified"]
+@pytest.mark.parametrize("question", [
+    "Does endocrine therapy benefit ER-low early breast cancer?",
+    ("Bénéfice de l'hormonothérapie dans les cancers du sein précoces faiblement positifs "
+     "aux récepteurs aux œstrogènes"),
+])
+def test_ask_in_corpus_generates_verified_claims(question: str) -> None:
+    body = post("/api/v1/ask", {"question": question}).json()
+    assert body["generation"]["status"] == "generated"
+    assert body["answer_type"] == "generated_with_citations", body["generation"]
+    ev = {e["passage_id"]: e for e in body["evidence"]}
+    for claim in body["generation"]["claims"]:
+        assert claim["quote_verified"] and claim["citations"]
+        # la citation renvoyee est le texte exact du passage
+        assert any(claim["quote"] in ev[p]["citation"]["excerpt"] for p in claim["citations"])
 
 
 def test_injection_in_query_is_treated_as_text() -> None:
