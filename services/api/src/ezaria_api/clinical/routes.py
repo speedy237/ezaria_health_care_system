@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import psycopg
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
@@ -18,6 +18,9 @@ from .auth import Principal, current_principal, require_roles
 router = APIRouter(prefix="/api/v1")
 PILOT = os.environ.get("EZARIA_PILOT_STATUS", "research-pilot-not-a-medical-device")
 clinician = require_roles("clinician")
+# Identifiants valides avant tout acces base ou FHIR (lot 08 : un octet nul donnait HTTP 500).
+PatientId = Annotated[str, Path(pattern=r"^[A-Za-z0-9.-]{1,64}$")]
+NctId = Annotated[str, Path(pattern=r"^NCT[0-9]{8}$")]
 
 
 def db() -> Iterator[psycopg.Connection]:
@@ -57,7 +60,7 @@ def list_patients(p: Principal = Depends(clinician),
 
 
 @router.get("/patients/{pid}")
-def get_patient(pid: str, p: Principal = Depends(clinician),
+def get_patient(pid: PatientId, p: Principal = Depends(clinician),
                 conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "patient.read")
     res = _fhir_guard(record.patient, pid)
@@ -67,7 +70,7 @@ def get_patient(pid: str, p: Principal = Depends(clinician),
 
 
 @router.get("/patients/{pid}/timeline")
-def get_timeline(pid: str, types: list[str] | None = Query(None),
+def get_timeline(pid: PatientId, types: list[str] | None = Query(None),
                  limit: int = Query(200, ge=1, le=2000), p: Principal = Depends(clinician),
                  conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "patient.timeline")
@@ -78,7 +81,7 @@ def get_timeline(pid: str, types: list[str] | None = Query(None),
 
 
 @router.get("/patients/{pid}/labs")
-def get_labs(pid: str, code: str | None = Query(None, max_length=64),
+def get_labs(pid: PatientId, code: str | None = Query(None, max_length=64),
              limit: int = Query(500, ge=0, le=5000), p: Principal = Depends(clinician),
              conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "patient.labs")
@@ -86,7 +89,7 @@ def get_labs(pid: str, code: str | None = Query(None, max_length=64),
 
 
 @router.get("/patients/{pid}/summary")
-def get_summary(pid: str, p: Principal = Depends(clinician),
+def get_summary(pid: PatientId, p: Principal = Depends(clinician),
                 conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "patient.summary")
     res = _fhir_guard(record.patient, pid)
@@ -96,7 +99,7 @@ def get_summary(pid: str, p: Principal = Depends(clinician),
 
 
 @router.get("/patients/{pid}/trials")
-def get_trials(pid: str, p: Principal = Depends(clinician),
+def get_trials(pid: PatientId, p: Principal = Depends(clinician),
                conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "patient.trials")
     res = _fhir_guard(record.patient, pid)
@@ -119,7 +122,7 @@ class Review(BaseModel):
 
 
 @router.post("/patients/{pid}/trials/{nct}/reviews", status_code=201)
-def post_review(pid: str, nct: str, body: Review, p: Principal = Depends(clinician),
+def post_review(pid: PatientId, nct: NctId, body: Review, p: Principal = Depends(clinician),
                 conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
     require_patient(conn, p, pid, "trial.review")
     try:

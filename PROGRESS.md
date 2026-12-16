@@ -447,3 +447,38 @@ cd ../api; uv run --group dev pytest
 
 ### Prochaines tâches
 - Lot 06 (extensions) ou lot 08 (validation), selon le choix de Louis ; conteneurisation de l'interface au lot 09.
+
+## Lot 08 — Qualité et sécurité
+
+- Date : 2026-12-16. Statut : **terminé** ; porte de validation atteinte (rapport PASS/FAIL/BLOCKED/NOT RUN : `docs/evaluation/lot08/VALIDATION_REPORT.md`). Décisions : ADR 0012.
+
+### Tâches accomplies
+- Toutes les suites rejouées, y compris les tests d'intégration du worker sur une base de test dédiée et les tests réseau des connecteurs.
+- Nouveau balayage de sécurité sur la pile réelle (`services/api/tests/test_security_live.py`, 26 contrôles) : matrice d'accès complète, rôles, jetons falsifiés, entrées hostiles, injection dans la question.
+- Analyses : Gitleaks (historique), Trivy (verrous, configuration, 9 images), npm audit, licences Python et npm, SBOM CycloneDX (`docs/sbom/`).
+- Benchmarks rejoués : recherche (46 requêtes), génération (52 cas dont 6 injections), segmentation (138 radiographies).
+- Sauvegarde et restauration : `scripts/backup.ps1`, `scripts/restore.ps1`, `scripts/lib-backup.ps1`.
+
+### Défauts corrigés
+- Pagination FHIR au-delà de 2 000 résultats (HTTP 503 sur biologie, résumé et essais d'un patient) : pagination `_offset`.
+- Octet nul dans un identifiant : HTTP 500, désormais 422 (identifiants validés).
+- Liens de sources `javascript:` neutralisés dans l'interface.
+- Images API et worker : correctifs Debian (18 vulnérabilités hautes corrigeables supprimées) ; PostgreSQL 16.16.
+
+### Preuves et résultats
+- API 100 passés (pile réelle), racine 39, acquisition 34 + 4 réseau, imagerie 14, worker 28 ; ruff OK ; Playwright 13/13.
+- Aucune fuite entre patients ni entre rôles ; 0/6 injection suivie par le LLM.
+- Recherche : identique au lot 03 (Recall@5 40/40 avec reranking). Génération : 33/40 réponses avec la bonne source, 91 % d'affirmations vérifiées, 6/6 abstentions hors corpus. Imagerie : identique au lot 05 patient par patient (Dice 0,865).
+- Restauration vérifiée sur copies : 1 724 + 2 479 + 347 958 lignes, 822 points, 50 fichiers : tout concorde.
+
+### Coût / stockage réels
+- 0 €. Images d'outils : Trivy 207 Mo, Gitleaks 50 Mo, cache Trivy (volume `ezaria-trivy-cache`). Sauvegarde 20,6 Mo (hors Git). Image PostgreSQL 16.16 téléchargée.
+
+### Limites et NOT RUN
+- Restauration en place (mode Apply) non exécutée sur la pile de Louis.
+- Images tierces : failles critiques sans image corrigée publiée (HAPI, Orthanc), acceptées tant que non exposées.
+- Pas de test de charge, iOS Safari ni Lighthouse ; latences mesurées sous charge concurrente.
+- Aucune de ces mesures n'est une validation clinique.
+
+### Prochaines tâches
+- Lot 09 (installation Windows reproductible, interface conteneurisée) ou lot 06 (extensions), selon le choix de Louis.

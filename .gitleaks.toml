@@ -1,0 +1,11 @@
+# Gitleaks : configuration par defaut + exceptions justifiees.
+# Les fichiers models.lock.json contiennent des empreintes sha256 de fichiers de modeles (64 hex),
+# pas des secrets (verifie au lot 08).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "empreintes sha256 des verrous de modeles"
+paths = ['''services/api/models/models\.lock\.json''']
+regexTarget = "match"
+regexes = ['''[0-9a-f]{64}''']

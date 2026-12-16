@@ -217,3 +217,24 @@ def test_candidates_match_and_never_decide() -> None:
     assert out[0]["eligibility"].startswith("inconnu")
     assert out[0]["why_listed"][0]["shared_terms"] == ["breast", "cancer"]
     assert trials.candidates(C(), [{"concept": {"text": "Viral sinusitis (disorder)"}}]) == []
+
+
+def test_search_pages_with_offset_and_stable_sort(monkeypatch) -> None:
+    """Lot 08 : pagination par _offset (les liens _getpages de HAPI 9 echouent apres 2000)."""
+    from ezaria_api.clinical import fhir
+
+    data = [{"resourceType": "Observation", "id": str(i)} for i in range(1203)]
+    calls = []
+
+    def fake_get(url, params=None):
+        calls.append(params)
+        off, n = int(params["_offset"]), int(params["_count"])
+        assert params["_sort"] in ("_id", "-date")
+        return {"entry": [{"resource": r} for r in data[off:off + n]],
+                "link": [{"relation": "next", "url": "http://hapi/fhir?_getpages=x"}]}
+
+    monkeypatch.setattr(fhir, "_get", fake_get)
+    out = fhir.search("Observation", {"patient": "p"})
+    assert [r["id"] for r in out] == [r["id"] for r in data]
+    assert [c["_offset"] for c in calls] == ["0", "500", "1000"]
+    assert fhir.search("Observation", {"patient": "p", "_sort": "-date"}, limit=1) == data[:1]

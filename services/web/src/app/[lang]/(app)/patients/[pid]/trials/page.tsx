@@ -2,7 +2,7 @@ import { CheckCircle2, ExternalLink, Info } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locales";
 import { api } from "@/lib/api";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, safeExternalUrl } from "@/lib/format";
 import type { Trials } from "@/lib/types";
 import { ApiState } from "@/components/states";
 import { saveReview } from "./actions";
@@ -34,9 +34,11 @@ export default async function TrialsPage({ params, searchParams }: {
               <article key={c.nct_id} id={c.nct_id} className="trial" data-testid="trial">
                 <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
                   <h3 className="trial-title">{c.title}</h3>
-                  <a className="icon-btn" href={c.url} target="_blank" rel="noreferrer noopener" title={t.trials.open} aria-label={t.trials.open}>
+{safeExternalUrl(c.url) ? (
+                  <a className="icon-btn" href={safeExternalUrl(c.url) ?? undefined} target="_blank" rel="noreferrer noopener" title={t.trials.open} aria-label={t.trials.open}>
                     <ExternalLink size={16} strokeWidth={1.5} aria-hidden />
                   </a>
+                  ) : null}
                 </div>
                 <div className="trial-meta">
                   <span className="mono">{c.nct_id}</span>

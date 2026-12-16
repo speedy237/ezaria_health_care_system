@@ -4,6 +4,12 @@ FROM python:3.12-slim@sha256:2f17fc044b579bab302c2e8054d3a686e2cb9a83de48e70534b
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app/src
 
+# Correctifs de securite Debian appliques a la construction (lot 08 : Trivy signalait
+# openssl, glibc, zlib, zstd... corrigeables dans l'image de base epinglee).
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY requirements.lock.txt .
 RUN pip install --require-hashes --no-deps -r requirements.lock.txt \

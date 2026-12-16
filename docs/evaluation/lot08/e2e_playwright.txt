@@ -1,0 +1,22 @@
+pw.txt:  ok  1 [desktop] › tests\e2e\journeys.spec.ts:7:1 › sans session : redirection vers la connexion, bandeau pilote, bascule FR/EN (50.0s)
+pw.txt:  ok  2 [desktop] › tests\e2e\journeys.spec.ts:17:1 › les jetons ne sont jamais exposes au navigateur (4.6s)
+pw.txt:  ok  3 [desktop] › tests\e2e\journeys.spec.ts:29:1 › clinicien : tableau de bord, patients, dossier, biologie, essais avec revue (9.1s)
+pw.txt:  ok  4 [desktop] › tests\e2e\journeys.spec.ts:67:1 › RBAC : un clinicien n'ouvre pas le dossier d'un autre (1.8s)
+pw.txt:  ok  5 [desktop] › tests\e2e\journeys.spec.ts:74:1 › chercheur : pas de dossiers patients, recherche documentaire et imagerie (1.0m)
+pw.txt:  ok  6 [desktop] › tests\e2e\journeys.spec.ts:102:1 › administrateur : aucune donnee clinique ni corpus (2.6s)
+pw.txt:  ok  7 [desktop] › tests\e2e\journeys.spec.ts:109:1 › assistant : reponse locale avec citations verifiees ou abstention explicite @slow (2.1m)
+pw.txt:  ok  8 [desktop] › tests\e2e\journeys.spec.ts:126:1 › arret d'une question en cours (15.9s)
+pw.txt:  ok  9 [desktop] › tests\e2e\journeys.spec.ts:136:1 › PWA : manifeste, service worker, page hors ligne, aucun cache de donnees (9.0s)
+pw.txt:  ok 10 [desktop] › tests\e2e\journeys.spec.ts:160:1 › deconnexion : session supprimee (2.5s)
+pw.txt:  x  11 [desktop] › tests\e2e\journeys.spec.ts:168:1 › accessibilite : aucune violation grave (axe) sur les pages principales (1.0m)
+pw.txt:  -  12 [desktop] › tests\e2e\journeys.spec.ts:184:3 › mobile @mobile › barre d'onglets en bas, pas de debordement horizontal
+pw.txt:  -  13 [desktop] › tests\e2e\zz-screens.spec.ts:16:3 › captures @screens @mobile › parcours clinicien
+pw.txt:  ok 14 [mobile] › tests\e2e\journeys.spec.ts:184:3 › mobile @mobile › barre d'onglets en bas, pas de debordement horizontal (5.3s)
+pw.txt:  -  15 [mobile] › tests\e2e\zz-screens.spec.ts:16:3 › captures @screens @mobile › parcours clinicien
+pw.txt:      - navigating to "http://localhost:3000/fr/literature?q=aromatase", waiting until "load"
+pw.txt:    test-results\journeys-accessibilite-auc-1a4d0-e-sur-les-pages-principales-desktop\test-failed-1.png
+pw.txt:  1 failed
+pw.txt:  3 skipped
+pw.txt:  11 passed (6.0m)
+pw2.txt:  ok 1 [desktop] › tests\e2e\journeys.spec.ts:168:1 › accessibilite : aucune violation grave (axe) sur les pages principales (44.1s)
+pw2.txt:  1 passed (46.0s)

@@ -1,5 +1,6 @@
 import { ExternalLink, ShieldCheck, ShieldQuestion, TriangleAlert } from "lucide-react";
 import type { Citation } from "@/lib/types";
+import { safeExternalUrl } from "@/lib/format";
 
 export interface CitationLabels { verified: string; notVerified: string; retracted: string; open: string; instructionLike: string }
 
@@ -7,7 +8,7 @@ export interface CitationLabels { verified: string; notVerified: string; retract
 export function CitationCard({ c, rank, score, labels, instructionLike = false, testId = "citation" }: {
   c: Citation; rank: string; score?: string; labels: CitationLabels; instructionLike?: boolean; testId?: string;
 }) {
-  const url = Object.values(c.urls)[0];
+  const url = safeExternalUrl(Object.values(c.urls)[0]);
   const ids = Object.entries(c.identifiers);
   return (
     <article className="citation" data-testid={testId} id={`cite-${rank}`}>

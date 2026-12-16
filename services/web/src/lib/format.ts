@@ -30,3 +30,15 @@ export function initials(name: string): string {
   const parts = cleanName(name).split(/\s+/).filter(Boolean);
   return ((parts[0]?.[0] ?? "") + (parts.at(-1)?.[0] ?? "")).toUpperCase();
 }
+
+/** Lien externe issu des donnees (corpus, essais) : seuls http et https sont rendus (lot 08,
+ *  un « javascript: » dans une source serait execute au clic malgre la CSP). */
+export function safeExternalUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}

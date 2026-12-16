@@ -1,6 +1,6 @@
 [project]
 name = "ezaria-api"
-version = "0.7.0"
+version = "0.8.0"
 description = "EZARIA - API FastAPI (lot 03 : sante, inventaire, RAG). Pilote de recherche."
 requires-python = ">=3.12,<3.13"
 dependencies = [

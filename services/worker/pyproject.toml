@@ -1,6 +1,6 @@
 [project]
 name = "ezaria-worker"
-version = "0.2.0"
+version = "0.2.1"
 description = "EZARIA - data platform : bronze -> silver -> gold (lot 02). Pilote de recherche."
 requires-python = ">=3.12,<3.13"
 dependencies = [

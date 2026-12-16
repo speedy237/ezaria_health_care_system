@@ -1,0 +1,94 @@
+{
+ "tool": "trivy 0.77.0",
+ "date": "2026-12-16",
+ "images": {
+  "ezaria-api:0.7.0": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 67,
+   "high_fixable": 18,
+   "medium": 150,
+   "low": 98
+  },
+  "ezaria-worker:0.2.0": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 67,
+   "high_fixable": 18,
+   "medium": 150,
+   "low": 98
+  },
+  "hapiproject/hapi:v9.0.0-1": {
+   "critical": 6,
+   "critical_fixable": 6,
+   "high": 13,
+   "high_fixable": 4,
+   "medium": 48,
+   "low": 25
+  },
+  "quay.io/keycloak/keycloak:26.8.3": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 1,
+   "high_fixable": 0,
+   "medium": 30,
+   "low": 32
+  },
+  "ollama/ollama:0.40.22": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 9,
+   "high_fixable": 9,
+   "medium": 78,
+   "low": 5
+  },
+  "orthancteam/orthanc:26.12.0": {
+   "critical": 25,
+   "critical_fixable": 0,
+   "high": 418,
+   "high_fixable": 0,
+   "medium": 820,
+   "low": 853
+  },
+  "postgres@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585": {
+   "critical": 1,
+   "critical_fixable": 1,
+   "high": 30,
+   "high_fixable": 30,
+   "medium": 31,
+   "low": 4
+  },
+  "postgres:16-alpine": {
+   "critical": 1,
+   "critical_fixable": 1,
+   "high": 67,
+   "high_fixable": 67,
+   "medium": 57,
+   "low": 17
+  },
+  "qdrant/qdrant:v1.20.4-unprivileged": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 78,
+   "high_fixable": 30,
+   "medium": 76,
+   "low": 74
+  },
+  "ezaria-api:0.8.0": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 49,
+   "high_fixable": 0,
+   "medium": 65,
+   "low": 69
+  },
+  "ezaria-worker:0.2.1": {
+   "critical": 0,
+   "critical_fixable": 0,
+   "high": 49,
+   "high_fixable": 0,
+   "medium": 65,
+   "low": 69
+  }
+ }
+}

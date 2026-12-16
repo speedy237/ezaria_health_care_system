@@ -12,7 +12,7 @@ services:
   postgres:
     profiles: ["core"]
     # postgres 16.15-alpine, epingle par digest
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
     environment: *pg-env
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -45,7 +45,7 @@ services:
   api:
     profiles: ["core"]
     build: ./services/api
-    image: ezaria-api:0.7.0
+    image: ezaria-api:0.8.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
@@ -112,7 +112,7 @@ services:
   # Job unique et idempotent : bases et roles dedies a HAPI FHIR et Keycloak (lot 04).
   db-init:
     profiles: ["core"]
-    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    image: postgres:16-alpine@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
     environment:
       <<: *pg-env
       PGPASSWORD: ${POSTGRES_PASSWORD}
@@ -204,7 +204,7 @@ services:
   worker:
     profiles: ["core"]
     build: ./services/worker
-    image: ezaria-worker:0.2.0
+    image: ezaria-worker:0.2.1
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres

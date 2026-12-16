@@ -9,6 +9,7 @@ import httpx
 
 SYNTHETIC_TAG = ("https://ezaria.tevunor.ai/fhir/tags", "synthetic")
 MAX_RESOURCES = 20000
+PAGE_SIZE = 500
 
 
 class FhirUnavailable(RuntimeError):
@@ -40,19 +41,24 @@ def search(rtype: str, params: dict[str, str], limit: int | None = None) -> list
     """Recherche avec suivi de pagination ; plafond explicite (erreur plutot que troncature).
 
     limit : nombre voulu (ex. 1 avec _sort pour le plus recent) ; sinon toutes les pages."""
+    # Pagination par _offset avec tri stable : les liens « next » (_getpages) de HAPI 9.0.0
+    # echouent en HTTP 500 au-dela de 2000 resultats (defaut trouve au lot 08).
     out: list[dict[str, Any]] = []
-    count = str(min(limit, 500)) if limit else "500"
-    page = _get(f"{base_url()}/{rtype}", {**params, "_count": count})
-    while page:
-        out += [e["resource"] for e in page.get("entry", []) if "resource" in e]
+    count = min(limit, PAGE_SIZE) if limit else PAGE_SIZE
+    query = {**params, "_count": str(count)}
+    query.setdefault("_sort", "_id")
+    offset = 0
+    while True:
+        page = _get(f"{base_url()}/{rtype}", {**query, "_offset": str(offset)})
+        entries = [e["resource"] for e in page.get("entry", []) if "resource" in e]
+        out += entries
         if limit and len(out) >= limit:
             return out[:limit]
         if len(out) > MAX_RESOURCES:
             raise FhirUnavailable(f"plus de {MAX_RESOURCES} ressources {rtype} : pagination requise")
-        nxt = next((link["url"] for link in page.get("link", []) if link.get("relation") == "next"),
-                   None)
-        page = _get(nxt) if nxt else {}
-    return out
+        if len(entries) < count:
+            return out
+        offset += count
 
 
 def is_synthetic(resource: dict[str, Any]) -> bool:
