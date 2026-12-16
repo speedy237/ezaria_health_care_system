@@ -122,3 +122,12 @@ def test_model_lock_is_pinned() -> None:
         assert len(m["revision"]) == 40 and m["license"] == "apache-2.0"
         assert any(v for v in m["files"].values())
     assert lock_entry("embedding")["dim"] == 1024
+
+
+@pytest.mark.parametrize("raw", [
+    '{"claims": [{"text": "x", "citations": [["P1"]], "quote": "No difference"}]}',
+    '{"claims": ["P1"]}', '{"claims": {"a": 1}}', '[1, 2]',
+    '{"claims": [{"text": "x", "citations": ["P2"], "quote": 5}]}',
+])
+def test_generation_malformed_structures_rejected(raw: str) -> None:
+    assert answer.verify_generation(raw, EVIDENCE)["abstain"]

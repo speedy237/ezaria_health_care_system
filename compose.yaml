@@ -71,6 +71,33 @@ services:
     restart: unless-stopped
     networks: [internal]
 
+  # LLM local (profil llm, decision B1 en cours) : Ollama sur GPU, publie sur 127.0.0.1 seulement.
+  # docker compose --profile llm up -d llm ; docker compose exec llm ollama pull <modele>
+  llm:
+    profiles: ["llm"]
+    image: ollama/ollama:0.40.22
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_KEEP_ALIVE: 10m
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_NO_CLOUD: "1"  # aucun modele heberge par ollama.com
+      OLLAMA_FLASH_ATTENTION: "1"
+    volumes:
+      - ollamadata:/root/.ollama
+    ports:
+      - "127.0.0.1:${EZARIA_LLM_PORT:-11434}:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    mem_limit: 4g
+    restart: unless-stopped
+    networks: [internal]
+
   # Job a la demande : docker compose --profile core run --rm worker run-all
   worker:
     profiles: ["core"]
@@ -91,6 +118,7 @@ services:
     networks: [internal]
 
 volumes:
+  ollamadata:
   pgdata:
   qdrantdata:
 
