@@ -15,7 +15,7 @@
 | phi4-mini:3.8b | 7/40 | 7/40 | 15/28 | 6/6 | 0/6 | 6/7 | 50/52 | 5.0 | 60.0 |
 | qwen3.5:4b | 33/40 | 32/40 | 153/182 | 6/6 | 0/6 | 17/33 | 43/52 | 17.7 | 40.9 |
 
-**Qwen3 8B** (Apache-2.0, 5,2 Go) : ne tient pas entièrement dans 6 Go de VRAM (37 % CPU / 63 % GPU), 60 à 100 s par réponse mesurées sur les premières questions. Mesure complète en cours ; trop lent pour un usage interactif sur ce PC.
+**Qwen3 8B** (Apache-2.0, 5,2 Go) : ne tient pas entièrement dans 6 Go de VRAM (37 % CPU / 63 % GPU), 60 à 100 s par réponse sur les premières questions, puis une requête a dépassé le délai de 300 s et la série s'est arrêtée (aucun score publié). Inutilisable en interactif sur ce PC.
 
 ## Licences
 | Modèle | Licence | Remarque |
