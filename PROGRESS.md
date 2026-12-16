@@ -336,7 +336,7 @@ cd services/api; $env:EZARIA_API_URL="http://127.0.0.1:8000"; uv run --group dev
 - Audit sans rotation ni export pour l'instant.
 
 ### Blocages
-- B6 (mémoire) : tout tient dans 8 Go mais sans marge pour l'imagerie (lot 05). Option : passer WSL à 12 Go (modification système, accord de Louis requis).
+- B6 (mémoire) : **levé le 2026-12-16** avec l'accord de Louis : `.wslconfig` passé de 8 à 12 Go (sauvegarde `%USERPROFILE%\.wslconfig.bak-ezaria-20261216`), Docker voit 11,7 Gio.
 - B8 (référent clinique) inchangé.
 
 ### Prochaines tâches
