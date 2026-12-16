@@ -17,20 +17,30 @@ $root = Split-Path -Parent $scriptDir
 $example = Join-Path $root '.env.example'
 $envFile = Join-Path $root '.env'
 $secretKeys = @('POSTGRES_PASSWORD', 'QDRANT_API_KEY', 'KEYCLOAK_ADMIN_PASSWORD', 'OIDC_CLIENT_SECRET',
-                'KEYCLOAK_DB_PASSWORD', 'HAPI_DB_PASSWORD', 'EZARIA_DEMO_PASSWORD', 'ORTHANC_PASSWORD')
+                'KEYCLOAK_DB_PASSWORD', 'HAPI_DB_PASSWORD', 'EZARIA_DEMO_PASSWORD', 'ORTHANC_PASSWORD', 'WEB_SESSION_SECRET')
 
-function New-Secret([int]$bytes = 32) {
+function New-Secret([int]$bytes = 48) {
     $buf = New-Object byte[] $bytes
     $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     $rng.GetBytes($buf)
     $rng.Dispose()
-    # Alphabet sur pour URL et .env (pas de caracteres speciaux).
+    # Alphabet sur pour URL et .env (pas de caracteres speciaux). 48 octets : 64 caracteres base64,
+    # en pratique toujours plus de 40 apres retrait de + / = (avec 32 octets la troncature echouait parfois).
     return (([Convert]::ToBase64String($buf)) -replace '[+/=]', '').Substring(0, 40)
 }
 
 if (-not (Test-Path $envFile)) {
     Copy-Item $example $envFile
     Write-Host ".env cree depuis .env.example"
+}
+
+# Cle de chiffrement des sessions web (lot 09) : 48 octets aleatoires en base64url.
+function New-SessionKey {
+    $buf = New-Object byte[] 48
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($buf)
+    $rng.Dispose()
+    return ([Convert]::ToBase64String($buf)).TrimEnd('=').Replace('+', '-').Replace('/', '_')
 }
 
 $lines = @(Get-Content $envFile)
@@ -43,8 +53,10 @@ foreach ($l in (Get-Content $example)) {
 $filled = @()
 $out = foreach ($line in $lines) {
     if ($line -match '^\s*([A-Z0-9_]+)=(.*)$' -and $secretKeys -contains $Matches[1] -and $Matches[2].Trim() -eq '') {
-        $filled += $Matches[1]
-        "$($Matches[1])=$(New-Secret)"
+        $key = $Matches[1]
+        $filled += $key
+        $value = if ($key -eq 'WEB_SESSION_SECRET') { New-SessionKey } else { New-Secret }
+        "$key=$value"
     } else { $line }
 }
 [System.IO.File]::WriteAllLines($envFile, [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))

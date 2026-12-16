@@ -82,6 +82,31 @@ services:
     restart: unless-stopped
     networks: [internal]
 
+  # Interface web (lot 09) : Next.js standalone, session chiffree cote serveur, publiee sur 127.0.0.1.
+  web:
+    profiles: ["core"]
+    build: ./services/web
+    image: ezaria-web:0.9.0
+    environment:
+      APP_URL: http://localhost:${EZARIA_WEB_PORT:-3000}
+      API_URL: http://api:8000
+      KEYCLOAK_PUBLIC_URL: http://localhost:${EZARIA_KEYCLOAK_PORT:-8180}
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_REALM: ezaria
+      KEYCLOAK_CLIENT_ID: ezaria-web
+      WEB_SESSION_SECRET: ${WEB_SESSION_SECRET:?WEB_SESSION_SECRET manquant (lancer scripts/init-env.ps1)}
+      OHIF_PUBLIC_URL: http://127.0.0.1:${EZARIA_ORTHANC_PORT:-8042}/ohif/viewer
+    ports:
+      - "127.0.0.1:${EZARIA_WEB_PORT:-3000}:3000"
+    depends_on:
+      api: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+    mem_limit: 512m
+    read_only: true
+    tmpfs: ["/tmp"]
+    restart: unless-stopped
+    networks: [internal]
+
   # LLM local (decision B1 : Ministral 3 3B) : Ollama sur GPU, publie sur 127.0.0.1 seulement.
   # Modele : scripts/llm-pull.ps1 (tag et digest verifies contre models.lock.json).
   llm:

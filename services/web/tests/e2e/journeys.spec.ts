@@ -166,6 +166,8 @@ test("deconnexion : session supprimee", async ({ page }) => {
 });
 
 test("accessibilite : aucune violation grave (axe) sur les pages principales", async ({ page }) => {
+  // 8 pages dont une recherche hybride avec reranking (jusqu'a 30 s sur CPU) : budget elargi.
+  test.setTimeout(180_000);
   await login(page, "dr.martin");
   const pages = ["/fr", "/fr/patients", `/fr/patients/${PATIENT_BREAST}`, `/fr/patients/${PATIENT_BREAST}/labs`,
     `/fr/patients/${PATIENT_BREAST}/trials`, "/fr/literature?q=aromatase", "/fr/imaging", "/en"];

@@ -482,3 +482,40 @@ cd ../api; uv run --group dev pytest
 
 ### Prochaines tâches
 - Lot 09 (installation Windows reproductible, interface conteneurisée) ou lot 06 (extensions), selon le choix de Louis.
+
+## Lot 09 — Installation locale Windows reproductible
+
+Statut : terminé (2026-12-17). Tag local `v0.9.0`.
+
+### Réalisé
+- Interface web dans Docker Compose (`ezaria-web:0.9.0`, 208 Mo, non root, lecture seule, 127.0.0.1:3000). ADR 0013.
+- Scripts PowerShell : `setup.ps1` (prérequis, secrets, compose, téléchargements seulement avec `-Download`, construction), `start.ps1`, `stop.ps1` (jamais `down -v`), `seed.ps1` (idempotent, comptes avant/après), `smoke.ps1` (10 contrôles réels, `-WithLlm` pour une question au LLM), `backup.ps1`/`restore.ps1` sur la bibliothèque commune `lib-ezaria.ps1`.
+- Runbook : docs/RUNBOOK_LOCAL.md (matériel, URLs, commandes, temps, dépannage) ; README réécrit.
+
+### Défauts trouvés par la recette et corrigés
+- `init-env.ps1` : la génération de secret échouait parfois (32 octets trop courts après filtrage) ; 48 octets désormais.
+- `fetch_models.py` cassé depuis l'ajout du LLM Ollama au verrou (lot 04) : l'entrée sans `hf_repo` est ignorée (le LLM passe par `llm-pull.ps1`).
+- `Invoke-Native` : une commande à un seul argument (`uv sync`) était éclatée en caractères.
+- `start.ps1` rendait la main avant que HAPI réponde (503 sur les dossiers) : attente réelle de HAPI et Orthanc.
+- Test Playwright d'accessibilité : budget porté à 180 s (8 pages dont une recherche avec reranking sur CPU).
+
+### Preuves (mesurées sur le poste de Louis : i5-12450HX, 15,7 Go, RTX 4050 6 Go, WSL 12 Go)
+- Clone propre : `setup.ps1` complet en 43 s (images en cache), 9 secrets neufs générés, distincts de l'installation existante.
+- `setup.ps1 -Download -WithImaging` sur poste équipé : 16 s, tout reconnu par sha256 ou digest, rien retéléchargé.
+- Construction de l'image web : 76 s.
+- `stop.ps1` puis `start.ps1` : pile prête en 62 puis 81 s ; `smoke.ps1` 10/10 ; avec `-WithLlm` 11/11 (réponse citée en 10,5 s).
+- `seed.ps1` sur pile remplie : 166 s, comptes identiques avant/après (110 documents, 822 segments, 822 points, 8 assignations, 13 patients FHIR, 13 études).
+- Sauvegarde 20 s (20,4 Mo) ; restauration Verify 28 s, 10 contrôles concordants.
+- Playwright contre l'interface conteneurisée : 13/13. Tests racine 39/39 ; ruff OK.
+
+### Coût / stockage réels
+- 0 €. Image web 208 Mo. Espace EZARIA : images ~8,6 Go, modèles RAG 1,9 Go, volume Ollama 17 Go (dont modèles du banc B1, supprimables), données 0,7 Go, base 0,5 Go.
+
+### Limites et NOT RUN
+- Pas de seconde pile complète depuis le clone propre (mémoire du poste) : installation, configuration et construction vérifiées, données non rechargées depuis zéro.
+- `seed.ps1 -Fetch` (acquisition réseau) non rejoué dans ce lot ; ses commandes sont celles des lots 01 et 04.
+- Restauration Apply toujours non exécutée sur la pile réelle.
+- Pas testé sur un autre PC ni sans GPU.
+
+### Prochaines tâches
+- Lot 10 (cloud, nécessite accord budget et cible) ou lot 06 (extensions), selon le choix de Louis.

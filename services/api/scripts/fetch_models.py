@@ -40,6 +40,8 @@ def main() -> int:
     for entry in lock["models"]:
         if args.role and entry["role"] != args.role:
             continue
+        if "hf_repo" not in entry:   # LLM Ollama (lot 04) : telecharge par scripts/llm-pull.ps1
+            continue
         target = model_dir(args.dest, entry)
         for rel, expected in entry["files"].items():
             path = target / rel

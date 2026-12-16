@@ -24,7 +24,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-. (Join-Path $PSScriptRoot 'lib-backup.ps1')
+. (Join-Path $PSScriptRoot 'lib-ezaria.ps1')
 Set-Location $root
 $BackupDir = (Resolve-Path $BackupDir).Path
 $manifest = Get-Content (Join-Path $BackupDir 'manifest.json') -Raw | ConvertFrom-Json

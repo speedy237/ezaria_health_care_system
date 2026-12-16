@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-. (Join-Path $PSScriptRoot 'lib-backup.ps1')
+. (Join-Path $PSScriptRoot 'lib-ezaria.ps1')
 Set-Location $root
 if (-not $OutRoot) { $OutRoot = Join-Path $root 'backups' }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
