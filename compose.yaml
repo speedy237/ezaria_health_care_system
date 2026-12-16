@@ -45,7 +45,7 @@ services:
   api:
     profiles: ["core"]
     build: ./services/api
-    image: ezaria-api:0.5.0
+    image: ezaria-api:0.7.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
@@ -66,10 +66,13 @@ services:
       OIDC_AUDIENCE: ezaria-api
       ORTHANC_URL: http://orthanc:8042
       ORTHANC_PASSWORD: ${ORTHANC_PASSWORD:-}
+      IMAGING_EVAL_PATH: /app/eval/imaging/segmentation_eval.json
+      EZARIA_WARMUP: "1"   # prechargement des modeles RAG au demarrage (lot 07)
     volumes:
       # Modeles verrouilles (services/api/models/models.lock.json), telecharges par
       # services/api/scripts/fetch_models.py ; montes en lecture seule.
       - ./artifacts/models:/models:ro
+      - ./docs/evaluation/lot05:/app/eval/imaging:ro   # metriques du lot 05 (sans image)
     ports:
       - "127.0.0.1:${EZARIA_API_PORT:-8000}:8000"
     depends_on:

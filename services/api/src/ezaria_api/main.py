@@ -6,9 +6,11 @@ En attendant, l'API n'est publiee que sur 127.0.0.1 et n'expose aucune donnee in
 
 from __future__ import annotations
 
+import logging
 import os
-from collections.abc import Iterator
-from contextlib import contextmanager
+import threading
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager, contextmanager
 from typing import Any, Literal
 
 import httpx
@@ -20,17 +22,42 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .clinical.auth import Principal, require_roles
 from .clinical.routes import router as clinical_router
+from .imaging import router as imaging_router
 from .rag.retrieval import Filters
 
 PILOT_STATUS = os.environ.get("EZARIA_PILOT_STATUS", "research-pilot-not-a-medical-device")
+log = logging.getLogger("ezaria.api")
+
+
+def _warmup() -> None:
+    """Charge l'encodeur et le reclasseur ONNX une fois au demarrage (lot 07) : sans cela la
+    premiere recherche apres redemarrage depassait 60 s. Echec non bloquant, juste journalise."""
+    try:
+        from .rag.models import embed_query, rerank_scores
+
+        embed_query("warmup")
+        rerank_scores("warmup", ["warmup passage"])
+        log.info("modeles RAG prechauffes")
+    except Exception as exc:  # noqa: BLE001 - le service reste utilisable, la recherche dira 503
+        log.warning("prechauffage RAG impossible : %s", type(exc).__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    if os.environ.get("EZARIA_WARMUP", "0") == "1":
+        threading.Thread(target=_warmup, name="rag-warmup", daemon=True).start()
+    yield
+
 
 app = FastAPI(
+    lifespan=lifespan,
     title="EZARIA Healthcare System API",
     version=__version__,
     description="TEVUNOR AI - pilote de recherche. Pas un dispositif medical. "
                 "Donnees publiques autorisees et patients synthetiques uniquement.",
 )
 app.include_router(clinical_router)
+app.include_router(imaging_router)
 # Corpus scientifique : cliniciens et chercheurs ; l'administrateur n'y accede pas par defaut.
 corpus_reader = require_roles("clinician", "researcher")
 any_role = require_roles("clinician", "researcher", "admin")

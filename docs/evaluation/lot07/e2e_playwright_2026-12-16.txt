@@ -1,0 +1,17 @@
+  ok  1 [desktop] › tests\e2e\journeys.spec.ts:7:1 › sans session : redirection vers la connexion, bandeau pilote, bascule FR/EN (4.9s)
+  ok  2 [desktop] › tests\e2e\journeys.spec.ts:17:1 › les jetons ne sont jamais exposes au navigateur (2.3s)
+  ok  3 [desktop] › tests\e2e\journeys.spec.ts:29:1 › clinicien : tableau de bord, patients, dossier, biologie, essais avec revue (5.2s)
+  ok  4 [desktop] › tests\e2e\journeys.spec.ts:67:1 › RBAC : un clinicien n'ouvre pas le dossier d'un autre (1.6s)
+  ok  5 [desktop] › tests\e2e\journeys.spec.ts:74:1 › chercheur : pas de dossiers patients, recherche documentaire et imagerie (16.0s)
+  ok  6 [desktop] › tests\e2e\journeys.spec.ts:102:1 › administrateur : aucune donnee clinique ni corpus (1.3s)
+  ok  7 [desktop] › tests\e2e\journeys.spec.ts:109:1 › assistant : reponse locale avec citations verifiees ou abstention explicite @slow (16.1s)
+  ok  8 [desktop] › tests\e2e\journeys.spec.ts:126:1 › arret d'une question en cours (1.4s)
+  ok  9 [desktop] › tests\e2e\journeys.spec.ts:136:1 › PWA : manifeste, service worker, page hors ligne, aucun cache de donnees (3.3s)
+  ok 10 [desktop] › tests\e2e\journeys.spec.ts:160:1 › deconnexion : session supprimee (1.7s)
+  ok 11 [desktop] › tests\e2e\journeys.spec.ts:168:1 › accessibilite : aucune violation grave (axe) sur les pages principales (23.2s)
+  -  12 [desktop] › tests\e2e\journeys.spec.ts:184:3 › mobile @mobile › barre d'onglets en bas, pas de debordement horizontal
+  ok 13 [desktop] › tests\e2e\zz-screens.spec.ts:16:3 › captures @screens @mobile › parcours clinicien (19.1s)
+  ok 14 [mobile] › tests\e2e\journeys.spec.ts:184:3 › mobile @mobile › barre d'onglets en bas, pas de debordement horizontal (2.6s)
+  ok 15 [mobile] › tests\e2e\zz-screens.spec.ts:16:3 › captures @screens @mobile › parcours clinicien (16.4s)
+  1 skipped
+  14 passed (2.0m)

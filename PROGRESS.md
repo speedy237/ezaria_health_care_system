@@ -398,3 +398,52 @@ uv run --group dev pytest
 
 ### Prochaines tâches
 - Lot 06 : extensions (selon `prompts/06_EXTENSIONS.md`).
+
+## Lot 07 — Application web Ezaria (responsive, PWA, FR/EN)
+
+- Date : 2026-12-16. Statut : **terminé** pour le parcours principal. Décisions : ADR 0011. Demande de Louis : application responsive, PWA, design avancé, charte et iconographie signées Ezaria.
+
+### Tâches accomplies
+- `services/web` : Next.js 16.5.2, React 19.3.1, rendu serveur, FR/EN (`/fr`, `/en`), thème clair et sombre automatique.
+- Charte Ezaria : logos clair/sombre et symbole dérivés des SVG officiels, icônes PWA générées (`scripts/make-icons.mjs`), Newsreader, IBM Plex Sans et Mono auto-hébergées, icônes lucide, « fil de provenance » sous chaque valeur sourcée, bandeau pilote permanent.
+- Connexion Keycloak côté serveur (code + PKCE, cookie httpOnly chiffré, renouvellement, déconnexion avec révocation). Redirection de déconnexion ajoutée au client `ezaria-web` (fichier du royaume et instance locale).
+- Écrans branchés sur l'API réelle : vue d'ensemble (état réel des fonctions), patients attribués avec filtre, dossier (chronologie FHIR complète, résumé déterministe, provenance, données manquantes), biologie (qualité, historique en courbe, valeurs brutes sans interprétation), essais (critères non évalués, revue humaine enregistrée), littérature (recherche hybride, citations vérifiées), assistant (réponse locale citée, preuves seules ou abstention, bouton Arrêter), imagerie (12 études, métriques du lot 05, contours gauche/droit superposés, opacité, lien OHIF).
+- API 0.7.0 : routes `/api/v1/imaging/*` (lecture Orthanc, masques décodés du DICOM SEG, accès audité, identifiant Orthanc validé) ; préchargement des modèles RAG au démarrage.
+- PWA : manifeste, icônes (dont maskable), service worker limité à la coquille et à la page hors ligne.
+
+### Commandes exécutées
+```powershell
+cd services/web
+npm ci
+node scripts/make-icons.mjs
+npm run build
+npm start -- -p 3000 -H 127.0.0.1
+npx playwright test                       # Edge installé, pile Docker démarrée
+$env:SCREENS="1"; npx playwright test     # captures
+cd ../api; uv run --group dev pytest
+```
+
+### Preuves et résultats
+- Playwright sur la pile réelle : **14 passés, 0 échec** (`docs/evaluation/lot07/e2e_playwright_2026-12-16.txt`) : redirection sans session, bascule FR/EN, cookie httpOnly chiffré sans jeton lisible côté navigateur, parcours clinicien complet avec revue d'essai enregistrée, refus RBAC entre cliniciens, chercheur sans dossiers patients, recherche et imagerie (masques HTTP 200, calque masquable), administrateur sans données cliniques, réponse de l'assistant (type vérifié parmi réponse citée, preuves seules, abstention), arrêt d'une question, PWA (manifeste, service worker actif, aucun cache `/api`, patients ou imagerie, page hors ligne), déconnexion, axe-core WCAG 2.1 AA sans violation grave ou critique sur 8 pages, mobile sans débordement horizontal.
+- Captures : `docs/evaluation/lot07/screenshots/` (données synthétiques, bureau et mobile, clair et sombre). Les captures d'imagerie (radiographies Montgomery) restent hors Git dans `artifacts/eval/lot07/`.
+- API : 50 passed, 23 skipped (tests live sans pile) ; ruff OK. Web : ESLint et TypeScript propres, build de production OK.
+- Première recherche après redémarrage de l'API : plus de 60 s avant préchauffage (échec visible dans l'interface, message « Service indisponible »), 7,2 s après.
+
+### Coût / stockage réels
+- 0 €. `node_modules` et `.next` hors Git ; captures commitées 4,9 Mo.
+
+### Défauts rencontrés et corrigés
+- `cacheComponents` activé par défaut par create-next-app : désactivé (toutes les pages dépendent de la session).
+- Contrastes insuffisants trouvés par axe (fil de provenance, décision de revue sélectionnée) : corrigés.
+- Recherche à froid au-delà de 60 s : préchauffage des modèles côté API et délai de 120 s côté interface.
+- Chromium de Playwright bloqué par la politique Windows : tests pilotés sur Edge installé.
+
+### Limites
+- Interface non conteneurisée (lot 09) ; HTTP local uniquement (cookie `Secure` activé automatiquement en HTTPS).
+- CSP avec `'unsafe-inline'` (nonce à mettre en place).
+- La fusion multimodale du lot 05 n'est pas encore exposée dans l'interface.
+- Les textes cliniques (concepts SNOMED, LOINC, résumés d'articles) restent dans leur langue source (anglais).
+- Pas de test sur iOS Safari réel ni de mesure Lighthouse.
+
+### Prochaines tâches
+- Lot 06 (extensions) ou lot 08 (validation), selon le choix de Louis ; conteneurisation de l'interface au lot 09.
