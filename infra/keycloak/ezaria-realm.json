@@ -1,0 +1,186 @@
+{
+  "realm": "ezaria",
+  "enabled": true,
+  "displayName": "EZARIA (pilote de recherche, donnees synthetiques)",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "passwordPolicy": "length(12) and notUsername",
+  "roles": {
+    "realm": [
+      {
+        "name": "clinician",
+        "description": "Acces aux seuls patients synthetiques assignes"
+      },
+      {
+        "name": "researcher",
+        "description": "Corpus et donnees autorisees ; aucun dossier patient"
+      },
+      {
+        "name": "admin",
+        "description": "Gestion des comptes et assignations ; aucun acces clinique par defaut"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ezaria-api",
+      "name": "EZARIA API (audience)",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "ezaria-web",
+      "name": "EZARIA interface",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "aud-ezaria-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "ezaria-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ezaria-dev-cli",
+      "name": "Tests automatises locaux uniquement (password grant) - a supprimer hors poste local",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "aud-ezaria-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "ezaria-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "dr.martin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Claire",
+      "lastName": "Martin",
+      "email": "dr.martin@demo.ezaria.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${EZARIA_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician",
+        "default-roles-ezaria"
+      ],
+      "attributes": {
+        "ezaria_account_type": [
+          "fictitious-demo"
+        ]
+      }
+    },
+    {
+      "username": "dr.nguyen",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Minh",
+      "lastName": "Nguyen",
+      "email": "dr.nguyen@demo.ezaria.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${EZARIA_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "clinician",
+        "default-roles-ezaria"
+      ],
+      "attributes": {
+        "ezaria_account_type": [
+          "fictitious-demo"
+        ]
+      }
+    },
+    {
+      "username": "chercheur.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alex",
+      "lastName": "Demo",
+      "email": "chercheur.demo@demo.ezaria.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${EZARIA_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "researcher",
+        "default-roles-ezaria"
+      ],
+      "attributes": {
+        "ezaria_account_type": [
+          "fictitious-demo"
+        ]
+      }
+    },
+    {
+      "username": "admin.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Sam",
+      "lastName": "Demo",
+      "email": "admin.demo@demo.ezaria.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${EZARIA_DEMO_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin",
+        "default-roles-ezaria"
+      ],
+      "attributes": {
+        "ezaria_account_type": [
+          "fictitious-demo"
+        ]
+      }
+    }
+  ]
+}

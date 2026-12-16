@@ -1,4 +1,4 @@
-"""CLI ezaria-worker : migrate, ingest (bronze -> silver), gold, inventory, run-all."""
+"""CLI ezaria-worker : migrate, ingest, gold, inventory, run-all, fhir-load, seed-assignments."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from .db import connect, migrate
+from .fhir_load import load_all, seed_assignments, validate_sample
 from .gold import build_gold
 from .inventory import inventory
 from .objectstore import open_store
@@ -102,6 +103,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("gold", help="silver -> gold (chunks + index lexical)")
     sub.add_parser("inventory")
     sub.add_parser("run-all", help="migrate + ingest + gold + inventory")
+    fl = sub.add_parser("fhir-load", help="bundles Synthea (bronze) -> HAPI FHIR R4")
+    fl.add_argument("--patient", action="append")
+    sub.add_parser("seed-assignments", help="assignations de demonstration (comptes fictifs)")
+    fv = sub.add_parser("fhir-validate", help="$validate FHIR R4 sur un echantillon par type")
+    fv.add_argument("--per-type", type=int, default=10)
     args = p.parse_args(argv)
 
     with connect() as conn:
@@ -116,6 +122,17 @@ def main(argv: list[str] | None = None) -> int:
             out["gold"] = cmd_gold(conn)
         if args.cmd in ("inventory", "run-all"):
             out["inventory"] = inventory(conn)
+        if args.cmd in ("fhir-load", "seed-assignments"):
+            out["migrations_applied"] = migrate(conn)
+        if args.cmd == "fhir-load":
+            fhir = os.environ.get("FHIR_BASE_URL", "http://localhost:8080/fhir")
+            out["fhir_load"] = load_all(conn, Path(bronze_uri()) / "synthea", fhir, args.patient)
+        if args.cmd == "fhir-validate":
+            fhir = os.environ.get("FHIR_BASE_URL", "http://localhost:8080/fhir")
+            out["fhir_validate"] = validate_sample(fhir, args.per_type)
+        if args.cmd == "seed-assignments":
+            out["assignments"] = seed_assignments(
+                conn, Path(__file__).parent / "seed" / "care_assignments.json")
     print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
     return 0
 

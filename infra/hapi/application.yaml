@@ -1,0 +1,42 @@
+# EZARIA - surcharge de configuration HAPI FHIR JPA (image hapiproject/hapi:v9.0.0-1).
+# Serveur interne uniquement (non publie sur l'hote) : seul l'API EZARIA, qui applique le RBAC,
+# y accede. Aucun appel sortant (pas de terminologie distante, pas d'IG telecharge).
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/hapi
+    username: hapi
+    password: ${HAPI_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    properties:
+      hibernate:
+        dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
+        search:
+          enabled: false
+hapi:
+  fhir:
+    fhir_version: R4
+    openapi_enabled: false
+    ig_runtime_upload_enabled: false
+    cr:
+      enabled: false
+    cdshooks:
+      enabled: false
+    mdm_enabled: false
+    bulk_export_enabled: false
+    bulk_import_enabled: false
+    narrative_enabled: false
+    allow_external_references: false
+    allow_multiple_delete: false
+    expunge_enabled: false
+    graphql_enabled: false
+    client_id_strategy: ANY
+    enforce_referential_integrity_on_write: true
+    cors:
+      allowed_origin:
+        - "http://localhost:3000"
+    subscription:
+      resthook_enabled: false
+      websocket_enabled: false

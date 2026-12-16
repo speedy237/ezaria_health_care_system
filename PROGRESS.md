@@ -282,4 +282,62 @@ $env:EZARIA_API_URL="http://127.0.0.1:8000" ; uv run --group dev pytest -q -m li
 - Détection de conflit : drapeau du LLM, non vérifié.
 
 ### Prochaines tâches
-- Lot 04 : dossier clinique FHIR synthétique et authentification.
+- Lot 04 : dossier clinique FHIR synthétique et authentification (fait, voir ci-dessous).
+
+
+## Lot 04 — Dossier patient synthétique FHIR, biologie, RBAC
+
+- Date : 2026-12-16. Statut : **terminé** (pilote de recherche, données synthétiques uniquement). Décisions : ADR 0009.
+- Push GitHub de `main` (jusqu'à e2accbb) fait à la demande de Louis, après contrôle des secrets.
+
+### Tâches accomplies
+- Compose `core` : `db-init` (bases `hapi` et `keycloak`, rôles dédiés), `hapi` (HAPI FHIR 9.0.0, R4, non publié sur l'hôte), `keycloak` (26.8.3, realm importé, 127.0.0.1:8180).
+- Realm `ezaria` : rôles clinician / researcher / admin, 4 comptes fictifs, client web PKCE, client de test local.
+- Synthea : génération ciblée (`gender`, `age`, `keep_condition`) → 2 patientes synthétiques avec cancer du sein (seed 404).
+- Worker : migration `0002_clinical` (assignations, chargements FHIR, revues d'essais), `fhir-load`, `seed-assignments`, `fhir-validate`.
+- API 0.4.0 : `/api/v1/me`, `/api/v1/patients`, `/{id}`, `/timeline`, `/labs`, `/summary`, `/trials`, `POST /trials/{nct}/reviews`. Recherche, `ask` et inventaire désormais authentifiés.
+
+### Commandes exécutées (depuis la racine)
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/init-env.ps1      # ajoute les nouveaux secrets
+cd pipelines/acquisition; uv run ezaria-acq fetch --source synthea --query "seed=404;reference_date=20261201;state=Massachusetts;gender=F;age=50-80;keep_condition=254837009" --limit 2; cd ../..
+docker compose --profile core build worker api
+docker compose --profile core run --rm worker run-all
+docker compose --profile core up -d
+docker compose --profile core run --rm worker fhir-load
+docker compose --profile core run --rm worker seed-assignments
+docker compose --profile core run --rm worker fhir-validate --per-type 10
+cd services/api; $env:EZARIA_API_URL="http://127.0.0.1:8000"; uv run --group dev pytest -m live
+```
+
+### Preuves et résultats
+- Chargement HAPI : 13 patients, 16 343 ressources ; retirés et comptés : Claim 2 481, ExplanationOfBenefit 2 481, DocumentReference 1 350, MedicationAdministration 695, SupplyDelivery 112, Provenance 13. Rechargement idempotent (PUT par id).
+- `$validate` (profil de base R4) sur 171 ressources de 18 types : **0 erreur**, 337 avertissements (narratif absent, LOINC/SNOMED/NUCC non chargés localement), 121 informations.
+- Tests réels (stack complète, Keycloak réel) : **23/23** (12 cliniques + 11 RAG authentifiés). Isolation : un clinicien ne voit aucun des 5 points d'accès d'un patient non assigné (404, même réponse qu'un patient inexistant) ; chercheur et admin : 403 ; jeton altéré : 401 ; HAPI injoignable depuis l'hôte.
+- Biologie : contrôle UCUM conforme sur toutes les valeurs quantitatives testées ; valeurs de référence « absentes de la source » (Synthea n'en fournit pas), jamais inventées.
+- Essais : les 2 patientes avec cancer du sein obtiennent 10 essais candidats chacune, critères affichés tels que publiés avec statut « inconnu » ; revue humaine enregistrée et auditée.
+- Tests hors ligne : api 47 passed ; worker 21 passed ; acquisition 34 passed ; racine 39 passed ; ruff OK.
+
+### Coût / stockage réels
+- 0 €. Images : hapiproject/hapi:v9.0.0-1 (466 Mo compressée), keycloak 26.8.3 (265 Mo). Bases : hapi 163 Mo, keycloak 13 Mo. Bronze : +9 Mo (2 patientes).
+- Mémoire pic pendant les tests réels : api 2,30 Go, llm 2,38 Go, hapi 1,36 Go (limite 1,5 Go), keycloak 0,55 Go, postgres 0,21 Go, qdrant 0,06 Go → **6,85 Go sur 8 Go** alloués à WSL.
+
+### Défauts rencontrés et corrigés
+- Praticiens en double entre deux exécutions Synthea (`HAPI-2207`) : mise à jour conditionnelle par identifiant pour les ressources partagées ; base HAPI recréée (contenu synthétique uniquement).
+- Comptes Keycloak bloqués (« Account is not fully set up ») : parenthèses interdites dans les noms par le profil utilisateur ; noms corrigés, realm réimporté.
+- Assignations par index instables après ajout de patients : identifiants explicites.
+- Port Keycloak aligné sur l'ADR 0002 (8180).
+
+### Limites
+- Patients Synthea (Massachusetts, terminologies US) ; pas de valeurs de référence biologiques ; pas de terminologie locale (validation de codes impossible).
+- Recoupement d'essais lexical et rudimentaire ; aucune éligibilité calculée par conception.
+- Keycloak en mode `start-dev` (HTTP local) : à durcir avant tout déploiement (lot 10). Client `ezaria-dev-cli` à supprimer hors poste local.
+- HAPI proche de sa limite mémoire (1,36/1,5 Go) ; marge globale ~1,1 Go (B6).
+- Audit sans rotation ni export pour l'instant.
+
+### Blocages
+- B6 (mémoire) : tout tient dans 8 Go mais sans marge pour l'imagerie (lot 05). Option : passer WSL à 12 Go (modification système, accord de Louis requis).
+- B8 (référent clinique) inchangé.
+
+### Prochaines tâches
+- Lot 05 : une tâche d'imagerie expérimentale sur dataset autorisé (Orthanc/OHIF) ou BLOCKED documenté.

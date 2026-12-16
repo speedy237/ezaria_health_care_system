@@ -137,3 +137,47 @@ def test_objectstore_blocks_path_escape(tmp_path: Path) -> None:
         store.get("../secret.txt")
     with pytest.raises(NotImplementedError):
         open_store("s3://bucket/x")
+
+
+def test_fhir_prepare_rewrites_refs_drops_financial_and_tags() -> None:
+    from ezaria_worker.fhir_load import TAG, prepare, transaction
+
+    bundle = {"resourceType": "Bundle", "type": "transaction", "entry": [
+        {"fullUrl": "urn:uuid:p1", "resource": {"resourceType": "Patient", "id": "p1"}},
+        {"fullUrl": "urn:uuid:o1", "resource": {
+            "resourceType": "Observation", "id": "o1", "subject": {"reference": "urn:uuid:p1"},
+            "performer": [{"reference": "Practitioner?identifier=x|1"}]}},
+        {"fullUrl": "urn:uuid:c1", "resource": {
+            "resourceType": "Claim", "id": "c1", "patient": {"reference": "urn:uuid:p1"}}}]}
+    res, kept, dropped = prepare(bundle, "synthea-4.0.0#abc")
+    assert [r["resourceType"] for r in res] == ["Patient", "Observation"]
+    assert dropped == {"Claim": 1} and kept == {"Patient": 1, "Observation": 1}
+    obs = res[1]
+    assert obs["subject"]["reference"] == "Patient/p1"
+    assert obs["performer"][0]["reference"] == "Practitioner?identifier=x|1"  # conditionnelle
+    assert TAG in obs["meta"]["tag"] and obs["meta"]["source"] == "synthea-4.0.0#abc"
+    tx = transaction(res)
+    assert tx["entry"][1]["request"] == {"method": "PUT", "url": "Observation/o1"}
+
+
+def test_fhir_shared_resources_conditional_put() -> None:
+    from ezaria_worker.fhir_load import prepare_shared, transaction
+
+    b = {"type": "batch", "entry": [
+        {"resource": {"resourceType": "Practitioner", "id": "run2-id"},
+         "request": {"method": "POST", "url": "Practitioner", "ifNoneExist": "identifier=npi|9"}},
+        {"resource": {"resourceType": "PractitionerRole", "id": "r1"},
+         "request": {"method": "POST", "url": "PractitionerRole"}}]}
+    tx = transaction(prepare_shared(b, "s"))
+    assert tx["entry"][0]["request"]["url"] == "Practitioner?identifier=npi|9"
+    assert "id" not in tx["entry"][0]["resource"]
+    assert tx["entry"][1]["request"]["url"] == "PractitionerRole/r1"
+
+
+def test_fhir_prepare_rejects_unknown_types() -> None:
+    import pytest
+
+    from ezaria_worker.fhir_load import prepare
+
+    with pytest.raises(ValueError):
+        prepare({"entry": [{"resource": {"resourceType": "Questionnaire", "id": "q"}}]}, "s")

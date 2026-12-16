@@ -1,4 +1,4 @@
-# EZARIA Healthcare System - Docker Compose (lot 02 : profil core).
+# EZARIA Healthcare System - Docker Compose (profil core : lots 02 a 04).
 # Pilote de recherche, pas un dispositif medical. Ports publies uniquement sur 127.0.0.1.
 # Secrets : .env local (hors Git), cree par scripts/init-env.ps1.
 name: ezaria
@@ -45,7 +45,7 @@ services:
   api:
     profiles: ["core"]
     build: ./services/api
-    image: ezaria-api:0.3.0
+    image: ezaria-api:0.4.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
@@ -59,6 +59,11 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:11434}
       LLM_MODEL: ${LLM_MODEL:-ministral-3:3b}
       LLM_ALLOW_REMOTE: ${LLM_ALLOW_REMOTE:-false}
+      # Lot 04 : FHIR interne et validation des jetons OIDC (emetteur public, JWKS interne).
+      FHIR_BASE_URL: http://hapi:8080/fhir
+      OIDC_ISSUER: http://localhost:${EZARIA_KEYCLOAK_PORT:-8180}/realms/ezaria
+      OIDC_JWKS_URL: http://keycloak:8080/realms/ezaria/protocol/openid-connect/certs
+      OIDC_AUDIENCE: ezaria-api
     volumes:
       # Modeles verrouilles (services/api/models/models.lock.json), telecharges par
       # services/api/scripts/fetch_models.py ; montes en lecture seule.
@@ -99,6 +104,75 @@ services:
     restart: unless-stopped
     networks: [internal]
 
+  # Job unique et idempotent : bases et roles dedies a HAPI FHIR et Keycloak (lot 04).
+  db-init:
+    profiles: ["core"]
+    image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+    environment:
+      <<: *pg-env
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      HAPI_DB_PASSWORD: ${HAPI_DB_PASSWORD:?HAPI_DB_PASSWORD manquant (lancer scripts/init-env.ps1)}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?KEYCLOAK_DB_PASSWORD manquant (lancer scripts/init-env.ps1)}
+    command: ["sh", "-c", "psql -h postgres -U $$POSTGRES_USER -d $$POSTGRES_DB -v hapi_pw=$$HAPI_DB_PASSWORD -v kc_pw=$$KEYCLOAK_DB_PASSWORD -f /init/clinical-init.sql"]
+    volumes:
+      - ./infra/postgres/clinical-init.sql:/init/clinical-init.sql:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 128m
+    restart: "no"
+    networks: [internal]
+
+  # Serveur FHIR R4 (dossiers patients synthetiques). NON publie sur l'hote : sans
+  # authentification propre, il n'est joignable que par l'API EZARIA qui applique le RBAC.
+  hapi:
+    profiles: ["core"]
+    image: hapiproject/hapi:v9.0.0-1
+    environment:
+      HAPI_DB_PASSWORD: ${HAPI_DB_PASSWORD}
+      SPRING_CONFIG_ADDITIONAL_LOCATION: file:///config/application.yaml
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65 -XX:+UseSerialGC
+    volumes:
+      - ./infra/hapi/application.yaml:/config/application.yaml:ro
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+    mem_limit: 1536m
+    restart: unless-stopped
+    networks: [internal]
+
+  # Identite OIDC (comptes de demonstration fictifs). Publie sur 127.0.0.1 pour la connexion.
+  keycloak:
+    profiles: ["core"]
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?KEYCLOAK_ADMIN_PASSWORD manquant (lancer scripts/init-env.ps1)}
+      KC_HOSTNAME: http://localhost:${EZARIA_KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+      KC_HTTP_ENABLED: "true"
+      EZARIA_DEMO_PASSWORD: ${EZARIA_DEMO_PASSWORD:?EZARIA_DEMO_PASSWORD manquant (lancer scripts/init-env.ps1)}
+      JAVA_OPTS_KC_HEAP: -XX:MaxRAMPercentage=60
+    volumes:
+      - ./infra/keycloak/ezaria-realm.json:/opt/keycloak/data/import/ezaria-realm.json:ro
+    ports:
+      - "127.0.0.1:${EZARIA_KEYCLOAK_PORT:-8180}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+    mem_limit: 768m
+    restart: unless-stopped
+    networks: [internal]
+
   # Job a la demande : docker compose --profile core run --rm worker run-all
   worker:
     profiles: ["core"]
@@ -109,6 +183,7 @@ services:
       POSTGRES_HOST: postgres
       EZARIA_REGISTRY: /registry/sources.json
       EZARIA_BRONZE_URI: /data/bronze
+      FHIR_BASE_URL: http://hapi:8080/fhir
     volumes:
       - ./data/bronze:/data/bronze:ro
       - ./pipelines/acquisition/registry:/registry:ro

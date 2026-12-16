@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -75,12 +76,39 @@ def bundle_patient_id(bundle: dict[str, Any]) -> str | None:
     return None
 
 
+def keep_module(snomed_code: str) -> dict[str, Any]:
+    """Module Synthea "keep" : ne conserve que les patients ayant cette condition active
+    (historique complet genere normalement, filtre a la fin)."""
+    if not snomed_code.isdigit():
+        raise FetchError("synthea : keep_condition doit etre un code SNOMED CT numerique")
+    return {"name": f"EZARIA keep {snomed_code}", "gmf_version": 2, "states": {
+        "Initial": {"type": "Initial", "conditional_transition": [
+            {"transition": "Keep", "condition": {
+                "condition_type": "Active Condition",
+                "codes": [{"system": "SNOMED-CT", "code": snomed_code, "display": snomed_code}]}},
+            {"transition": "Terminal"}]},
+        "Terminal": {"type": "Terminal"},
+        "Keep": {"type": "Terminal"}}}
+
+
 def build_command(jar: Path, params: dict[str, str], population: int, out_dir: Path) -> list[str]:
+    """Options facultatives de la requete : gender=F|M, age=50-80, keep_condition=<SNOMED>."""
     java = shutil.which("java") or "java"
+    extra: list[str] = []
+    if params.get("gender"):
+        if params["gender"] not in ("F", "M"):
+            raise FetchError("synthea : gender doit valoir F ou M")
+        extra += ["-g", params["gender"]]
+    if params.get("age"):
+        if not re.fullmatch(r"\d{1,3}-\d{1,3}", params["age"]):
+            raise FetchError("synthea : age au format MIN-MAX")
+        extra += ["-a", params["age"]]
+    if params.get("keep_condition"):
+        extra += ["-k", (out_dir.parent / f"keep_{params['keep_condition']}.json").as_posix()]
     return [
         java, "-jar", str(jar),
         "-s", params["seed"], "-cs", params["seed"], "-r", params["reference_date"],
-        "-p", str(population),
+        "-p", str(population), *extra,
         f"--exporter.baseDirectory={out_dir.as_posix()}",
         "--exporter.fhir.export=true",
         "--exporter.csv.export=false",
@@ -119,6 +147,10 @@ class SyntheaConnector(Connector):
                 build_command(jar_path(version), params, population, out_dir)))
             return
         jar = ensure_jar(artifact, version, ctx.client, ctx.options.get("install_tool", False))
+        if params.get("keep_condition"):
+            ctx.store.root.mkdir(parents=True, exist_ok=True)
+            (ctx.store.root / f"keep_{params['keep_condition']}.json").write_text(
+                json.dumps(keep_module(params["keep_condition"]), indent=1), encoding="utf-8")
         cmd = build_command(jar, params, population, out_dir)
         log = subprocess.run(cmd, capture_output=True, text=True, timeout=3600, check=False)
         ctx.store.root.mkdir(parents=True, exist_ok=True)

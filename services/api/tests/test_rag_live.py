@@ -9,13 +9,14 @@ import os
 
 import httpx
 import pytest
+from live_auth import headers
 
 URL = os.environ.get("EZARIA_API_URL")
 pytestmark = [pytest.mark.live, pytest.mark.skipif(not URL, reason="EZARIA_API_URL absent")]
 
 
 def post(path: str, body: dict) -> httpx.Response:
-    return httpx.post(f"{URL}{path}", json=body, timeout=180)
+    return httpx.post(f"{URL}{path}", json=body, timeout=180, headers=headers("chercheur.demo"))
 
 
 def test_status_reports_real_rag_state() -> None:

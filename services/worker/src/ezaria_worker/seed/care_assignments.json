@@ -1,0 +1,15 @@
+{
+  "_note": "Assignations de DEMONSTRATION entre comptes fictifs et patients synthetiques Synthea (identifiants deterministes, seeds documentes dans PROGRESS.md). Aucun patient reel.",
+  "assignments": [
+    {"username": "dr.martin", "patient_ids": [
+      "7f8e9cef-f2fa-7470-35e8-dd4a95069f44",
+      "49ea0c44-4dca-ee1b-92e7-69eda4ff44da",
+      "885c5de4-0b53-ffb7-cec5-a613e5021027",
+      "657dacab-3c1f-02cc-2121-2d7905285f8c",
+      "6a9acd3e-8489-7e95-ac7e-e73cc56e19de"]},
+    {"username": "dr.nguyen", "patient_ids": [
+      "96026874-5d40-9ddc-35cb-531a3f2ba91e",
+      "a3317dd3-0c26-b52f-c812-73f402e2ecb2",
+      "fe2007f4-fba4-762c-aaa7-6b53904c6833"]}
+  ]
+}

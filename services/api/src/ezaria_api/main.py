@@ -13,11 +13,13 @@ from typing import Any, Literal
 
 import httpx
 import psycopg
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException, Response
 from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
 from . import __version__
+from .clinical.auth import Principal, require_roles
+from .clinical.routes import router as clinical_router
 from .rag.retrieval import Filters
 
 PILOT_STATUS = os.environ.get("EZARIA_PILOT_STATUS", "research-pilot-not-a-medical-device")
@@ -28,6 +30,10 @@ app = FastAPI(
     description="TEVUNOR AI - pilote de recherche. Pas un dispositif medical. "
                 "Donnees publiques autorisees et patients synthetiques uniquement.",
 )
+app.include_router(clinical_router)
+# Corpus scientifique : cliniciens et chercheurs ; l'administrateur n'y accede pas par defaut.
+corpus_reader = require_roles("clinician", "researcher")
+any_role = require_roles("clinician", "researcher", "admin")
 
 
 def database_url() -> str:
@@ -118,6 +124,25 @@ def rag_capabilities() -> dict[str, str]:
     }
 
 
+def clinical_capabilities() -> dict[str, str]:
+    from .clinical import fhir
+
+    try:
+        httpx.get(f"{fhir.base_url()}/metadata", timeout=3).raise_for_status()
+        fhir_ok = "operational-research (HAPI FHIR R4, patients synthetiques)"
+    except httpx.HTTPError as exc:
+        fhir_ok = f"unavailable (serveur FHIR injoignable : {type(exc).__name__})"
+    jwks = os.environ.get("OIDC_JWKS_URL",
+                          "http://keycloak:8080/realms/ezaria/protocol/openid-connect/certs")
+    try:
+        httpx.get(jwks, timeout=3).raise_for_status()
+        auth = "operational-research (OIDC Keycloak, RBAC par patient, audit)"
+    except httpx.HTTPError as exc:
+        auth = f"unavailable (fournisseur d'identite injoignable : {type(exc).__name__})"
+    return {"fhir_records": fhir_ok, "authentication": auth,
+            "trial_matching": "experimental (recoupement lexical ; aucune eligibilite calculee)"}
+
+
 @app.get("/api/v1/status")
 def status() -> dict[str, Any]:
     """Statut reel des capacites. Rien n'est annonce operationnel sans implementation."""
@@ -128,9 +153,8 @@ def status() -> dict[str, Any]:
             "data_inventory": "operational-research",
             "lexical_index": "operational-research",
             **rag_capabilities(),
-            "fhir_records": "unavailable (lot 04)",
+            **clinical_capabilities(),
             "imaging": "unavailable (lot 05)",
-            "authentication": "unavailable (lot 04) - API liee a 127.0.0.1 uniquement",
         },
     }
 
@@ -154,7 +178,7 @@ def _rag_error(exc: Exception) -> HTTPException:
 
 
 @app.post("/api/v1/search")
-def rag_search(req: SearchRequest) -> dict[str, Any]:
+def rag_search(req: SearchRequest, _: Principal = Depends(corpus_reader)) -> dict[str, Any]:
     from .rag.citations import build
     from .rag.models import ModelUnavailable
     from .rag.qdrant import QdrantError
@@ -179,7 +203,7 @@ def rag_search(req: SearchRequest) -> dict[str, Any]:
 
 
 @app.post("/api/v1/ask")
-def rag_ask(req: AskRequest) -> dict[str, Any]:
+def rag_ask(req: AskRequest, _: Principal = Depends(corpus_reader)) -> dict[str, Any]:
     from .rag.answer import ask
     from .rag.llm import LLMUnavailable
     from .rag.models import ModelUnavailable
@@ -193,7 +217,7 @@ def rag_ask(req: AskRequest) -> dict[str, Any]:
 
 
 @app.get("/api/v1/inventory")
-def get_inventory() -> dict[str, Any]:
+def get_inventory(_: Principal = Depends(any_role)) -> dict[str, Any]:
     from .inventory_sql import fetch_inventory
 
     with db() as conn:
