@@ -39,8 +39,10 @@ def test_status_reports_fhir_and_auth() -> None:
 
 
 def test_me_roles() -> None:
-    assert get("/api/v1/me", "dr.martin").json() == {"username": "dr.martin",
-                                                     "roles": ["clinician"]}
+    me = get("/api/v1/me", "dr.martin").json()
+    assert me["username"] == "dr.martin" and me["roles"] == ["clinician"]
+    # Lot 06 : etablissement de rattachement (vide tant que seed-establishments n'a pas tourne).
+    assert [e["org_id"] for e in me["establishments"]] in ([], ["ezaria-nord"])
 
 
 def test_timeline_sorted_with_provenance(martin_patients) -> None:

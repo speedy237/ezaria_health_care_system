@@ -589,3 +589,49 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
+
+/* ------------------------------------------------- extensions (lot 06) --- */
+/* Surveillance simulee : moniteur sobre, la couleur ne vit que dans les traces. */
+.monitor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.monitor-clock { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.monitor-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1100px) { .monitor-grid { grid-template-columns: minmax(0, 1fr); } }
+.vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vital { padding: 16px 20px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); transition: background-color var(--t-fast) var(--ease); }
+.vital:nth-child(-n+2) { border-top: 0; }
+.vital:nth-child(odd) { border-left: 0; }
+.vital[data-hot="true"] { background: var(--verify-soft); }
+.vital-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.vital-name { font-size: 13px; color: var(--text-2); }
+.vital-value b { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.vital[data-hot="true"] .vital-value b { color: var(--verify); }
+.vital-foot { display: block; margin-top: 4px; font-size: 12px; color: var(--text-3); font-family: var(--font-mono); }
+.trace { display: block; width: 100%; height: 96px; margin-top: 8px; }
+.trace-line { fill: none; stroke: var(--accent); stroke-width: 1.75; stroke-linejoin: round; }
+.trace-head { fill: var(--accent); }
+.trace-threshold { stroke: var(--verify); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.trace-band { fill: var(--verify-soft); }
+@media (max-width: 640px) { .vitals { grid-template-columns: minmax(0, 1fr); } .vital { border-left: 0; } .vital:nth-child(2) { border-top: 1px solid var(--line); } }
+
+/* Graphe : liste de concepts a gauche, relations sourcees a droite. */
+.graph-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1023px) { .graph-layout { grid-template-columns: minmax(0, 1fr); } }
+.concept-list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--r-control); color: var(--text); transition: background-color var(--t-fast) var(--ease); }
+.concept-list a:hover { background: var(--raised); }
+.concept-list a[aria-current="true"] { background: var(--accent-soft); }
+.concept-list .kind { font-size: 12px; color: var(--text-3); }
+.rel-group + .rel-group { margin-top: 20px; }
+.rel-head { font-size: 13px; color: var(--text-2); margin-bottom: 4px; display: flex; justify-content: space-between; gap: 12px; }
+.edge { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.edge:first-of-type { border-top: 0; }
+.edge-sources { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; }
+.edge-sources a { color: var(--accent); font-family: var(--font-mono); white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; }
+.edge-sources a:hover { text-decoration: underline; }
+
+/* Dictee : brouillon a relire, jamais envoye seul. */
+.voice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
+@media (prefers-reduced-motion: no-preference) { .rec-dot { animation: rec 1.2s ease-in-out infinite; } }
+@keyframes rec { 50% { opacity: 0.35; } }
+.draft { display: grid; gap: 8px; padding: 12px 16px; border-radius: 12px; background: var(--verify-soft); }
+.draft-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--verify); font-weight: 500; }

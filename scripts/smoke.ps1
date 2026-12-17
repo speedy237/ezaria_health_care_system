@@ -66,6 +66,29 @@ Check 'Interface web : redirection vers la connexion' {
     "HTTP 307 -> $($r.Headers.Location)"
 }
 Check 'Interface web : manifeste PWA' { (Invoke-RestMethod "$web/manifest.webmanifest" -TimeoutSec 20).name }
+# Lot 06 : extensions (chacune peut etre desactivee via EZARIA_FEATURES ; l'etat reel est affiche).
+Check 'Extensions : etat declare par l''API' {
+    $caps = (Invoke-RestMethod "$api/api/v1/status" -TimeoutSec 20).capabilities
+    ($caps.PSObject.Properties | Where-Object Name -like 'ext_*' | ForEach-Object { "$($_.Name)=$($_.Value.Split(" ")[0])" }) -join ', '
+}
+Check 'Graphe : relations sourcees' {
+    $r = Invoke-RestMethod "$api/api/v1/graph/neighbors?node=trial:NCT05536128" -Headers (Bearer 'chercheur.demo') -TimeoutSec 20
+    if (-not $r.edges -or ($r.edges | Where-Object { -not $_.evidence })) { throw 'relation sans source' }
+    "$($r.edges.Count) relations, toutes sourcees"
+}
+Check 'Surveillance simulee : flux SSE' {
+    $pid8 = '885c5de4-0b53-ffb7-cec5-a613e5021027'
+    $r = Invoke-WebRequest -UseBasicParsing "$api/api/v1/patients/$pid8/monitoring/stream?interval_ms=0&limit=180" -Headers (Bearer 'dr.martin') -TimeoutSec 30
+    $n = ([regex]::Matches($r.Content, 'event: event')).Count
+    if ($n -lt 1) { throw 'aucun evenement simule' }
+    "$n evenements simules"
+}
+Check 'Gateway : clinicien refuse (403)' {
+    try { Invoke-WebRequest -UseBasicParsing -Method Post "$api/api/v1/gateway/lab-results" -Headers (Bearer 'dr.martin') -ContentType 'application/fhir+json' -Body '{}' -TimeoutSec 20 | Out-Null; $got = 200 }
+    catch { if ($_.Exception.Response) { $got = [int]$_.Exception.Response.StatusCode } else { throw } }
+    if ($got -ne 403) { throw "HTTP $got, attendu 403" }
+    'HTTP 403'
+}
 if ($WithLlm) {
     Check 'Assistant : reponse citee ou abstention (LLM local)' {
         $body = @{ question = 'What are the bone effects of aromatase inhibitors?' } | ConvertTo-Json

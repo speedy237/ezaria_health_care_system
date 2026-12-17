@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenCheck, LayoutGrid, Languages, ScanLine, Users } from "lucide-react";
+import { BookOpenCheck, LayoutGrid, Languages, ScanLine, Share2, Users } from "lucide-react";
 
-export type NavKey = "home" | "patients" | "literature" | "imaging";
-const ICONS = { home: LayoutGrid, patients: Users, literature: BookOpenCheck, imaging: ScanLine };
+export type NavKey = "home" | "patients" | "literature" | "imaging" | "graph";
+const ICONS = { home: LayoutGrid, patients: Users, literature: BookOpenCheck, imaging: ScanLine, graph: Share2 };
 
 export interface NavItem { key: NavKey; label: string; href: string }
 

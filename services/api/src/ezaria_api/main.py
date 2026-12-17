@@ -22,6 +22,11 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .clinical.auth import Principal, require_roles
 from .clinical.routes import router as clinical_router
+from .ext import features
+from .ext.gateway import router as gateway_router
+from .ext.graph import router as graph_router
+from .ext.monitoring import router as monitoring_router
+from .ext.voice import router as voice_router
 from .imaging import router as imaging_router
 from .rag.retrieval import Filters
 
@@ -58,6 +63,8 @@ app = FastAPI(
 )
 app.include_router(clinical_router)
 app.include_router(imaging_router)
+for _r in (gateway_router, monitoring_router, graph_router, voice_router):
+    app.include_router(_r)   # chaque routeur verifie son interrupteur (EZARIA_FEATURES)
 # Corpus scientifique : cliniciens et chercheurs ; l'administrateur n'y accede pas par defaut.
 corpus_reader = require_roles("clinician", "researcher")
 any_role = require_roles("clinician", "researcher", "admin")
@@ -185,6 +192,44 @@ def imaging_capabilities() -> dict[str, str]:
                        "Montgomery, evaluation hors ligne ; aucun diagnostic)"}
 
 
+def extension_capabilities() -> dict[str, str]:
+    """Lot 06 : etat reel de chaque extension (interrupteur + dependance sondee)."""
+    on = features.enabled()
+    out: dict[str, str] = {}
+    out["ext_gateway"] = ("experimental (laboratoire fictif -> FHIR, controles + journal)"
+                          if "gateway" in on else "disabled")
+    out["ext_monitoring"] = ("experimental (constantes synthetiques rejouees, evenements "
+                             "simules, seuils non valides)" if "monitoring" in on else "disabled")
+    if "graph" in on:
+        try:
+            with db() as conn:
+                n = conn.execute("SELECT count(*) AS n FROM kg_edges").fetchone()["n"]
+            out["ext_graph"] = (f"experimental ({n} relations sourcees, MeSH NLM + essais)" if n
+                                else "unavailable (graphe vide : ezaria-worker graph-build)")
+        except psycopg.Error as exc:
+            out["ext_graph"] = f"unavailable ({type(exc).__name__})"
+    else:
+        out["ext_graph"] = "disabled"
+    if "voice" in on:
+        try:
+            r = httpx.get(f"{os.environ.get('VOICE_URL', 'http://voice:8010')}/health/ready",
+                          timeout=5)
+            out["ext_voice"] = ("experimental (Whisper small local, transcription a confirmer)"
+                                if r.status_code == 200 else
+                                "unavailable (modele Whisper absent)")
+        except httpx.HTTPError as exc:
+            out["ext_voice"] = f"unavailable (service vocal injoignable : {type(exc).__name__})"
+    else:
+        out["ext_voice"] = "disabled"
+    return out
+
+
+@app.get("/api/v1/features")
+def get_features() -> dict[str, Any]:
+    """Interrupteurs actifs, sans sonde (lu par l'interface pour afficher ou non une entree)."""
+    return {"features": sorted(features.enabled())}
+
+
 @app.get("/api/v1/status")
 def status() -> dict[str, Any]:
     """Statut reel des capacites. Rien n'est annonce operationnel sans implementation."""
@@ -197,7 +242,9 @@ def status() -> dict[str, Any]:
             **rag_capabilities(),
             **clinical_capabilities(),
             **imaging_capabilities(),
+            **extension_capabilities(),
         },
+        "features": sorted(features.enabled()),
     }
 
 

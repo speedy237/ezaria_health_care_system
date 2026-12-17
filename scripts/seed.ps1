@@ -10,11 +10,14 @@
    3. index RAG incremental dans Qdrant ;
    4. chargement FHIR (identifiants Synthea stables) et assignations des comptes fictifs ;
    5. imagerie, si le jeu Montgomery est present et Orthanc demarre : publication de
-      12 radiographies + contours (UID DICOM deterministes).
+      12 radiographies + contours (UID DICOM deterministes) ;
+   6. extensions (lot 06) : compte de service du laboratoire fictif dans Keycloak, deux
+      etablissements et un laboratoire fictifs (FHIR + PostgreSQL), graphe source reconstruit,
+      puis avec -LabSim un message de laboratoire fictif envoye a la gateway (dedoublonne).
   Affiche les comptes avant et apres pour prouver l'idempotence.
 #>
 [CmdletBinding()]
-param([switch]$Fetch, [switch]$NoImaging)
+param([switch]$Fetch, [switch]$NoImaging, [switch]$LabSim)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -58,6 +61,16 @@ Invoke-Native docker compose --profile core run --rm -T worker run-all
 Invoke-Native docker compose --profile core run --rm -T api python -m ezaria_api.rag.index
 Invoke-Native docker compose --profile core run --rm -T worker fhir-load
 Invoke-Native docker compose --profile core run --rm -T worker seed-assignments
+
+# Lot 06 : extensions (idempotent : PUT FHIR, upsert SQL, graphe reconstruit en transaction).
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'keycloak-sync.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'keycloak-sync.ps1 en echec' }
+Invoke-Native docker compose --profile core run --rm -T worker seed-establishments
+Invoke-Native docker compose --profile core run --rm -T worker graph-build
+if ($LabSim) {
+    # Patient fictif de l'Hopital Nord ; seq fixe : rejouer renvoie « duplicate » sans nouvel envoi.
+    Invoke-Native docker compose --profile core run --rm -T worker lab-sim --patient 7f8e9cef-f2fa-7470-35e8-dd4a95069f44 --seq 1
+}
 
 $montgomery = Test-Path 'data/bronze/imaging/montgomery'
 if (-not $NoImaging -and $montgomery -and (docker compose ps -q orthanc)) {

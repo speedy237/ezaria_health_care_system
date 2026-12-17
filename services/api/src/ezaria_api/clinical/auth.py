@@ -10,7 +10,8 @@ import jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-ROLES = ("clinician", "researcher", "admin")
+# lab_feed : compte de service du laboratoire fictif (lot 06), limite a la gateway.
+ROLES = ("clinician", "researcher", "admin", "lab_feed")
 _bearer = HTTPBearer(auto_error=False)
 
 

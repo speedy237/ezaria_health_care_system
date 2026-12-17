@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { CircleStop, Send, ShieldAlert } from "lucide-react";
 import type { AskResult } from "@/lib/types";
 import { CitationCard, type CitationLabels } from "./citation-card";
+import { VoiceInput, type VoiceLabels } from "./voice-input";
 
 export interface AskLabels extends CitationLabels {
   question: string; placeholder: string; ask: string; stop: string; asking: string; stopped: string;
@@ -15,7 +16,7 @@ type State =
   | { s: "idle" } | { s: "loading"; started: number } | { s: "stopped" }
   | { s: "done"; data: AskResult } | { s: "error"; kind: string; reason?: string | null };
 
-export function AskPanel({ labels }: { labels: AskLabels }) {
+export function AskPanel({ labels, voice }: { labels: AskLabels; voice?: VoiceLabels }) {
   const [q, setQ] = useState("");
   const [st, setSt] = useState<State>({ s: "idle" });
   const [elapsed, setElapsed] = useState(0);
@@ -56,6 +57,7 @@ export function AskPanel({ labels }: { labels: AskLabels }) {
           <textarea className="textarea" value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.placeholder}
             maxLength={1000} rows={3} required data-testid="ask-input" />
         </label>
+        {voice ? <VoiceInput labels={voice} onUse={(text) => setQ(text.slice(0, 1000))} /> : null}
         <div className="row" style={{ justifyContent: "space-between" }}>
           <span className="badge badge-experimental">{labels.experimental}</span>
           {st.s === "loading" ? (

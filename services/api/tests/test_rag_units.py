@@ -119,7 +119,7 @@ def test_llm_remote_host_refused_without_authorisation() -> None:
 
 def test_model_lock_is_pinned() -> None:
     for m in model_lock()["models"]:
-        assert m["license"] == "apache-2.0"
+        assert m["license"] in ("apache-2.0", "mit")   # mit : Whisper (lot 06)
         if m["role"] == "generator":
             assert len(m["ollama_digest"]) == 64
         elif m["role"] == "imaging-segmentation":   # poids GitHub release : sha256 fichier

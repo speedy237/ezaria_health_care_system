@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locales";
 import { api } from "@/lib/api";
+import { features } from "@/lib/features";
 import { cleanName, fmtDate, initials } from "@/lib/format";
 import type { Patient } from "@/lib/types";
 import { ApiState } from "@/components/states";
@@ -16,6 +17,7 @@ export default async function RecordLayout({ children, params }: { children: Rea
   const res = await api<{ patient: Patient }>(`/api/v1/patients/${encodeURIComponent(pid)}`);
   if (!res.ok) return <>{back}<ApiState failure={res} t={t} retryHref={`/${lang}/patients/${pid}`} /></>;
   const p = res.data.patient;
+  const on = await features();
   return (
     <>
       {back}
@@ -33,7 +35,7 @@ export default async function RecordLayout({ children, params }: { children: Rea
           <Provenance p={p.provenance} lang={lang} />
         </div>
       </header>
-      <RecordTabs base={`/${lang}/patients/${pid}`} labels={t.record.tabs} />
+      <RecordTabs base={`/${lang}/patients/${pid}`} labels={t.record.tabs} monitoring={on.has("monitoring")} />
       {children}
     </>
   );

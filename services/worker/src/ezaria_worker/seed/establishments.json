@@ -1,0 +1,33 @@
+{
+  "_note": "Etablissements et laboratoire FICTIFS de demonstration (lot 06). Aucun lien avec un etablissement reel. Patients exclusivement synthetiques (Synthea).",
+  "establishments": [
+    {"org_id": "ezaria-nord", "fhir_id": "ezaria-org-nord", "kind": "hospital",
+     "name": "Hopital fictif Ezaria Nord"},
+    {"org_id": "ezaria-sud", "fhir_id": "ezaria-org-sud", "kind": "hospital",
+     "name": "Clinique fictive Ezaria Sud"},
+    {"org_id": "biosim-lab", "fhir_id": "ezaria-org-biosim-lab", "kind": "laboratory",
+     "name": "Laboratoire fictif BioSim"}
+  ],
+  "members": [
+    {"username": "dr.martin", "org_id": "ezaria-nord"},
+    {"username": "dr.nguyen", "org_id": "ezaria-sud"},
+    {"username": "service-account-ezaria-lab-sim", "org_id": "biosim-lab"}
+  ],
+  "patients": {
+    "ezaria-nord": [
+      "7f8e9cef-f2fa-7470-35e8-dd4a95069f44",
+      "49ea0c44-4dca-ee1b-92e7-69eda4ff44da",
+      "885c5de4-0b53-ffb7-cec5-a613e5021027",
+      "657dacab-3c1f-02cc-2121-2d7905285f8c",
+      "6a9acd3e-8489-7e95-ac7e-e73cc56e19de",
+      "2db3f696-e5bf-6798-d7ac-5947042fc40d",
+      "6570049a-0fbd-15ae-02b7-a0d8de8d2b48"],
+    "ezaria-sud": [
+      "96026874-5d40-9ddc-35cb-531a3f2ba91e",
+      "a3317dd3-0c26-b52f-c812-73f402e2ecb2",
+      "fe2007f4-fba4-762c-aaa7-6b53904c6833",
+      "94105dfb-c104-c15b-b5a5-a42b3aa4a8fe",
+      "a034ef42-6f57-27a7-1b1f-5f5aa67fb077",
+      "b7d7e197-f87c-38b2-950b-d8b47874297a"]
+  }
+}

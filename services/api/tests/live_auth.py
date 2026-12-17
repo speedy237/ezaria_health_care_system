@@ -35,3 +35,23 @@ def token(username: str) -> str:
 
 def headers(username: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token(username)}"}
+
+
+def _env_value(key: str) -> str:
+    if os.environ.get(key):
+        return os.environ[key]
+    env = Path(__file__).resolve().parents[3] / ".env"
+    for line in env.read_text("utf-8").splitlines():
+        if line.startswith(f"{key}="):
+            return line.split("=", 1)[1].strip()
+    raise RuntimeError(f"{key} introuvable")
+
+
+@lru_cache(maxsize=1)
+def lab_token() -> str:
+    """Compte de service du laboratoire fictif (client_credentials, lot 06)."""
+    r = httpx.post(f"{KC}/realms/ezaria/protocol/openid-connect/token", timeout=20, data={
+        "grant_type": "client_credentials", "client_id": "ezaria-lab-sim",
+        "client_secret": _env_value("LAB_GATEWAY_CLIENT_SECRET")})
+    r.raise_for_status()
+    return r.json()["access_token"]

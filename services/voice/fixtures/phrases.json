@@ -1,0 +1,13 @@
+{
+  "_note": "Phrases de reference pour la recette vocale (lot 06). L'audio est synthetise localement par la synthese vocale Windows (SAPI) via scripts/voice-fixtures.ps1, jamais versionne. Aucune voix humaine, aucune donnee patient.",
+  "phrases": [
+    {"id": "fr-01", "lang": "fr", "voice": "fr-FR", "text": "Quels sont les effets osseux des inhibiteurs de l'aromatase ?"},
+    {"id": "fr-02", "lang": "fr", "voice": "fr-FR", "text": "Montre-moi les essais cliniques sur le cancer du sein avancé."},
+    {"id": "fr-03", "lang": "fr", "voice": "fr-FR", "text": "Quelle est la dernière valeur de créatinine de la patiente ?"},
+    {"id": "fr-04", "lang": "fr", "voice": "fr-FR", "text": "Résume les publications récentes sur l'olaparib."},
+    {"id": "en-01", "lang": "en", "voice": "en-US", "text": "What are the bone effects of aromatase inhibitors?"},
+    {"id": "en-02", "lang": "en", "voice": "en-US", "text": "Show me clinical trials for advanced breast cancer."},
+    {"id": "en-03", "lang": "en", "voice": "en-US", "text": "What is the latest hemoglobin value for this patient?"},
+    {"id": "en-04", "lang": "en", "voice": "en-US", "text": "Summarize recent publications about olaparib."}
+  ]
+}

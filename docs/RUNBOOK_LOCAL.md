@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File scripts/setup.ps1 -Download -WithImagin
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/start.ps1      # pile prête en 62 à 81 s (mesuré)
 powershell -ExecutionPolicy Bypass -File scripts/seed.ps1       # première fois : -Fetch ; rejouable sans doublon (166 s)
-powershell -ExecutionPolicy Bypass -File scripts/smoke.ps1      # 10 contrôles ; -WithLlm ajoute une vraie question au LLM
+powershell -ExecutionPolicy Bypass -File scripts/smoke.ps1      # 14 contrôles (dont extensions) ; -WithLlm ajoute une vraie question au LLM
 powershell -ExecutionPolicy Bypass -File scripts/stop.ps1       # arrête, conserve toutes les données
 ```
 
@@ -43,6 +43,21 @@ powershell -ExecutionPolicy Bypass -File scripts/stop.ps1       # arrête, conse
 | Orthanc / OHIF | http://127.0.0.1:8042/ohif/viewer (compte `ezaria`, mot de passe `ORTHANC_PASSWORD`) |
 
 Comptes fictifs : `dr.martin`, `dr.nguyen` (cliniciens), `chercheur.demo`, `admin.demo` ; mot de passe `EZARIA_DEMO_PASSWORD` du `.env`.
+
+### Extensions expérimentales (lot 06, ADR 0014)
+
+| Extension | Où | Comptes |
+|---|---|---|
+| Surveillance simulée | dossier patient, onglet « Surveillance » | cliniciens de l'établissement du patient |
+| Résultats du laboratoire fictif | même onglet ; envoi : `seed.ps1 -LabSim` ou `docker compose --profile core run --rm worker lab-sim --patient <id> --seq <n>` | compte de service `ezaria-lab-sim` |
+| Graphe sourcé | menu « Graphe » | cliniciens et chercheurs |
+| Dictée | Littérature, « Poser une question » : « Dicter » ou « Importer un fichier audio » | cliniciens et chercheurs |
+
+Couper une extension : `EZARIA_FEATURES=gateway,graph` (par exemple) dans `.env`, puis
+`docker compose --profile core up -d api`. Liste vide : aucune extension. Dr Martin est rattaché à
+l'Hôpital fictif Nord, Dr Nguyen à la Clinique fictive Sud : chacun ne voit que ses patients.
+La dictée a besoin du modèle Whisper (`setup.ps1 -Download`, 486 Mo) ; sans lui, `start.ps1` ne
+lance pas le service vocal et `/api/v1/status` l'indique.
 
 ## Sauvegarde et restauration
 
@@ -59,6 +74,9 @@ Les sauvegardes contiennent des données synthétiques et des radiographies Mont
 ```powershell
 uv run --group dev pytest                                                    # racine
 cd services/api; $env:EZARIA_API_URL="http://127.0.0.1:8000"; uv run --group dev pytest   # dont sécurité
+cd services/worker; uv run --group dev pytest                                 # EZARIA_TEST_DATABASE_URL pour l'intégration
+cd services/voice; $env:EZARIA_ASR_DIR="..\..\artifacts\models\Systran__faster-whisper-small\536b0662742c02347bc0e980a01041f333bce120"; uv run --group dev pytest
+powershell -ExecutionPolicy Bypass -File scripts/voice-fixtures.ps1          # audio de recette (voix Windows, synthétiques)
 cd services/web; npm ci; npx playwright test                                 # Edge installé requis
 ```
 

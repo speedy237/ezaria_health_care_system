@@ -51,7 +51,7 @@ Invoke-Native docker compose --profile core --profile imaging config --quiet
 Write-Host 'compose.yaml valide'
 
 if ($Download) {
-    Step 'Modeles RAG verrouilles (embedding, reranker)'
+    Step 'Modeles verrouilles (embedding, reranker, transcription vocale)'
     Push-Location services/api
     try { Invoke-Native uv run python scripts/fetch_models.py --dest ../../artifacts/models } finally { Pop-Location }
     Step 'LLM local verrouille'
@@ -74,8 +74,11 @@ if ($Download) {
 
 if (-not $SkipBuild) {
     Step 'Construction des images locales'
-    Invoke-Native docker compose --profile core build api worker web
+    Invoke-Native docker compose --profile core build api worker web voice
 }
+# Audio de recette (voix Windows SAPI, synthetiques) pour les tests de la dictee : local, gratuit.
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'voice-fixtures.ps1')
+if ($LASTEXITCODE -ne 0) { Write-Warning 'voice-fixtures.ps1 en echec : tests vocaux ignores.' }
 
 Write-Host ""
 Write-Host ("Installation terminee en {0:n0} s. Etape suivante : scripts/start.ps1 puis scripts/seed.ps1" -f ((Get-Date) - $t0).TotalSeconds)

@@ -18,6 +18,10 @@ $envVars = Read-DotEnv (Join-Path $root '.env')
 $profiles = @('--profile', 'core')
 if (-not $NoImaging) { $profiles += @('--profile', 'imaging') }
 Invoke-Native docker compose @profiles up -d postgres qdrant llm hapi keycloak api web
+# Dictee (lot 06) : seulement si le modele Whisper verrouille est present (setup.ps1 -Download).
+$asr = 'artifacts/models/Systran__faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/model.bin'
+if (Test-Path $asr) { Invoke-Native docker compose @profiles up -d voice }
+else { Write-Warning 'Dictee indisponible : modele Whisper absent (setup.ps1 -Download). L''API l''indique dans /api/v1/status.' }
 if (-not $NoImaging) { Invoke-Native docker compose @profiles up -d orthanc }
 
 $services = @('postgres', 'keycloak', 'api', 'web')

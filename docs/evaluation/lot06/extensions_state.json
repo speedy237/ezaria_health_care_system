@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-17",
+  "source": "requete SQL sur la pile locale (compose ezaria), apres tests live",
+  "data": {
+    "establishments": [
+      {
+        "org_id": "biosim-lab",
+        "kind": "laboratory",
+        "synthetic": true
+      },
+      {
+        "org_id": "ezaria-nord",
+        "kind": "hospital",
+        "synthetic": true
+      },
+      {
+        "org_id": "ezaria-sud",
+        "kind": "hospital",
+        "synthetic": true
+      }
+    ],
+    "patients_by_org": {
+      "ezaria-nord": 7,
+      "ezaria-sud": 6
+    },
+    "gateway_messages": {
+      "rejected": 4,
+      "accepted": 4
+    },
+    "gateway_reject_reasons": [
+      "Bundle FHIR de type transaction attendu",
+      "JSON invalide",
+      "entree 0 : l'emetteur doit etre Organization/ezaria-org-biosim-lab",
+      "patient inconnu ou non rattache a un etablissement"
+    ],
+    "gateway_forwarded_ms": {
+      "n": 4,
+      "median": 454,
+      "max": 1830
+    },
+    "clinical_events": 4,
+    "graph": {
+      "nodes": 468,
+      "edges": 1083,
+      "evidence": 1151,
+      "edges_without_evidence": 0,
+      "by_relation": {
+        "studies_condition": 109,
+        "co_indexed": 585,
+        "tests_intervention": 51,
+        "indexed_with_major_topic": 335,
+        "same_label": 3
+      }
+    }
+  }
+}

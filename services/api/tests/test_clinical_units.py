@@ -74,19 +74,28 @@ def test_hs256_none_algorithms_rejected() -> None:
 # --- RBAC sur les routes, sans base ni FHIR (dependances remplacees) ---------------------
 
 class FakeConn:
-    def __init__(self, assignments: set[tuple[str, str]]) -> None:
-        self.assignments, self.audit = assignments, []
+    """Assignations + (lot 06) etablissement du patient et rattachements des comptes."""
 
-    def execute(self, sql: str, params: tuple = ()):
+    def __init__(self, assignments: set[tuple[str, str]],
+                 patient_org: dict[str, str] | None = None,
+                 members: set[tuple[str, str]] | None = None) -> None:
+        self.assignments, self.audit = assignments, []
+        self.patient_org, self.members = patient_org or {}, members or set()
+
+    def _allowed(self, user: str) -> list[str]:
+        return [p for u, p in sorted(self.assignments) if u == user and (
+            p not in self.patient_org or (u, self.patient_org[p]) in self.members)]
+
+    def execute(self, sql: str, params=()):
         s = " ".join(sql.split())
         if s.startswith("INSERT INTO audit_log"):
             self.audit.append(params)
             return self
-        if "FROM care_assignments WHERE username = %s AND patient_id" in s:
-            self._one = (1,) if params in self.assignments else None
+        if "FROM care_assignments ca" in s and "ca.patient_id = %(p)s" in s:
+            self._one = (1,) if params["p"] in self._allowed(params["u"]) else None
             return self
-        if "FROM care_assignments WHERE username" in s:
-            self._all = [{"patient_id": p} for u, p in sorted(self.assignments) if u == params[0]]
+        if "FROM care_assignments ca" in s:
+            self._all = [{"patient_id": p} for p in self._allowed(params["u"])]
             return self
         raise AssertionError(s)
 
@@ -238,3 +247,18 @@ def test_search_pages_with_offset_and_stable_sort(monkeypatch) -> None:
     assert [r["id"] for r in out] == [r["id"] for r in data]
     assert [c["_offset"] for c in calls] == ["0", "500", "1000"]
     assert fhir.search("Observation", {"patient": "p", "_sort": "-date"}, limit=1) == data[:1]
+
+
+def test_assignment_to_other_establishment_is_not_enough() -> None:
+    """Lot 06 : assigne mais rattache a un autre etablissement fictif -> 404, audite."""
+    from ezaria_api.clinical.access import assigned_patients, require_patient
+
+    conn = FakeConn({("dr.a", "p1"), ("dr.a", "p2")}, patient_org={"p1": "nord", "p2": "sud"},
+                    members={("dr.a", "nord")})
+    p = auth.Principal("dr.a", frozenset({"clinician"}))
+    assert assigned_patients(conn, p) == ["p1"]
+    require_patient(conn, p, "p1", "t")
+    with pytest.raises(HTTPException) as exc:
+        require_patient(conn, p, "p2", "t")
+    assert exc.value.status_code == 404
+    assert conn.audit[-1][1] == "t"

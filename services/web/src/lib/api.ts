@@ -66,3 +66,21 @@ export async function apiBinary(path: string): Promise<Response> {
     return new Response(null, { status: 503 });
   }
 }
+
+/** Flux SSE de l'API relaye tel quel (surveillance simulee, lot 06) ; la deconnexion du
+ *  navigateur annule l'appel amont. */
+export async function apiStream(path: string, signal: AbortSignal): Promise<Response> {
+  const session = await currentSession();
+  if (!session) return new Response(null, { status: 401 });
+  try {
+    const r = await fetch(`${config.apiUrl()}${path}`, {
+      headers: { Authorization: `Bearer ${session.at}`, Accept: "text/event-stream" }, cache: "no-store", signal,
+    });
+    return new Response(r.ok ? r.body : null, {
+      status: r.status,
+      headers: { "Content-Type": r.ok ? "text/event-stream" : "text/plain", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },
+    });
+  } catch {
+    return new Response(null, { status: 503 });
+  }
+}

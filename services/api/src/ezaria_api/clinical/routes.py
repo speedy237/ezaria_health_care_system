@@ -12,7 +12,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel, Field
 
 from . import fhir, record, trials
-from .access import assigned_patients, audit, require_patient
+from .access import assigned_patients, audit, establishments_of, require_patient
 from .auth import Principal, current_principal, require_roles
 
 router = APIRouter(prefix="/api/v1")
@@ -42,8 +42,10 @@ def _envelope(**body: Any) -> dict[str, Any]:
 
 
 @router.get("/me")
-def me(p: Principal = Depends(current_principal)) -> dict[str, Any]:
-    return {"username": p.username, "roles": sorted(p.roles)}
+def me(p: Principal = Depends(current_principal),
+       conn: psycopg.Connection = Depends(db)) -> dict[str, Any]:
+    return {"username": p.username, "roles": sorted(p.roles),
+            "establishments": establishments_of(conn, p.username)}
 
 
 @router.get("/patients")

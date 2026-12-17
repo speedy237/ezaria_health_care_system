@@ -22,6 +22,10 @@
       {
         "name": "admin",
         "description": "Gestion des comptes et assignations ; aucun acces clinique par defaut"
+      },
+      {
+        "name": "lab_feed",
+        "description": "Compte de service du laboratoire FICTIF BioSim : envoi de resultats synthetiques a la gateway uniquement (lot 06)"
       }
     ]
   },
@@ -72,6 +76,36 @@
       "publicClient": true,
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "aud-ezaria-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "ezaria-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "ezaria-lab-sim",
+      "name": "Laboratoire fictif BioSim (lot 06)",
+      "description": "Client confidentiel machine-a-machine du laboratoire simule. Secret fourni par l'environnement, jamais versionne.",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${LAB_GATEWAY_CLIENT_SECRET}",
+      "clientAuthenticatorType": "client-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "300"
+      },
       "protocolMappers": [
         {
           "name": "aud-ezaria-api",
@@ -182,6 +216,14 @@
           "fictitious-demo"
         ]
       }
+    },
+    {
+      "username": "service-account-ezaria-lab-sim",
+      "enabled": true,
+      "serviceAccountClientId": "ezaria-lab-sim",
+      "realmRoles": [
+        "lab_feed"
+      ]
     }
   ]
 }

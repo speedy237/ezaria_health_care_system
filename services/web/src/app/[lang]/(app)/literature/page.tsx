@@ -7,6 +7,7 @@ import type { SearchResult } from "@/lib/types";
 import { ApiState } from "@/components/states";
 import { CitationCard } from "@/components/citation-card";
 import { AskPanel } from "@/components/ask-panel";
+import { features } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const t = await getDictionary((await params).lang);
@@ -55,7 +56,7 @@ export default async function Literature({ params, searchParams }: {
           rejectedOne: L.rejected(1), rejectedMany: L.rejected(2).replace("2", "#"), evidence: L.evidence, quote: L.quote,
           conflict: L.conflict, model: L.model, experimental: t.pilot.experimental,
           failed: { unavailable: t.states.unavailableLead, forbidden: t.states.forbiddenLead, unauthenticated: t.states.forbiddenLead, error: t.states.errorLead, not_found: t.states.notFoundLead },
-        }} />
+        }} voice={(await features()).has("voice") ? { ...t.voice, duration: t.voice.duration(-1, -2).replace("-1.0", "{s}").replace("-2.0", "{p}") } : undefined} />
       ) : (
         <div className="stack">
           <form className="card card-pad search-form" action={`/${lang}/literature`} method="get" role="search" data-testid="search-form">

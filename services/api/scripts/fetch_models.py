@@ -33,7 +33,7 @@ def model_dir(dest: Path, entry: dict) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dest", type=Path, required=True)
-    ap.add_argument("--role", choices=["embedding", "reranker"])
+    ap.add_argument("--role", choices=["embedding", "reranker", "asr"])
     args = ap.parse_args()
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
     ok = True

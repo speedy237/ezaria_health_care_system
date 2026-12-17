@@ -3,6 +3,7 @@ import { LogOut } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/locales";
 import { currentSession } from "@/lib/api";
+import { features } from "@/lib/features";
 import { initials } from "@/lib/format";
 import { LangSwitch, SideNav, TabBar, type NavItem } from "@/components/nav";
 
@@ -20,6 +21,8 @@ export default async function AppLayout({ children, params }: { children: React.
       { key: "literature" as const, label: t.nav.literature, href: `/${lang}/literature` },
       { key: "imaging" as const, label: t.nav.imaging, href: `/${lang}/imaging` },
     ] : []),
+    ...(can("clinician", "researcher") && (await features()).has("graph")
+      ? [{ key: "graph" as const, label: t.nav.graph, href: `/${lang}/graph` }] : []),
   ];
   const other = t.nav.languageCode as Locale;
   const signOut = (

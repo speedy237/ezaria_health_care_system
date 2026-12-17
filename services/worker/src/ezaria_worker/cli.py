@@ -1,4 +1,5 @@
-"""CLI ezaria-worker : migrate, ingest, gold, inventory, run-all, fhir-load, seed-assignments."""
+"""CLI ezaria-worker : migrate, ingest, gold, inventory, run-all, fhir-load, seed-assignments,
+seed-establishments, graph-build, lab-sim (extensions du lot 06)."""
 
 from __future__ import annotations
 
@@ -14,8 +15,10 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from .db import connect, migrate
+from .extensions import lab_simulate, seed_establishments
 from .fhir_load import load_all, seed_assignments, validate_sample
 from .gold import build_gold
+from .graph import build_graph
 from .inventory import inventory
 from .objectstore import open_store
 from .silver import SOURCE_ORDER, index_bronze, new_run_id, process_source, sync_registry
@@ -108,6 +111,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("seed-assignments", help="assignations de demonstration (comptes fictifs)")
     fv = sub.add_parser("fhir-validate", help="$validate FHIR R4 sur un echantillon par type")
     fv.add_argument("--per-type", type=int, default=10)
+    sub.add_parser("seed-establishments",
+                   help="etablissements et laboratoire fictifs (FHIR Organization + rattachements)")
+    sub.add_parser("graph-build", help="graphe biomedical source (MeSH + essais), reconstruit")
+    ls = sub.add_parser("lab-sim", help="laboratoire fictif : envoie un bilan synthetique a la gateway")
+    ls.add_argument("--patient", required=True)
+    ls.add_argument("--seq", type=int, default=1)
+    ls.add_argument("--api-url", default=os.environ.get("EZARIA_API_URL", "http://api:8000"))
     args = p.parse_args(argv)
 
     with connect() as conn:
@@ -122,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
             out["gold"] = cmd_gold(conn)
         if args.cmd in ("inventory", "run-all"):
             out["inventory"] = inventory(conn)
-        if args.cmd in ("fhir-load", "seed-assignments"):
+        if args.cmd in ("fhir-load", "seed-assignments", "seed-establishments", "graph-build"):
             out["migrations_applied"] = migrate(conn)
         if args.cmd == "fhir-load":
             fhir = os.environ.get("FHIR_BASE_URL", "http://localhost:8080/fhir")
@@ -133,6 +143,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "seed-assignments":
             out["assignments"] = seed_assignments(
                 conn, Path(__file__).parent / "seed" / "care_assignments.json")
+        if args.cmd == "seed-establishments":
+            fhir = os.environ.get("FHIR_BASE_URL", "http://localhost:8080/fhir")
+            out["establishments"] = seed_establishments(
+                conn, Path(__file__).parent / "seed" / "establishments.json", fhir)
+        if args.cmd == "graph-build":
+            out["graph"] = build_graph(conn, open_store(bronze_uri()))
+        if args.cmd == "lab-sim":
+            out["lab_sim"] = lab_simulate(args.patient, args.seq, args.api_url)
     print(json.dumps(out, ensure_ascii=False, indent=2, default=str))
     return 0
 

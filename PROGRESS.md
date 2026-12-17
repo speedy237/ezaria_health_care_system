@@ -519,3 +519,43 @@ Statut : terminé (2026-12-17). Tag local `v0.9.0`.
 
 ### Prochaines tâches
 - Lot 10 (cloud, nécessite accord budget et cible) ou lot 06 (extensions), selon le choix de Louis.
+
+## Lot 06 — Extensions P1 : voix, graphe, surveillance simulée, gateway laboratoire
+
+Statut : terminé (2026-12-17), toutes les extensions **expérimentales**. ADR 0014. API 0.9.0 (lot 06 inclus), worker 0.3.0, interface 0.10.0, service vocal 0.1.0.
+
+### Réalisé
+- Interrupteurs `EZARIA_FEATURES` (défaut : les quatre) ; extension coupée = `404 {"status":"disabled"}` et entrée masquée dans l'interface ; état réel par extension dans `/api/v1/status`, liste dans `/api/v1/features`.
+- **Établissements** : Hôpital fictif Nord, Clinique fictive Sud, Laboratoire fictif BioSim (organisations FHIR étiquetées synthétiques + tables PostgreSQL). Le contrôle d'accès exige désormais l'affectation **et** l'appartenance à l'établissement du patient. `/api/v1/me` renvoie l'établissement.
+- **Gateway** `POST /api/v1/gateway/lab-results` : compte de service Keycloak `ezaria-lab-sim` (client_credentials, rôle `lab_feed`, seul droit), validation stricte du Bundle (11 contrôles), 256 Ko max, dédoublonnage par identifiant, journal des acceptations et rejets, versement HAPI, événement patient. Simulateur : `worker lab-sim`.
+- **Surveillance simulée** : scénario déterministe par patient, flux SSE relayé par l'interface, règles de démonstration non validées, événements marqués simulés. Onglet « Surveillance » du dossier avec quatre traces, seuils, épisodes et résultats reçus du laboratoire fictif.
+- **Graphe sourcé** dans PostgreSQL : 468 nœuds, 1 083 relations, 1 151 preuves, 0 relation sans source ; empreinte `2f6b31f4…` identique sur 3 reconstructions. Page « Graphe » : recherche, relations groupées, sources PubMed / Europe PMC / ClinicalTrials.gov cliquables, avertissement « co-indexation n'est pas causalité ».
+- **Dictée** : service `voice` (faster-whisper 1.2.1, Whisper small int8 CPU, MIT, hors ligne, sans port publié). Brouillon modifiable « Transcription à vérifier », utilisé seulement après « Utiliser ce texte », confirmation journalisée ; rien n'est soumis automatiquement ; audio et texte non conservés. Micro autorisé pour la seule origine du pilote (Permissions-Policy), import de fichier audio possible.
+- Scripts : `keycloak-sync.ps1` (ajout du rôle et du client sans écraser), `voice-fixtures.ps1` (audio de recette par les voix Windows), `seed.ps1` (établissements, graphe, `-LabSim`), `setup.ps1` (image voix, Whisper dans `fetch_models.py`), `start.ps1` (voix si modèle présent), `smoke.ps1` (14 contrôles).
+
+### Défauts trouvés et corrigés
+- `av` 16+ incompatible avec faster-whisper 1.2.1 (argument supprimé) : borné `<16`.
+- Identifiants de nœuds avec espaces refusés par la page Graphe : même contrainte que l'API.
+- Sonde du service vocal bloquée pendant une transcription (ReadTimeout dans le statut) : sondes asynchrones, délai de l'API porté à 5 s.
+
+### Preuves (poste de Louis, pile Docker locale)
+- Tests extensions sur la pile réelle : 21/21 (`services/api/tests/test_extensions_live.py`) : gateway acceptée puis `duplicate`, rejets émetteur / patient inconnu / non-transaction / JSON / 413 / 415, refus 401/403 pour tout autre compte, compte du laboratoire refusé partout ailleurs, établissements étanches (404), chercheur refusé sur les dossiers (403), flux identique au rejeu hors ligne, graphe sourcé, dictée brouillon puis confirmation.
+- Latences : gateway 381 à 420 ms aller-retour (versement FHIR 273 à 372 ms, premier message 1 830 ms à froid) ; événement de surveillance reçu moins de 1 ms après l'échantillon déclencheur, détection serveur 6 à 13 µs.
+- Voix (8 phrases FR/EN synthétiques, `docs/evaluation/lot06/`) : langue détectée 8/8 ; taux de mots erronés 1,5 % (hôte) et 4,4 % (conteneur), seule erreur « olaparib » ; temps de traitement médian 4,3 s (hôte) et 7,7 s (conteneur) pour 3 à 5 s d'audio. Sous charge (tests en parallèle), jusqu'à 29 s.
+- État de la base : `docs/evaluation/lot06/extensions_state.json`.
+- Suite API complète 139/139 (un test du lot 04 adapté au champ `establishments`) ; worker 34/34 avec base ; voix 5 + 1 avec modèle ; unitaires extensions API 17/17 ; ruff OK partout ; TypeScript et ESLint propres.
+- Playwright : extensions 7/7 ; suite complète 19 réussis, 3 ignorés (mêmes ignorés conditionnels qu'au lot 07).
+- `seed.ps1 -LabSim` rejoué : 309 s, comptes identiques, graphe identique, message du laboratoire `duplicate`. `smoke.ps1` 14/14.
+
+### Coût / stockage réels
+- 0 €. Modèle Whisper 486 Mo ; image voix 571 Mo ; mémoire du service vocal environ 1 Go (limite 1,5 Go).
+
+### Limites et NOT RUN
+- Seuils de surveillance et scénarios inventés pour la démonstration : aucune valeur clinique.
+- Graphe : relations bibliographiques et déclaratives seulement, 3 correspondances de libellé non validées ; pas de normalisation de concepts (SapBERT/UMLS non utilisés).
+- Voix : 8 phrases synthétiques seulement, pas de voix réelles, d'accents ni de bruit ; termes rares mal transcrits ; CPU seulement (GPU non testé). Le micro réel n'a pas été testé par Playwright (import de fichier utilisé).
+- Laboratoire et établissements simulés : pas d'interopérabilité avec un vrai système, pas de HL7v2, pas de signature des messages au-delà du jeton OAuth.
+- Les tests live ajoutent un message accepté à chaque exécution (patient fictif Nord, identifiant horodaté).
+
+### Prochaines tâches
+- Lot 10 (cloud) : attend l'accord de Louis sur le budget et la cible.

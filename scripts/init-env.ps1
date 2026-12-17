@@ -17,7 +17,7 @@ $root = Split-Path -Parent $scriptDir
 $example = Join-Path $root '.env.example'
 $envFile = Join-Path $root '.env'
 $secretKeys = @('POSTGRES_PASSWORD', 'QDRANT_API_KEY', 'KEYCLOAK_ADMIN_PASSWORD', 'OIDC_CLIENT_SECRET',
-                'KEYCLOAK_DB_PASSWORD', 'HAPI_DB_PASSWORD', 'EZARIA_DEMO_PASSWORD', 'ORTHANC_PASSWORD', 'WEB_SESSION_SECRET')
+                'KEYCLOAK_DB_PASSWORD', 'HAPI_DB_PASSWORD', 'EZARIA_DEMO_PASSWORD', 'ORTHANC_PASSWORD', 'WEB_SESSION_SECRET', 'LAB_GATEWAY_CLIENT_SECRET')
 
 function New-Secret([int]$bytes = 48) {
     $buf = New-Object byte[] $bytes

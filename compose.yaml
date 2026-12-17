@@ -45,7 +45,7 @@ services:
   api:
     profiles: ["core"]
     build: ./services/api
-    image: ezaria-api:0.8.0
+    image: ezaria-api:0.9.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
@@ -54,6 +54,9 @@ services:
       EZARIA_PILOT_STATUS: ${EZARIA_PILOT_STATUS:-research-pilot-not-a-medical-device}
       EZARIA_MODELS_DIR: /models
       EZARIA_ONNX_THREADS: ${EZARIA_ONNX_THREADS:-4}
+      # Lot 06 : extensions P1 actives (gateway, monitoring, graph, voice) ; vide = aucune.
+      EZARIA_FEATURES: ${EZARIA_FEATURES-gateway,monitoring,graph,voice}
+      VOICE_URL: http://voice:8010
       # Decision B1 (2026-12-16) : Ministral 3 3B local via le service llm (Ollama, GPU).
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:11434}
@@ -86,7 +89,7 @@ services:
   web:
     profiles: ["core"]
     build: ./services/web
-    image: ezaria-web:0.9.0
+    image: ezaria-web:0.10.0
     environment:
       APP_URL: http://localhost:${EZARIA_WEB_PORT:-3000}
       API_URL: http://api:8000
@@ -181,6 +184,8 @@ services:
       KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?KEYCLOAK_ADMIN_PASSWORD manquant (lancer scripts/init-env.ps1)}
+      # Substitue dans ezaria-realm.json a l'import (client ezaria-lab-sim, lot 06).
+      LAB_GATEWAY_CLIENT_SECRET: ${LAB_GATEWAY_CLIENT_SECRET:?LAB_GATEWAY_CLIENT_SECRET manquant (lancer scripts/init-env.ps1)}
       KC_HOSTNAME: http://localhost:${EZARIA_KEYCLOAK_PORT:-8180}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
       KC_HEALTH_ENABLED: "true"
@@ -226,16 +231,36 @@ services:
     networks: [internal]
 
   # Job a la demande : docker compose --profile core run --rm worker run-all
+  # Transcription vocale locale (lot 06, extension P1 experimentale) : Whisper small CPU int8.
+  # Aucun port publie : seule l'API l'appelle. Modele verrouille, lecture seule, sans reseau.
+  voice:
+    profiles: ["core", "voice"]
+    build: ./services/voice
+    image: ezaria-voice:0.1.0
+    environment:
+      EZARIA_ASR_DIR: /models/asr
+      EZARIA_ASR_THREADS: ${EZARIA_ASR_THREADS:-4}
+    volumes:
+      - ./artifacts/models/Systran__faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120:/models/asr:ro
+    mem_limit: 1536m
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    networks: [internal]
+
   worker:
     profiles: ["core"]
     build: ./services/worker
-    image: ezaria-worker:0.2.1
+    image: ezaria-worker:0.3.0
     environment:
       <<: *pg-env
       POSTGRES_HOST: postgres
       EZARIA_REGISTRY: /registry/sources.json
       EZARIA_BRONZE_URI: /data/bronze
       FHIR_BASE_URL: http://hapi:8080/fhir
+      # Lot 06 : laboratoire fictif (lab-sim) -> gateway de l'API, compte de service OIDC.
+      EZARIA_API_URL: http://api:8000
+      LAB_GATEWAY_CLIENT_SECRET: ${LAB_GATEWAY_CLIENT_SECRET:-}
     volumes:
       - ./data/bronze:/data/bronze:ro
       - ./pipelines/acquisition/registry:/registry:ro
